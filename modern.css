@@ -138,3 +138,26 @@ body{background:var(--bg);color:var(--tx);overflow-x:hidden}
 .contact-grid{grid-template-columns:repeat(3,1fr)}
 @media(max-width:700px){.contact-grid{grid-template-columns:1fr!important}}
 .detail-card h2{font-size:clamp(20px,2.2vw,26px)!important;letter-spacing:-.02em}.page-hero{padding:80px 0 30px}
+
+/* ===== v2 additions: contact form, floating contact, a11y ===== */
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+.contact-form{margin-top:20px;background:var(--card);border:1px solid var(--card-b);border-radius:18px;padding:26px}
+.contact-form h3{margin:0 0 6px;font-size:20px;color:var(--tx)}
+.contact-form>p{margin:0 0 18px;color:var(--tx2);font-size:14px}
+.cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf-grid .full{grid-column:1/-1}
+.contact-form label{display:block;font-size:13px;font-weight:700;color:var(--tx2);margin-bottom:6px}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--card-b);background:#ffffff0a;color:var(--tx);font:inherit;font-size:14px}
+.contact-form textarea{min-height:120px;resize:vertical}
+.contact-form select option{color:#0b1a30}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #2de2cf26}
+.cf-hp{position:absolute!important;left:-9999px;opacity:0;height:0;width:0}
+.cf-actions{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.cf-status{font-size:14px}.cf-status.ok{color:var(--teal)}.cf-status.err{color:#ff8f8f}
+.contact-form button[disabled]{opacity:.6;cursor:wait}
+.float-contact{position:fixed;bottom:22px;inset-inline-end:22px;z-index:90;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:linear-gradient(110deg,#2de2cf,#6fe9ff 45%,#7c8cff);color:#04101f;font-weight:800;font-size:14px;box-shadow:0 10px 30px #2de2cf44;transition:transform .25s,opacity .3s;opacity:0;transform:translateY(20px);pointer-events:none}
+.float-contact.show{opacity:1;transform:none;pointer-events:auto}
+.float-contact:hover{transform:translateY(-3px)}
+.proj-cta{display:inline-block;margin-top:14px;font-weight:800;font-size:14px;color:var(--teal);border-bottom:1px solid #2de2cf66}
+body{font-family:'DM Sans','Tajawal',system-ui,sans-serif}body[dir=rtl],html[dir=rtl] body{font-family:'Tajawal','DM Sans',system-ui,sans-serif}
+@media(max-width:700px){.cf-grid{grid-template-columns:1fr}.float-contact span.lbl{display:none}.float-contact{padding:14px}}
