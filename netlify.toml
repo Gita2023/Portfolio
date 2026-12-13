@@ -1,0 +1,42 @@
+# ORMITA — Netlify settings (headers, caching, clean URLs)
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net; form-action 'self'; base-uri 'self'; object-src 'none'"
+
+# Files are not fingerprinted, so keep caching short enough that updates show up quickly.
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/og.png"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Short, shareable URLs (the original file names keep working)
+[[redirects]]
+  from = "/analysis"
+  to = "/data%20analysis.html"
+  status = 200
+[[redirects]]
+  from = "/labeling"
+  to = "/data%20labeling.html"
+  status = 200
+[[redirects]]
+  from = "/cv"
+  to = "/CV.html"
+  status = 200

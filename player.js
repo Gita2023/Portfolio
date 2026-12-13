@@ -32,6 +32,7 @@
   modal.className = 'vmodal';
   modal.setAttribute('role', 'dialog');
   modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'vtitle');
   modal.innerHTML = '<div class="vbox"><div class="vbar"><b id="vtitle"></b><div>' +
     '<button type="button" id="vfs"></button><button type="button" id="vclose"></button></div></div>' +
     '<div class="vframe" id="vframe"></div></div>';
@@ -56,6 +57,7 @@
     modal.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
     btnClose.focus();
+    (window.dataLayer=window.dataLayer||[]).push({event:'video_play',video_title:btn.dataset.title||'',video_url:src});
   }
   function close(){
     modal.classList.remove('open');
@@ -79,5 +81,13 @@
   });
   btnClose.addEventListener('click', close);
   btnFs.addEventListener('click', fullscreen);
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('open')) close(); });
+  document.addEventListener('keydown', function(e){
+    if(!modal.classList.contains('open')) return;
+    if(e.key === 'Escape'){ close(); return; }
+    if(e.key === 'Tab'){                          // keep keyboard focus inside the dialog
+      var items = [btnFs, btnClose], i = items.indexOf(document.activeElement);
+      e.preventDefault();
+      items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+    }
+  });
 })();
