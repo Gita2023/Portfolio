@@ -260,23 +260,59 @@ html[data-theme=light] .cta p{color:#c9dbee}
 .cf-grid select,.cf-grid input,.cf-grid textarea{width:100%}
 @media(max-width:900px){.pkg-grid,.trust-grid,.terms-grid,.checklist-grid{grid-template-columns:1fr}.resource-band{display:block}.resource-band .btn{margin-top:18px}}
 @media print{.nav,.footer,.float-contact,.cc,.no-print{display:none!important}body{background:#fff;color:#111}.section{padding:20px 0}.check-card{break-inside:avoid;border-color:#ccc;background:#fff}.check-card h2{color:#111}.check-card label{color:#333}}
-
-
-/* Technology & methods brochure */
-.tech-pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px;color:var(--tx2);font-size:13px;font-weight:800}
-.tech-pipeline span{padding:8px 12px;border:1px solid var(--card-b);border-radius:999px;background:var(--card)}
-.tech-pipeline i{color:var(--teal);font-style:normal}
-.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.tech-card{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:26px;border:1px solid var(--card-b);background:var(--card);border-radius:22px}
-.tech-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#2de2cf,#6fe9ff,#7c8cff)}
-.tech-stage{display:inline-flex;align-self:flex-start;padding:6px 10px;border-radius:999px;background:rgba(45,226,207,.12);color:var(--teal);font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-.tech-card h3{margin:16px 0 8px;font-size:21px;color:var(--tx)}
-.tech-card p{margin:0;color:var(--tx2);font-size:14px;line-height:1.85}
-.tech-chips{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
-.tech-chips span{padding:6px 9px;border:1px solid var(--card-b);border-radius:999px;color:var(--tx);font-size:12px;font-weight:800;background:rgba(111,233,255,.06)}
-.tech-output{margin-top:auto;padding-top:16px;border-top:1px solid var(--card-b);color:var(--tx2);font-size:13px;line-height:1.75}
-.tech-output b{color:var(--teal)}
-.tech-foot{margin-top:18px;padding:18px 20px;border:1px dashed #2de2cf66;border-radius:18px;color:var(--tx2);line-height:1.85}
-.tech-foot b{color:var(--tx)}
-@media(max-width:1000px){.tech-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.tech-grid{grid-template-columns:1fr}.tech-pipeline i{display:none}}
+/* Technology brochure — Canva/PowerPoint-style spreads in ORMITA design language */
+.brochure-shell{position:relative;overflow:hidden;border:1px solid var(--card-b);border-radius:30px;padding:34px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:0 40px 90px #0008,inset 0 1px 0 #ffffff22;backdrop-filter:blur(18px)}
+.brochure-shell:before{content:"";position:absolute;width:560px;height:560px;border:1px solid #2de2cf22;border-radius:50%;inset-inline-end:-210px;top:-300px;box-shadow:0 0 0 54px #2de2cf08,0 0 0 108px #7c8cff06;pointer-events:none}
+.brochure-shell:after{content:"";position:absolute;inset:-1px;border-radius:30px;padding:1px;background:linear-gradient(130deg,#2de2cf88,transparent 38%,#7c8cff88);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.brochure-cover{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center;padding:8px 4px 30px;border-bottom:1px solid var(--card-b)}
+.brochure-folio{display:flex;justify-content:space-between;gap:16px;color:var(--tx3);font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:24px}
+.brochure-folio b{color:var(--teal)}
+.brochure-cover h2{font-size:clamp(36px,4.6vw,58px);letter-spacing:-.05em;line-height:1.02;margin:0 0 16px;color:#fff}
+.brochure-cover h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brochure-cover p{color:var(--tx2);font-size:15px;line-height:1.9;margin:0;max-width:560px}
+.brochure-pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px;color:var(--tx2);font-size:12px;font-weight:900}
+.brochure-pipeline span{padding:8px 12px;border:1px solid var(--card-b);border-radius:999px;background:rgba(255,255,255,.05)}
+.brochure-pipeline i{color:var(--teal);font-style:normal}
+.brochure-visual{position:relative;border:1px solid var(--card-b);border-radius:24px;padding:18px;background:linear-gradient(160deg,#ffffff16,#ffffff06);box-shadow:0 30px 70px #0007;transform:rotate(1.2deg)}
+.brochure-visual-top{display:flex;justify-content:space-between;align-items:center;color:var(--tx2);font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:2px 2px 14px}
+.brochure-visual-top b{color:var(--teal);background:#2de2cf1a;border-radius:999px;padding:5px 9px}
+.brochure-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.brochure-kpi{border:1px solid var(--card-b);border-radius:15px;padding:13px;background:rgba(255,255,255,.055)}
+.brochure-kpi small{display:block;color:var(--tx3);font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.brochure-kpi strong{display:block;font-family:Manrope,sans-serif;font-size:21px;color:#fff;margin-top:4px}
+.brochure-chart{margin-top:10px;border:1px solid var(--card-b);border-radius:15px;padding:14px;background:rgba(255,255,255,.045)}
+.brochure-bars{height:104px;display:flex;align-items:flex-end;gap:9px;border-bottom:1px solid var(--card-b);padding-top:10px}
+.brochure-bars i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#2de2cf,#1687a6);min-height:14px}
+.brochure-bars i:nth-child(4){background:linear-gradient(180deg,#7c8cff,#4b5fd5)}
+.brochure-spreads{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:24px}
+.brochure-page{position:relative;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--card-b);border-radius:24px;background:var(--card);backdrop-filter:blur(10px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.brochure-page:before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),#2de2cf26,transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+.brochure-page:hover{transform:translateY(-8px);border-color:#2de2cf66;box-shadow:0 30px 60px #000a}
+.brochure-page:hover:before{opacity:1}
+.brochure-art{position:relative;min-height:158px;padding:20px;overflow:hidden;background:linear-gradient(135deg,#0c1d38,#15536a);color:#fff}
+.brochure-page:nth-child(2) .brochure-art{background:linear-gradient(135deg,#073b3a,#0b7a79)}
+.brochure-page:nth-child(3) .brochure-art{background:linear-gradient(135deg,#172554,#4b5fd5)}
+.brochure-page:nth-child(4) .brochure-art{background:linear-gradient(135deg,#0b2a52,#7c3aed)}
+.brochure-page:nth-child(5) .brochure-art{background:linear-gradient(135deg,#083344,#0891b2)}
+.brochure-page:nth-child(6) .brochure-art{background:linear-gradient(135deg,#111827,#0f766e)}
+.brochure-art:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff2b;border-radius:50%;inset-inline-end:-58px;top:-88px;box-shadow:0 0 0 26px #ffffff09,0 0 0 52px #ffffff06}
+.brochure-page-no{position:absolute;inset-inline-end:18px;bottom:8px;font-family:Manrope,sans-serif;font-size:64px;font-weight:800;letter-spacing:-.06em;color:#ffffff24;line-height:1}
+.brochure-stage{display:inline-flex;padding:6px 10px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff14;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:1}
+.brochure-icon{width:58px;height:58px;margin-top:22px;border:1px solid #ffffff33;border-radius:18px;background:#ffffff16;display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 16px 34px #0005}
+.brochure-icon svg{width:34px;height:34px;stroke:#a7f0e6;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brochure-body{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;padding:22px}
+.brochure-body h3{font-size:20px;letter-spacing:-.02em;color:#fff;margin:0 0 9px}
+.brochure-body p{color:var(--tx2);font-size:14px;line-height:1.85;margin:0}
+.brochure-tools{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.brochure-tools span{padding:6px 9px;border:1px solid var(--card-b);border-radius:999px;background:rgba(111,233,255,.06);color:var(--tx);font-size:12px;font-weight:800}
+.brochure-output{margin-top:auto;padding:13px 14px;border-inline-start:3px solid var(--teal);border-radius:0 12px 12px 0;background:#2de2cf12;color:var(--tx2);font-size:13px;line-height:1.75}
+[dir=rtl] .brochure-output{border-radius:12px 0 0 12px}
+.brochure-output b{color:var(--teal)}
+.brochure-ai{position:relative;z-index:1;margin-top:16px;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 22px;border:1px dashed #2de2cf66;border-radius:20px;background:linear-gradient(110deg,#2de2cf14,#7c8cff14);color:var(--tx2);line-height:1.85}
+.brochure-ai b{color:#fff}
+.brochure-ai .ai-badge{flex:0 0 auto;padding:9px 13px;border-radius:999px;background:var(--grad);color:#03182b;font-size:12px;font-weight:900}
+html[data-theme=light] .brochure-cover h2,html[data-theme=light] .brochure-body h3,html[data-theme=light] .brochure-ai b,html[data-theme=light] .brochure-kpi strong{color:var(--tx)}
+html[data-theme=light] .brochure-shell{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.72));box-shadow:0 30px 70px #0c244226}
+html[data-theme=light] .brochure-page{background:rgba(255,255,255,.86)}
+@media(max-width:1000px){.brochure-spreads{grid-template-columns:repeat(2,1fr)}.brochure-cover{grid-template-columns:1fr}.brochure-visual{max-width:560px}}
+@media(max-width:640px){.brochure-shell{padding:22px}.brochure-spreads{grid-template-columns:1fr}.brochure-ai{display:block}.brochure-ai .ai-badge{display:inline-block;margin-top:12px}.brochure-pipeline i{display:none}.brochure-kpis{grid-template-columns:1fr 1fr 1fr}.brochure-kpi strong{font-size:17px}}
