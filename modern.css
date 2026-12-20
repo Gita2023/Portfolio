@@ -228,3 +228,7 @@ html[data-theme=light] .cta h2{color:#fff}
 html[data-theme=light] .cta p{color:#c9dbee}
 .foot-priv{color:var(--tx2);text-decoration:underline;text-underline-offset:3px}.foot-priv:hover{color:var(--teal)}
 .footer-inner{flex-wrap:wrap}
+
+
+/* ORMITA Orbit Signal logo */
+.brand-mark{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#08162d;object-fit:cover;box-shadow:0 8px 22px #2de2cf44}
