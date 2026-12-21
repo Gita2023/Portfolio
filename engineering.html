@@ -251,8 +251,99 @@
     .plan-card{padding:14px}
     th,td{padding:10px}
   }
+  /* ---------- paid design package ---------- */
+  .paid-hero{
+    background:linear-gradient(135deg,#12263a,#1d4e79);color:#eaf3fb;border-radius:26px;
+    padding:22px;margin-bottom:18px;box-shadow:var(--shadow);
+  }
+  .paid-hero h2{font-family:Rubik,"IBM Plex Sans Arabic",sans-serif;margin:0 0 6px;font-size:clamp(1.35rem,3.5vw,1.8rem);color:#fff}
+  .paid-hero p{margin:0;color:#c7dcee;max-width:760px}
+  .price-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+  .price-big{font-family:Rubik,sans-serif;font-size:2.3rem;font-weight:700;color:#fff;line-height:1}
+  .price-big small{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:.95rem;font-weight:600;color:#f5b79b}
+  .launch-badge{background:var(--accent);color:#fff;font-weight:700;border-radius:999px;padding:4px 14px;font-size:.85rem}
+  .price-note{font-size:.85rem;color:#a9c4da}
+  .compare{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;margin-bottom:18px}
+  .compare .col{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+  .compare .col.paid{border:2px solid var(--accent);background:#fffaf7}
+  .compare h3{margin:0 0 10px;font-size:1.05rem}
+  .compare ul{list-style:none;margin:0;padding:0}
+  .compare li{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .compare li:last-child{border-bottom:0}
+  .compare .tick{color:var(--green);font-weight:700;flex:0 0 auto}
+  .compare .lock-ic{color:var(--accent-dark);font-weight:700;flex:0 0 auto}
+  .sheet{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:18px;margin-bottom:18px;position:relative;overflow:hidden}
+  .sheet h3{margin:0 0 4px;font-size:1.15rem}
+  .sheet .sheet-sub{color:var(--muted);margin:0 0 14px;font-size:.93rem}
+  .lock-badge{
+    display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;font-weight:700;
+    font-size:.78rem;border-radius:999px;padding:3px 12px;vertical-align:middle;margin-inline-start:8px;
+  }
+  .preview-wrap{position:relative;border-radius:16px;overflow:hidden}
+  .preview-wrap::after{
+    content:"معاينة — حزمة التصميم الكاملة";position:absolute;inset:0;display:grid;place-items:center;
+    font-weight:700;font-size:clamp(1rem,3vw,1.5rem);color:rgba(18,38,58,.34);
+    transform:rotate(-8deg) scale(1.15);pointer-events:none;text-align:center;padding:20px;
+  }
+  .preview-blur{filter:blur(1.6px) saturate(.92)}
+  .drawing .preview-svg{display:block;width:100%;height:auto;border-radius:10px}
+  /* interior preview palettes — switched by data-style, no image files */
+  #interiorPreview{--int-wall:#eef3f7;--int-accent:#1d6fb8;--int-sofa:#33506b;--int-wood:#b08968;--int-floor:#d9c3a5;--int-soft:#cfe2f2}
+  #interiorPreview[data-style="wood"]{--int-wall:#f3e7d7;--int-accent:#a86e0d;--int-sofa:#7a5230;--int-wood:#8a5a33;--int-floor:#c89b6d;--int-soft:#ecd9bd}
+  #interiorPreview[data-style="minimal"]{--int-wall:#f7f7f5;--int-accent:#7d99b4;--int-sofa:#c3d3e2;--int-wood:#cbbfa9;--int-floor:#e3ddd2;--int-soft:#e8eef3}
+  #view3d{filter:blur(.7px) saturate(.94)}
+  .locked-num{filter:blur(5px);user-select:none}
+  .elev-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .elev-grid figure,.interior-grid figure{margin:0}
+  .elev-grid figcaption,.interior-grid figcaption{font-weight:700;font-size:.92rem;margin-top:6px;color:#33506b}
+  .drawing{background:#fbfdff;border:1px solid var(--line);border-radius:16px;padding:6px}
+  .drawing svg{display:block;width:100%;height:auto}
+  .elev-wide{grid-column:1/-1}
+  #view3d{width:100%;height:auto;aspect-ratio:16/10;image-rendering:pixelated;display:block;border-radius:16px;background:linear-gradient(180deg,#eaf4fc,#f7fbfe);touch-action:none;cursor:grab}
+  #view3d:active{cursor:grabbing}
+  .view3d-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .view3d-bar .hint3d{color:var(--muted);font-size:.88rem;margin-inline-start:auto}
+  .interior-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .style-seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .style-seg button{flex:1 1 auto;min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--ink)}
+  .style-seg button.active{border-color:var(--accent);background:#fff4ef;color:var(--accent-dark)}
+  .boq-table input.rate{
+    width:96px;min-height:40px;border:2px solid var(--line);border-radius:10px;padding:4px 8px;
+    font-family:Rubik,sans-serif;text-align:center;color:var(--ink);background:#fff;
+  }
+  .boq-total{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--band);border:1px solid #cfe2f2;
+    border-radius:16px;padding:14px 18px;margin-top:14px;font-weight:700;
+  }
+  .boq-total .sum{font-family:Rubik,sans-serif;font-size:1.5rem}
+  .order-box{
+    background:#fff4ef;border:2px solid #f3c3ab;border-radius:24px;padding:20px;margin-bottom:18px;
+  }
+  .order-box h3{margin:0 0 8px;font-size:1.2rem}
+  .order-box ol{margin:0 0 16px;padding-inline-start:22px;color:#4a3428}
+  .order-box ol li{margin-bottom:4px}
+  .order-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .order-actions .btn-accent{width:auto;margin-top:0}
+  .disclaimer{
+    background:#fff7e6;border:1px solid #f0d9a8;color:#6d4f08;border-radius:16px;
+    padding:14px 18px;font-size:.94rem;margin-bottom:8px;
+  }
+  .sheet-list{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:0;list-style:none}
+  .sheet-list li{background:var(--band);color:#0f4c82;font-weight:700;border-radius:999px;padding:6px 14px;font-size:.9rem}
+  @media (max-width:900px){
+    .compare{grid-template-columns:1fr}
+    .interior-grid{grid-template-columns:1fr}
+    .elev-grid{grid-template-columns:1fr}
+    #view3d{aspect-ratio:4/3}
+    .boq-table{font-size:.86rem}
+    .boq-table th,.boq-table td{padding:9px 7px}
+    .boq-table input.rate{width:74px}
+    .sheet{padding:14px}
+    .paid-hero{padding:18px}
+  }
   @media print{
     header.site,.hero,.gen-card,.sec-head .spacer,.selected-bar,.info-sec,footer,.toast,.select-btn{display:none!important}
+    .paid-section{display:none!important}
     body{background:#fff}
     .plan-card{display:none;box-shadow:none}
     .plan-card.selected{display:block;border:0}
@@ -271,6 +362,7 @@
       <a href="#services">خدماتنا</a>
       <a href="#generator">مولّد المخططات</a>
       <a href="#results">المخططات</a>
+      <a href="#package">حزمة التصميم الكاملة</a>
       <a href="#sizes">مقاسات الحاويات</a>
       <a href="#faq">الأسئلة</a>
     </nav>
@@ -280,7 +372,7 @@
 <div class="hero">
   <div class="wrap">
     <h1>خدمات هندسية عملية، ومخطط بيت حاوية <span class="hl">Floor Plan</span> في ثوانٍ</h1>
-    <p class="lead">من خبرة ميدانية تتجاوز 15 عاماً في الإشراف والفحص الهندسي بالسعودية: صمّم بيت حاوية تفاعلياً هنا، أو اطلب خدمة هندسية لمشروعك — إشراف موقع، فحص تشطيبات، تقارير تقدم وكميات، ولوحات متابعة بالبيانات.</p>
+    <p class="lead">اختر مقاس الحاوية وعددها وترتيبها وعدد الغرف، وسنولّد لك ثلاثة بدائل مخطط أرضي مجاناً داخل حدود الحاويات الفعلية. وعند اختيار المفضل، تتوفر <b>حزمة التصميم الكاملة</b> المدفوعة: واجهات Elevation وقطاع Section ونموذج 3D وتصميم داخلي وجدول كميات BOQ وتقدير تكلفة.</p>
     <div class="model-label">نوع نموذج البيت</div>
     <div class="models" role="group" aria-label="نوع نموذج البيت">
       <button type="button" class="model active" aria-pressed="true">بيت حاوية</button>
@@ -427,8 +519,244 @@
         <button type="button" class="btn btn-ghost btn-small" id="copyBtn">نسخ الملخص</button>
         <button type="button" class="btn btn-ghost btn-small" id="dlSvgBtn">تنزيل SVG</button>
         <button type="button" class="btn btn-blue btn-small" id="dlPngBtn">تنزيل PNG</button>
+        <a class="btn btn-small" href="#package" style="background:var(--accent);color:#fff">حزمة التصميم الكاملة — <span data-package-price>499</span> ر.س</a>
       </div>
     </div>
+  </section>
+
+  <!-- ===================== PAID DESIGN PACKAGE ===================== -->
+  <section class="block paid-section" id="package" aria-label="حزمة التصميم الكاملة المدفوعة">
+    <div class="paid-hero">
+      <h2>حزمة التصميم الكاملة <span style="font-size:.62em;color:#f5b79b">Full Design Package</span></h2>
+      <p>من المخطط المختار نبني لك حزمة رسومات تصميم أولية متكاملة: واجهات، قطاع، نموذج ثلاثي الأبعاد، تصورات تصميم داخلي، جدول كميات وتقدير تكلفة — جاهزة للمراجعة مع مقاول أو مكتب هندسي. المعاينات بالأسفل مشاهد نموذجية مبسّطة لشكل اللوحات؛ حزمتك الكاملة تُولّد من مخططك المختار وتُسلَّم بعد تأكيد الطلب والدفع.</p>
+      <div class="price-row">
+        <span class="price-big"><span data-package-price>499</span> <small>ر.س SAR</small></span>
+        <span class="launch-badge">سعر إطلاق</span>
+        <span class="price-note">سعر استرشادي للحزمة الواحدة وقد يتغير لاحقاً. لا دفع داخل هذه الصفحة — الطلب عبر نموذج تواصل ORMITA.</span>
+      </div>
+    </div>
+
+    <div class="compare" aria-label="مقارنة المجاني والمدفوع">
+      <div class="col">
+        <h3>المجاني — مولّد المخططات</h3>
+        <ul>
+          <li><span class="tick">✓</span> ثلاثة بدائل مخطط أرضي Floor Plan بمساحات الفراغات</li>
+          <li><span class="tick">✓</span> الأبواب والنوافذ والأثاث على المخطط، ومؤشر ملاءمة المساحة</li>
+          <li><span class="tick">✓</span> تنزيل المخطط المختار SVG أو PNG ونسخ ملخصه</li>
+          <li><span class="tick">✓</span> خلط البدائل وتعديل المدخلات بلا حدود</li>
+        </ul>
+      </div>
+      <div class="col paid">
+        <h3>المدفوع — حزمة التصميم الكاملة · <span data-package-price>499</span> ر.س</h3>
+        <ul>
+          <li><span class="lock-ic">🔒</span> الواجهات Elevations: أمامية وجانبية وخلفية بالأبعاد والارتفاعات</li>
+          <li><span class="lock-ic">🔒</span> قطاع Section: الارتفاع الصافي والعزل والسقف والقواعد</li>
+          <li><span class="lock-ic">🔒</span> منظور 3D كامل بالفتحات والتشطيب بلا علامة مائية</li>
+          <li><span class="lock-ic">🔒</span> تصورات تصميم داخلي للصالة والمطبخ وغرفة النوم بثلاثة أنماط</li>
+          <li><span class="lock-ic">🔒</span> جدول كميات BOQ محسوب من مخططك + تقدير تكلفة بأسعار قابلة للتعديل</li>
+          <li><span class="lock-ic">🔒</span> حزمة رسومات قابلة للطباعة كملف لوحات مرتبة</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sheet" aria-label="معاينة الواجهات">
+      <h3>الواجهات <span style="color:var(--muted);font-size:.85em">Elevations</span><span class="lock-badge">🔒 معاينة مدفوعة</span></h3>
+      <p class="sheet-sub" id="elevSub">معاينة نموذجية مبسّطة. لوحاتك تُرسم من مخططك المختار: تموّج الحاوية، مواضع الأبواب والنوافذ، السقف والبرابيت، خط الأرض وأبعاد الارتفاع.</p>
+      <div class="preview-wrap"><div class="drawing"><svg class="preview-svg" viewBox="0 0 900 400" role="img" aria-label="معاينة نموذجية مبسطة لواجهات بيت حاوية: أمامية وجانبية وخلفية">
+<rect width="900" height="400" fill="#eef6fc"/>
+<text x="860" y="34" text-anchor="end" font-size="19" font-weight="700" fill="#33506b" direction="ltr">الواجهة الأمامية Front</text>
+<rect x="40" y="48" width="820" height="14" rx="3" fill="#12263a"/>
+<rect x="52" y="62" width="796" height="128" fill="#d7e6f2" stroke="#12263a" stroke-width="5"/>
+<line x1="86" y1="68" x2="86" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="120" y1="68" x2="120" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="154" y1="68" x2="154" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="188" y1="68" x2="188" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="222" y1="68" x2="222" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="256" y1="68" x2="256" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="290" y1="68" x2="290" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="324" y1="68" x2="324" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="358" y1="68" x2="358" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="392" y1="68" x2="392" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="426" y1="68" x2="426" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="460" y1="68" x2="460" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="494" y1="68" x2="494" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="528" y1="68" x2="528" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="562" y1="68" x2="562" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="596" y1="68" x2="596" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="630" y1="68" x2="630" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="664" y1="68" x2="664" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="698" y1="68" x2="698" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="732" y1="68" x2="732" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="766" y1="68" x2="766" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="800" y1="68" x2="800" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="834" y1="68" x2="834" y2="184" stroke="#9db6cc" stroke-width="3" opacity=".55"/>
+<rect x="96" y="92" width="150" height="66" rx="3" fill="#bfe0f5" stroke="#33506b" stroke-width="4"/><line x1="171" y1="92" x2="171" y2="158" stroke="#33506b" stroke-width="3"/><rect x="300" y="92" width="150" height="66" rx="3" fill="#bfe0f5" stroke="#33506b" stroke-width="4"/><line x1="375" y1="92" x2="375" y2="158" stroke="#33506b" stroke-width="3"/><rect x="640" y="92" width="150" height="66" rx="3" fill="#bfe0f5" stroke="#33506b" stroke-width="4"/><line x1="715" y1="92" x2="715" y2="158" stroke="#33506b" stroke-width="3"/>
+<rect x="500" y="86" width="76" height="104" rx="3" fill="#e4572e" stroke="#12263a" stroke-width="4"/>
+<circle cx="562" cy="140" r="5" fill="#fff"/>
+<line x1="24" y1="192" x2="876" y2="192" stroke="#7a9a72" stroke-width="6"/>
+<text x="430" y="232" text-anchor="end" font-size="19" font-weight="700" fill="#33506b" direction="ltr">الجانبية Side</text>
+<rect x="40" y="246" width="390" height="12" rx="3" fill="#12263a"/>
+<rect x="50" y="258" width="370" height="104" fill="#d7e6f2" stroke="#12263a" stroke-width="5"/>
+<line x1="80" y1="264" x2="80" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="110" y1="264" x2="110" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="140" y1="264" x2="140" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="170" y1="264" x2="170" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="200" y1="264" x2="200" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="230" y1="264" x2="230" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="260" y1="264" x2="260" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="290" y1="264" x2="290" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="320" y1="264" x2="320" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="350" y1="264" x2="350" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="380" y1="264" x2="380" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="410" y1="264" x2="410" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/>
+<rect x="90" y="284" width="120" height="54" rx="3" fill="#bfe0f5" stroke="#33506b" stroke-width="4"/><line x1="150" y1="284" x2="150" y2="338" stroke="#33506b" stroke-width="3"/><rect x="262" y="284" width="120" height="54" rx="3" fill="#bfe0f5" stroke="#33506b" stroke-width="4"/><line x1="322" y1="284" x2="322" y2="338" stroke="#33506b" stroke-width="3"/>
+<line x1="24" y1="364" x2="446" y2="364" stroke="#7a9a72" stroke-width="6"/>
+<text x="860" y="232" text-anchor="end" font-size="19" font-weight="700" fill="#33506b" direction="ltr">الخلفية Rear</text>
+<rect x="470" y="246" width="390" height="12" rx="3" fill="#12263a"/>
+<rect x="480" y="258" width="370" height="104" fill="#c9dcee" stroke="#12263a" stroke-width="5"/>
+<line x1="510" y1="264" x2="510" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="540" y1="264" x2="540" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="570" y1="264" x2="570" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="600" y1="264" x2="600" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="630" y1="264" x2="630" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="660" y1="264" x2="660" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="690" y1="264" x2="690" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="720" y1="264" x2="720" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="750" y1="264" x2="750" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="780" y1="264" x2="780" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="810" y1="264" x2="810" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/><line x1="840" y1="264" x2="840" y2="356" stroke="#9db6cc" stroke-width="3" opacity=".55"/>
+<rect x="640" y="284" width="130" height="54" rx="3" fill="#bfe0f5" stroke="#33506b" stroke-width="4"/><line x1="705" y1="284" x2="705" y2="338" stroke="#33506b" stroke-width="3"/>
+<rect x="516" y="284" width="66" height="78" rx="3" fill="#5b7186" stroke="#12263a" stroke-width="4"/>
+<line x1="454" y1="364" x2="876" y2="364" stroke="#7a9a72" stroke-width="6"/>
+</svg></div></div>
+      <p class="sheet-sub" style="margin-top:10px">الواجهة الأمامية Front Elevation · الجانبية Side Elevation · الخلفية Rear Elevation — معاينة نموذجية مبسّطة، ولوحات مخططك تُسلَّم في الحزمة.</p>
+    </div>
+
+    <div class="sheet" aria-label="معاينة القطاع">
+      <h3>القطاع <span style="color:var(--muted);font-size:.85em">Section</span><span class="lock-badge">🔒 معاينة مدفوعة</span></h3>
+      <p class="sheet-sub">الارتفاع الصافي، طبقات العزل والتشطيب، بناء السقف، والأرضية على قواعد خرسانية.</p>
+      <div class="preview-wrap"><div class="drawing"><svg class="preview-svg" viewBox="0 0 900 380" role="img" aria-label="معاينة نموذجية مبسطة لقطاع بيت حاوية يوضح العزل والسقف والقواعد">
+<defs><pattern id="insulHatch" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#fdebc8"/><line x1="0" y1="0" x2="0" y2="12" stroke="#e0a11c" stroke-width="4"/></pattern></defs>
+<rect width="900" height="380" fill="#fbfdff"/>
+<rect x="250" y="52" width="400" height="16" rx="3" fill="#12263a"/>
+<rect x="262" y="68" width="376" height="18" fill="url(#insulHatch)" stroke="#a86e0d" stroke-width="2"/>
+<rect x="262" y="86" width="376" height="10" fill="#fff" stroke="#b9cfe2" stroke-width="2"/>
+<rect x="262" y="86" width="18" height="196" fill="url(#insulHatch)" stroke="#a86e0d" stroke-width="2"/>
+<rect x="620" y="86" width="18" height="196" fill="url(#insulHatch)" stroke="#a86e0d" stroke-width="2"/>
+<rect x="280" y="96" width="340" height="186" fill="#eef6fc"/>
+<rect x="520" y="126" width="86" height="96" fill="#bfe0f5" stroke="#33506b" stroke-width="4"/>
+<line x1="563" y1="126" x2="563" y2="222" stroke="#33506b" stroke-width="3"/>
+<circle cx="390" cy="176" r="17" fill="#33506b"/>
+<path d="M390 193 v52 M390 212 l-26 22 M390 212 l26 22 M390 245 l-22 37 M390 245 l22 37" stroke="#33506b" stroke-width="9" stroke-linecap="round" fill="none"/>
+<rect x="262" y="282" width="376" height="14" fill="#b08968" stroke="#7a5230" stroke-width="2"/>
+<rect x="282" y="296" width="76" height="42" fill="#c3d3e2" stroke="#5b7186" stroke-width="3"/>
+<rect x="542" y="296" width="76" height="42" fill="#c3d3e2" stroke="#5b7186" stroke-width="3"/>
+<line x1="60" y1="340" x2="840" y2="340" stroke="#7a9a72" stroke-width="7"/>
+<g stroke="#5b7186" stroke-width="3"><line x1="700" y1="96" x2="700" y2="282"/><line x1="688" y1="96" x2="712" y2="96"/><line x1="688" y1="282" x2="712" y2="282"/></g>
+<text x="716" y="196" font-size="20" font-weight="700" fill="#33506b" direction="ltr">ارتفاع صافٍ 2.39 م</text>
+<text x="238" y="46" text-anchor="end" font-size="20" font-weight="700" fill="#33506b" direction="ltr">سقف معزول</text>
+<line x1="246" y1="52" x2="330" y2="66" stroke="#5b7186" stroke-width="3"/>
+<text x="238" y="176" text-anchor="end" font-size="20" font-weight="700" fill="#a86e0d" direction="ltr">عزل حراري</text>
+<line x1="246" y1="170" x2="266" y2="170" stroke="#5b7186" stroke-width="3"/>
+<text x="238" y="322" text-anchor="end" font-size="20" font-weight="700" fill="#33506b" direction="ltr">قاعدة خرسانية</text>
+<line x1="246" y1="316" x2="284" y2="316" stroke="#5b7186" stroke-width="3"/>
+</svg></div></div>
+    </div>
+
+    <div class="sheet" aria-label="معاينة النموذج ثلاثي الأبعاد">
+      <h3>النموذج ثلاثي الأبعاد <span style="color:var(--muted);font-size:.85em">3D Massing</span><span class="lock-badge">🔒 معاينة مدفوعة</span></h3>
+      <p class="sheet-sub">معاينة كتلية مبسّطة منخفضة الدقة لترتيب حاوياتك المختار، بلا فتحات. اسحب بالفأرة أو بالإصبع لتدويرها؛ منظور الحزمة الكاملة بالفتحات والتشطيب يُسلَّم مع الطلب.</p>
+      <div class="preview-wrap"><canvas id="view3d" aria-label="نموذج ثلاثي الأبعاد قابل للتدوير بالسحب"></canvas></div>
+      <div class="view3d-bar">
+        <button type="button" class="btn btn-ghost btn-small" id="rotate3dBtn" aria-pressed="false">تدوير تلقائي</button>
+        <button type="button" class="btn btn-ghost btn-small" id="reset3dBtn">إعادة الزاوية</button>
+        <span class="hint3d">اسحب للتدوير · العلامة المائية تزول في الحزمة المدفوعة</span>
+      </div>
+    </div>
+
+    <div class="sheet" aria-label="معاينة التصميم الداخلي">
+      <h3>التصميم الداخلي <span style="color:var(--muted);font-size:.85em">Interior Design</span><span class="lock-badge">🔒 معاينة مدفوعة</span></h3>
+      <p class="sheet-sub">معاينات نموذجية مبسّطة للصالة والمطبخ وغرفة النوم. جرّب تغيير النمط؛ تصورات مخططك بمساحاته الفعلية تُسلَّم في الحزمة:</p>
+      <div class="style-seg" id="styleSeg" role="group" aria-label="نمط التصميم الداخلي">
+        <button type="button" data-style="modern" class="active">عصري Modern</button>
+        <button type="button" data-style="wood">خشب دافئ Warm Wood</button>
+        <button type="button" data-style="minimal">بسيط Minimal</button>
+      </div>
+      <div class="preview-wrap"><div class="drawing"><svg class="preview-svg" id="interiorPreview" data-style="modern" viewBox="0 0 900 360" role="img" aria-label="معاينة نموذجية مبسطة لتصميم داخلي: صالة ومطبخ وغرفة نوم">
+<rect width="900" height="360" fill="#f7fbfe"/>
+<g>
+<rect x="10" y="18" width="280" height="300" rx="10" style="fill:var(--int-wall)" stroke="#dbe6ef" stroke-width="3"/>
+<polygon points="28,318 272,318 232,238 68,238" style="fill:var(--int-floor)"/>
+<rect x="206" y="52" width="58" height="118" rx="4" fill="#bfe0f5" stroke="#8aa0b4" stroke-width="4"/>
+<line x1="150" y1="18" x2="150" y2="58" stroke="#5b7186" stroke-width="4"/>
+<polygon points="128,84 172,84 150,56" style="fill:var(--int-accent)"/>
+
+<rect x="42" y="84" width="128" height="76" rx="5" fill="#12263a"/>
+<rect x="34" y="196" width="212" height="62" rx="12" style="fill:var(--int-sofa)"/>
+<rect x="34" y="176" width="212" height="34" rx="12" style="fill:var(--int-sofa)" opacity=".82"/>
+<rect x="86" y="272" width="108" height="16" rx="5" style="fill:var(--int-wood)"/>
+<circle cx="258" cy="210" r="20" fill="#9fd3a8"/><rect x="248" y="228" width="20" height="30" rx="4" style="fill:var(--int-wood)"/>
+<text x="150" y="346" text-anchor="middle" font-size="20" font-weight="700" fill="#33506b">صالة المعيشة</text>
+</g><g>
+<rect x="310" y="18" width="280" height="300" rx="10" style="fill:var(--int-wall)" stroke="#dbe6ef" stroke-width="3"/>
+<polygon points="328,318 572,318 532,238 368,238" style="fill:var(--int-floor)"/>
+<rect x="506" y="52" width="58" height="118" rx="4" fill="#bfe0f5" stroke="#8aa0b4" stroke-width="4"/>
+<line x1="450" y1="18" x2="450" y2="58" stroke="#5b7186" stroke-width="4"/>
+<polygon points="428,84 472,84 450,56" style="fill:var(--int-accent)"/>
+
+<rect x="338" y="66" width="150" height="52" rx="5" style="fill:var(--int-wood)"/>
+<line x1="388" y1="66" x2="388" y2="118" stroke="#fff" stroke-width="4" opacity=".6"/>
+<line x1="438" y1="66" x2="438" y2="118" stroke="#fff" stroke-width="4" opacity=".6"/>
+<rect x="330" y="168" width="196" height="16" rx="4" fill="#fff" stroke="#b9cfe2" stroke-width="3"/>
+<rect x="338" y="184" width="180" height="74" rx="5" style="fill:var(--int-accent)"/>
+<line x1="398" y1="184" x2="398" y2="258" stroke="#fff" stroke-width="4" opacity=".55"/>
+<line x1="458" y1="184" x2="458" y2="258" stroke="#fff" stroke-width="4" opacity=".55"/>
+<circle cx="368" cy="160" r="10" fill="#33506b"/><circle cx="396" cy="160" r="10" fill="#33506b"/>
+<rect x="392" y="276" width="116" height="14" rx="5" style="fill:var(--int-wood)"/>
+<circle cx="420" cy="306" r="12" style="fill:var(--int-soft)"/><circle cx="480" cy="306" r="12" style="fill:var(--int-soft)"/>
+<text x="450" y="346" text-anchor="middle" font-size="20" font-weight="700" fill="#33506b">المطبخ</text>
+</g><g>
+<rect x="610" y="18" width="280" height="300" rx="10" style="fill:var(--int-wall)" stroke="#dbe6ef" stroke-width="3"/>
+<polygon points="628,318 872,318 832,238 668,238" style="fill:var(--int-floor)"/>
+<rect x="806" y="52" width="58" height="118" rx="4" fill="#bfe0f5" stroke="#8aa0b4" stroke-width="4"/>
+<line x1="750" y1="18" x2="750" y2="58" stroke="#5b7186" stroke-width="4"/>
+<polygon points="728,84 772,84 750,56" style="fill:var(--int-accent)"/>
+
+<rect x="648" y="108" width="204" height="86" rx="10" style="fill:var(--int-wood)"/>
+<rect x="664" y="186" width="80" height="34" rx="10" fill="#fff"/>
+<rect x="756" y="186" width="80" height="34" rx="10" fill="#fff"/>
+<rect x="640" y="218" width="220" height="72" rx="10" style="fill:var(--int-accent)"/>
+<rect x="640" y="218" width="220" height="26" rx="10" fill="#fff" opacity=".85"/>
+<rect x="622" y="196" width="26" height="52" rx="4" style="fill:var(--int-wood)"/>
+<rect x="852" y="196" width="26" height="52" rx="4" style="fill:var(--int-wood)"/>
+<text x="750" y="346" text-anchor="middle" font-size="20" font-weight="700" fill="#33506b">غرفة النوم</text>
+</g>
+</svg></div></div>
+      <p class="sheet-sub" style="margin-top:10px">صالة المعيشة · المطبخ · غرفة النوم — معاينات نموذجية بالنمط المختار.</p>
+    </div>
+
+    <div class="sheet" aria-label="معاينة جدول الكميات وتقدير التكلفة">
+      <h3>جدول الكميات وتقدير التكلفة <span style="color:var(--muted);font-size:.85em">BOQ &amp; Cost Estimate</span><span class="lock-badge">🔒 معاينة مدفوعة</span></h3>
+      <p class="sheet-sub">هذه بنود جدول الكميات التي ستُحسب من مخططك المختار (مساحات الفراغات وعدد الفتحات والجدران) وتُسلَّم أرقامها في الحزمة المدفوعة فقط — لا تظهر الكميات ولا المجاميع في هذه المعاينة. أسعار الوحدات استرشادية ويمكنك تعديلها وستُرفق أسعارك المعدّلة مع طلبك.</p>
+      <div class="table-wrap" style="margin:0">
+        <table class="boq-table">
+          <thead><tr><th>البند</th><th>الوحدة</th><th class="num">الكمية</th><th class="num">سعر الوحدة (ر.س)</th><th class="num">المبلغ (ر.س)</th></tr></thead>
+          <tbody id="boqBody">
+            <tr><td data-boq-name="container">حاوية (شراء وتجهيز فتحات)</td><td>حاوية</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="container" data-default="18500" value="18500" aria-label="سعر وحدة حاوية (شراء وتجهيز فتحات)"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+            <tr><td data-boq-name="foundation">قواعد خرسانية وتسوية موقع</td><td>قاعدة</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="foundation" data-default="800" value="800" aria-label="سعر وحدة قواعد خرسانية وتسوية موقع"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+            <tr><td data-boq-name="insulation">عزل حراري للجدران والسقف</td><td>م²</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="insulation" data-default="120" value="120" aria-label="سعر وحدة عزل حراري للجدران والسقف"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+            <tr><td data-boq-name="partitions">قواطع داخلية (هيكل + جبس)</td><td>م²</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="partitions" data-default="180" value="180" aria-label="سعر وحدة قواطع داخلية (هيكل + جبس)"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+            <tr><td data-boq-name="mainDoor">باب رئيسي</td><td>باب</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="mainDoor" data-default="2500" value="2500" aria-label="سعر وحدة باب رئيسي"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+            <tr><td data-boq-name="doors">أبواب داخلية</td><td>باب</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="doors" data-default="900" value="900" aria-label="سعر وحدة أبواب داخلية"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+            <tr><td data-boq-name="windows">نوافذ ألمنيوم بزجاج مزدوج</td><td>م²</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="windows" data-default="650" value="650" aria-label="سعر وحدة نوافذ ألمنيوم بزجاج مزدوج"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+            <tr><td data-boq-name="flooring">أرضيات (باركيه / SPC)</td><td>م²</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="flooring" data-default="140" value="140" aria-label="سعر وحدة أرضيات (باركيه / SPC)"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+            <tr><td data-boq-name="painting">دهانات داخلية</td><td>م²</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="painting" data-default="35" value="35" aria-label="سعر وحدة دهانات داخلية"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+            <tr><td data-boq-name="kitchen">وحدات مطبخ سفلية وعلوية</td><td>م طولي</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="kitchen" data-default="2200" value="2200" aria-label="سعر وحدة وحدات مطبخ سفلية وعلوية"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+            <tr><td data-boq-name="bath">طقم حمام / دورة مياه كامل</td><td>طقم</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="bath" data-default="6500" value="6500" aria-label="سعر وحدة طقم حمام / دورة مياه كامل"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+            <tr><td data-boq-name="electrical">نقاط كهرباء وإنارة (تقديري)</td><td>نقطة</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="electrical" data-default="250" value="250" aria-label="سعر وحدة نقاط كهرباء وإنارة (تقديري)"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+            <tr><td data-boq-name="plumbing">نقاط سباكة وصرف (تقديري)</td><td>نقطة</td><td class="num"><span class="locked-num" aria-label="كمية مدفوعة مخفية">•••</span></td><td class="num"><input class="rate" type="number" min="0" step="10" data-rate="plumbing" data-default="600" value="600" aria-label="سعر وحدة نقاط سباكة وصرف (تقديري)"></td><td class="num"><span class="locked-num" aria-label="مبلغ مدفوع مخفي">•••</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="boq-total">
+        <span>الإجمالي التقديري:</span>
+        <span class="sum locked-num" id="boqTotal">••• ر.س</span>
+        <span style="font-weight:500;color:#33506b">تقدير أولي استرشادي، ليس عرض سعر. لا يشمل الأرض والتراخيص والتوصيلات الخارجية.</span>
+      </div>
+    </div>
+
+    <div class="sheet" aria-label="لوحات حزمة الرسومات">
+      <h3>حزمة الرسومات <span style="color:var(--muted);font-size:.85em">Drawing Package</span><span class="lock-badge">🔒 مدفوعة</span></h3>
+      <p class="sheet-sub">لوحات الحزمة الكاملة لمخططك المختار، تُسلَّم مرتبة وقابلة للطباعة بعد الطلب:</p>
+      <ul class="sheet-list">
+        <li>A-01 المخطط الأرضي Floor Plan</li>
+        <li>A-02 الواجهة الأمامية</li>
+        <li>A-03 الواجهة الجانبية</li>
+        <li>A-04 الواجهة الخلفية</li>
+        <li>A-05 القطاع Section</li>
+        <li>A-06 منظور 3D</li>
+        <li>A-07 التصميم الداخلي</li>
+        <li>Q-01 جدول الكميات BOQ والتكلفة</li>
+      </ul>
+      <div class="order-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="printPkgBtn">🔒 طباعة الحزمة كاملة</button>
+        <button type="button" class="btn btn-ghost btn-small" id="dlPkgBtn">🔒 تنزيل لوحات الحزمة</button>
+      </div>
+    </div>
+
+    <div class="order-box" id="orderBox">
+      <h3>اطلب الحزمة الكاملة — <span data-package-price>499</span> ر.س</h3>
+      <ol>
+        <li>انسخ ملخص الطلب بالأسفل (مدخلاتك والمخطط المختار والسعر).</li>
+        <li>الصقه في نموذج تواصل ORMITA وأرسله.</li>
+        <li>نؤكد نطاق الحزمة ونرسل لك رابط دفع آمناً أو فاتورة — لا دفع ولا بيانات بطاقة داخل هذه الصفحة.</li>
+        <li>بعد تأكيد الدفع تُسلَّم الحزمة الكاملة بلا علامة مائية: اللوحات والكميات والتكلفة.</li>
+      </ol>
+      <div class="order-actions">
+        <a class="btn btn-accent" href="https://ormita.netlify.app/index.html#contact" target="_blank" rel="noopener">اطلب الحزمة الكاملة عبر ORMITA</a>
+        <button type="button" class="btn btn-ghost" id="copyOrderBtn">نسخ ملخص الطلب</button>
+      </div>
+      <p style="margin:12px 0 0;font-size:.88rem;color:#7a5a44">السعر <span data-package-price>499</span> ر.س سعر إطلاق استرشادي وقد يتغير؛ السعر المؤكد هو ما يصلك في ردنا قبل الدفع.</p>
+    </div>
+
+    <p class="disclaimer"><b>حدود الحزمة بصراحة:</b> الواجهات والقطاع والنموذج ثلاثي الأبعاد والتصميم الداخلي وجدول الكميات رسومات تصميم أولية (Concept / Preliminary) جاهزة للمراجعة واتخاذ القرار، وليست مخططات تنفيذية معتمدة. التنفيذ الفعلي يتطلب مراجعة واعتماد مكتب هندسي مرخّص: تصميم إنشائي وقواعد، كهرباء وسباكة وتكييف (MEP)، مطابقة كود البناء السعودي، وتراخيص البلدية حسب الموقع.</p>
   </section>
 
   <!-- ===================== INFO ===================== -->
@@ -467,13 +795,14 @@
     <div class="sec-head" style="margin-top:22px"><h2>نماذج قادمة</h2></div>
     <p class="sec-sub">المولّد مبني ليتوسع: نفس محرك التوزيع سيخدم نماذج أخرى لاحقاً.</p>
     <div class="future">
-      <span>فيلا — قريباً</span><span>شقة — قريباً</span><span>استراحة — قريباً</span><span>مكتب موقع — قريباً</span><span>تقدير تكلفة تقريبي — قريباً</span>
+      <span>فيلا — قريباً</span><span>شقة — قريباً</span><span>استراحة — قريباً</span><span>مكتب موقع — قريباً</span>
     </div>
   </section>
 
   <section class="block info-sec" id="faq" aria-label="الأسئلة الشائعة">
     <div class="sec-head"><h2>أسئلة شائعة</h2></div>
-    <details class="faq"><summary>هل هذه المخططات صالحة للتنفيذ مباشرة؟</summary><p>لا. هذه مخططات تصوّر أولية (Concept) لدراسة التوزيع والمساحات واتخاذ قرار قبل التصميم التفصيلي. التنفيذ يحتاج مخططات معمارية وإنشائية وكهرباء وسباكة من مكتب هندسي، ومراجعة اشتراطات البلدية والتراخيص في موقعك.</p></details>
+    <details class="faq"><summary>هل هذه المخططات صالحة للتنفيذ مباشرة؟</summary><p>لا. المخططات المجانية وحزمة التصميم الكاملة المدفوعة رسومات تصميم أولية (Concept / Preliminary) لدراسة التوزيع والواجهات والكميات واتخاذ قرار قبل التصميم التفصيلي. التنفيذ يحتاج مراجعة واعتماد مكتب هندسي مرخّص: مخططات معمارية وإنشائية وكهرباء وسباكة وتكييف، ومطابقة كود البناء السعودي واشتراطات البلدية والتراخيص في موقعك.</p></details>
+    <details class="faq"><summary>ما الفرق بين المجاني وحزمة التصميم الكاملة؟</summary><p>المجاني: ثلاثة بدائل مخطط أرضي وتنزيل المختار. المدفوع (<span data-package-price>499</span> ر.س بسعر الإطلاق): الواجهات والقطاع والنموذج ثلاثي الأبعاد والتصميم الداخلي وجدول الكميات BOQ وتقدير التكلفة وحزمة لوحات قابلة للطباعة، بلا علامة مائية. الطلب عبر نموذج تواصل ORMITA؛ نؤكد النطاق ونرسل رابط دفع آمناً أو فاتورة، ولا يوجد دفع داخل هذه الصفحة.</p></details>
     <details class="faq"><summary>كم حاوية أحتاج لبيت عائلي صغير؟</summary><p>حاويتان 40ft (نحو 59 م²) تكفيان عادة لغرفتين وصالة ومجلس وحمام ونصف. ثلاث حاويات (نحو 89 م²) تمنح ثلاث غرف وراحة أكبر. جرّب مؤشر الملاءمة في المولّد: إذا تجاوز 100% فطلبك أكبر من المساحة.</p></details>
     <details class="faq"><summary>ما الفرق بين الترتيبات الأربعة؟</summary><p>الصف الواحد أبسط وأرخص إنشائياً ويعطي عرضاً أوسع. شكل L يفصل جناح الضيوف عن جناح النوم ويحتضن حديقة. المتوازية بفناء تدخل الإضاءة والتهوية لقلب البيت. المكدّسة دورين توفّر مساحة الأرض وتناسب القطع الضيقة.</p></details>
     <details class="faq"><summary>هل يمكنني التوسع لاحقاً بعد البناء؟</summary><p>نعم، هذه ميزة الحاويات الأساسية: صمّم اليوم بحاويتين واترك جهة مفتوحة لإضافة ثالثة بجانبهما أو فوقهما، مع تجهيز قواعدها من البداية إن أمكن.</p></details>
@@ -512,10 +841,14 @@
 /* ================= state ================= */
 var SIZES = { "20": { L: 6.06, W: 2.44 }, "40": { L: 12.19, W: 2.44 } };
 var ARR_NAMES = { row: "صف واحد", l: "شكل L", courtyard: "متوازية بفناء داخلي", stacked: "مكدّسة — دورين" };
+/* Paid full design package — launch price (SAR). Change here only. */
+var PACKAGE_PRICE_SAR = 499;
+var CONTAINER_H = 2.59, CLEAR_H = 2.39, PLINTH_H = 0.3;
 var state = {
   size: "40", count: 2, arr: "row", bed: 2, bath: 1.5, kitchen: "open",
   extras: { majlis: true, laundry: false, storage: false, office: false, balcony: false, dressing: false },
-  unit: "m2", furniture: true, seed: 0, selected: 0
+  unit: "m2", furniture: true, seed: 0, selected: 0,
+  interiorStyle: "modern", rates: {}
 };
 var variations = [];   /* {name, pros, watch, zones, wings, courtyard, total, svg} */
 var stale = false;
@@ -1211,6 +1544,7 @@ function generate(scroll){
   $("staleNote").classList.remove("show");
   renderCards();
   updateSelectedBar();
+  renderPackage();
   if (scroll) $("results").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function markStale(){
@@ -1272,8 +1606,211 @@ $("addContainer").addEventListener("click", function(){
 $("planCards").addEventListener("click", function(e){
   var b = e.target.closest("[data-select]"); if (!b) return;
   state.selected = parseInt(b.dataset.select, 10);
-  renderCards(); updateSelectedBar();
+  renderCards(); updateSelectedBar(); renderPackage();
   toast("اخترت البديل " + (state.selected + 1));
+});
+
+/* ================= PAID PACKAGE (preview only) =================
+   The full package (elevations, section, interiors, BOQ quantities and
+   totals) is generated and delivered offline after order + payment
+   confirmation. This page ships only simplified inline-SVG sample previews,
+   BOQ item names with editable indicative rates, and a simplified
+   low-resolution massing teaser of the chosen arrangement. */
+var view3d = { az: -0.65, el: 0.6, auto: false, raf: 0 };
+function massingBoxes(){
+  var v = variations[state.selected];
+  if (!v) return [];
+  var boxes = [];
+  v.wings.forEach(function(wing, wi){
+    wing.containers.forEach(function(c){
+      var y = c.y, z = 0;
+      if (state.arr === "stacked" && wi === 1) { y = c.y - wing.y; z = CONTAINER_H; }
+      boxes.push({ x: c.x, y: y, w: c.w, d: c.h, z: z });
+    });
+  });
+  return boxes;
+}
+function draw3D(){
+  var canvas = $("view3d");
+  if (!canvas) return;
+  var boxes = massingBoxes();
+  if (!boxes.length) return;
+  /* deliberately low internal resolution: a degraded teaser, not the
+     paid 3D deliverable */
+  var W = 320, H = 200;
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9, maxZ = 0;
+  boxes.forEach(function(b){
+    minX = Math.min(minX, b.x); minY = Math.min(minY, b.y);
+    maxX = Math.max(maxX, b.x + b.w); maxY = Math.max(maxY, b.y + b.d);
+    maxZ = Math.max(maxZ, b.z + CONTAINER_H);
+  });
+  var totalH = PLINTH_H + maxZ;
+  var cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  var diag = Math.sqrt(Math.pow(maxX - minX, 2) + Math.pow(maxY - minY, 2));
+  var scale = Math.min(W / (diag * 1.15), H / (diag * 0.52 + totalH * 1.3));
+  var cosA = Math.cos(view3d.az), sinA = Math.sin(view3d.az);
+  var cosE = Math.cos(view3d.el), sinE = Math.sin(view3d.el);
+  function proj(x, y, z){
+    var dx = x - cx, dy = y - cy;
+    var x1 = dx * cosA - dy * sinA, y1 = dx * sinA + dy * cosA;
+    return { sx: W / 2 + x1 * scale,
+             sy: H / 2 + (y1 * sinE - (z - totalH / 2) * cosE) * scale,
+             depth: y1 * cosE + z * sinE };
+  }
+  function poly(pts, fill, stroke){
+    ctx.beginPath();
+    pts.forEach(function(pt, i){ if (i === 0) ctx.moveTo(pt.sx, pt.sy); else ctx.lineTo(pt.sx, pt.sy); });
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+  var gm = 2.2;
+  poly([[minX-gm,minY-gm],[maxX+gm,minY-gm],[maxX+gm,maxY+gm],[minX-gm,maxY+gm]]
+    .map(function(pt){ return proj(pt[0], pt[1], 0); }), "#dcead9", "#b7d0b2");
+  var faces = [];
+  function addFace(corners, normal, fill){
+    var ny1 = normal[0] * sinA + normal[1] * cosA;
+    if (ny1 * cosE + normal[2] * sinE <= 0.02) return;
+    var pts = corners.map(function(c){ return proj(c[0], c[1], c[2]); });
+    var depth = pts.reduce(function(sum, pt){ return sum + pt.depth; }, 0) / pts.length;
+    faces.push({ pts: pts, depth: depth, fill: fill });
+  }
+  boxes.forEach(function(b){
+    var z0 = PLINTH_H + b.z, z1 = z0 + CONTAINER_H;
+    var x0 = b.x, x1 = b.x + b.w, y0 = b.y, y1 = b.y + b.d;
+    addFace([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]], [0,1,0], "#c3d6e6");
+    addFace([[x1,y0,z0],[x0,y0,z0],[x0,y0,z1],[x1,y0,z1]], [0,-1,0], "#a9c0d4");
+    addFace([[x1,y1,z0],[x1,y0,z0],[x1,y0,z1],[x1,y1,z1]], [1,0,0], "#b4cadd");
+    addFace([[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1]], [-1,0,0], "#9db6cc");
+    addFace([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], [0,0,1], "#eef4f9");
+  });
+  faces.sort(function(a, b){ return a.depth - b.depth; });
+  faces.forEach(function(f){ poly(f.pts, f.fill, "rgba(18,38,58,0.4)"); });
+  var nPt = proj(cx, minY - gm - 0.4, 0), cPt = proj(cx, cy, 0);
+  ctx.strokeStyle = "#1d6fb8"; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(cPt.sx, cPt.sy); ctx.lineTo(nPt.sx, nPt.sy); ctx.stroke();
+  ctx.fillStyle = "#1d6fb8"; ctx.font = "700 11px Rubik,sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("N", nPt.sx, nPt.sy - 4);
+}
+function init3D(){
+  var canvas = $("view3d"), dragging = false, lx = 0, ly = 0;
+  canvas.addEventListener("pointerdown", function(e){
+    dragging = true; lx = e.clientX; ly = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    view3d.az += (e.clientX - lx) * 0.01;
+    view3d.el = Math.max(0.15, Math.min(1.25, view3d.el - (e.clientY - ly) * 0.006));
+    lx = e.clientX; ly = e.clientY;
+    draw3D();
+  });
+  ["pointerup", "pointercancel"].forEach(function(ev){
+    canvas.addEventListener(ev, function(){ dragging = false; });
+  });
+  $("reset3dBtn").addEventListener("click", function(){
+    view3d.az = -0.65; view3d.el = 0.6; draw3D();
+  });
+  $("rotate3dBtn").addEventListener("click", function(){
+    view3d.auto = !view3d.auto;
+    this.textContent = view3d.auto ? "إيقاف التدوير" : "تدوير تلقائي";
+    this.setAttribute("aria-pressed", view3d.auto ? "true" : "false");
+    if (view3d.auto) {
+      var tick = function(){
+        if (!view3d.auto) return;
+        view3d.az += 0.012; draw3D();
+        view3d.raf = requestAnimationFrame(tick);
+      };
+      tick();
+    } else cancelAnimationFrame(view3d.raf);
+  });
+}
+function renderPackage(){
+  var v = variations[state.selected];
+  if (!v) return;
+  $("elevSub").textContent = "معاينة نموذجية مبسّطة. لوحات بديل " + (state.selected + 1) +
+    " (" + v.name + ") — " + specLine() +
+    " — تُرسم من مخططك المختار وتُسلَّم في الحزمة: تموّج الحاوية ومواضع الأبواب والنوافذ والسقف وخط الأرض وأبعاد الارتفاع.";
+  /* container rate default follows the chosen size unless user edited it */
+  var nameCell = document.querySelector('[data-boq-name="container"]');
+  if (nameCell) nameCell.textContent = "حاوية " + state.size + "ft (شراء وتجهيز فتحات)";
+  var rateInput = document.querySelector('input[data-rate="container"]');
+  if (rateInput && state.rates.container == null) {
+    rateInput.value = state.size === "40" ? 18500 : 11500;
+    rateInput.dataset.default = rateInput.value;
+  }
+  requestAnimationFrame(draw3D);
+}
+
+/* paid package events */
+$("styleSeg").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-style]"); if (!b) return;
+  state.interiorStyle = b.dataset.style;
+  document.querySelectorAll("#styleSeg button").forEach(function(x){
+    x.classList.toggle("active", x.dataset.style === state.interiorStyle);
+  });
+  $("interiorPreview").dataset.style = state.interiorStyle;
+});
+$("boqBody").addEventListener("input", function(e){
+  var input = e.target.closest("input[data-rate]"); if (!input) return;
+  /* Edited rates are attached to the order summary; quantities and
+     amounts are computed and delivered only with the paid package. */
+  state.rates[input.dataset.rate] = Math.max(0, parseFloat(input.value) || 0);
+});
+function lockedAction(){
+  toast("هذه اللوحات ضمن حزمة التصميم الكاملة المدفوعة — اطلبها بالأسفل");
+  $("orderBox").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("printPkgBtn").addEventListener("click", lockedAction);
+$("dlPkgBtn").addEventListener("click", lockedAction);
+$("copyOrderBtn").addEventListener("click", function(){
+  var v = variations[state.selected]; if (!v) return;
+  var notes = $("notes").value.trim();
+  var lines = [
+    "طلب حزمة التصميم الكاملة — بيت حاوية (ORMITA)",
+    "السعر المعلن: " + PACKAGE_PRICE_SAR + " ر.س (سعر إطلاق استرشادي)",
+    "",
+    "المخطط المختار: بديل " + (state.selected + 1) + " — " + v.name,
+    specLine(),
+    "أبعاد البصمة: " + footprintText(),
+    "نمط التصميم الداخلي المفضل: " + ({ modern: "عصري Modern", wood: "خشب دافئ Warm Wood", minimal: "بسيط Minimal" })[state.interiorStyle],
+    "",
+    "الفراغات:"
+  ];
+  v.roomList.forEach(function(r){ lines.push("- " + r.name + ": " + fmtArea(r.area)); });
+  if (notes) lines.push("", "ملاحظاتي: " + notes);
+  var edited = [];
+  document.querySelectorAll("#boqBody input[data-rate]").forEach(function(input){
+    if (parseFloat(input.value) !== parseFloat(input.dataset.default)) {
+      var row = input.closest("tr");
+      edited.push("- " + row.cells[0].textContent + ": " + input.value + " ر.س/" + row.cells[1].textContent);
+    }
+  });
+  if (edited.length) lines.push("", "أسعار وحدات عدّلتها بنفسي لتقدير التكلفة:").push.apply(lines, edited);
+  lines.push("", "المطلوب: الواجهات Elevations + القطاع Section + نموذج 3D + التصميم الداخلي + جدول الكميات BOQ وتقدير التكلفة + حزمة لوحات قابلة للطباعة.",
+             "أفهم أنها رسومات تصميم أولية للمراجعة، والتنفيذ يتطلب اعتماد مكتب هندسي مرخّص وتراخيص البلدية.",
+             "بانتظار تأكيد النطاق ورابط دفع آمن أو فاتورة.");
+  var text = lines.join("\n");
+  function done(){ toast("تم نسخ ملخص الطلب — الصقه في نموذج تواصل ORMITA"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (err) { toast("تعذّر النسخ تلقائياً"); }
+    ta.remove();
+  }
+});
+init3D();
+/* every visible price comes from the single PACKAGE_PRICE_SAR constant */
+document.querySelectorAll("[data-package-price]").forEach(function(el){
+  el.textContent = PACKAGE_PRICE_SAR;
 });
 
 /* downloads + copy */
