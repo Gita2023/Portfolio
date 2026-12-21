@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<title>الخدمات الهندسية ومخططات بيوت الحاويات | ORMITA</title>
+<meta name="description" content="خدمات هندسية من ORMITA: مخططات بيوت حاويات تفاعلية، إشراف وفحص موقع، جودة تشطيبات، تقارير تقدم وكميات، ولوحات متابعة مشاريع.">
+<link rel="canonical" href="https://ormita.netlify.app/engineering.html">
+<meta property="og:title" content="الخدمات الهندسية | ORMITA">
+<meta property="og:description" content="مخططات بيوت حاويات تفاعلية وخدمات إشراف وفحص وتقارير هندسية.">
+<meta property="og:image" content="https://ormita.netlify.app/og-orbit.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12263a; --muted:#5b7186; --accent:#e4572e; --accent-dark:#c7431f;
+    --blue:#1d6fb8; --band:#e8f2fa; --band2:#f4f8fb; --card:#fff; --line:#dbe6ef;
+    --green:#178a50; --amber:#a86e0d; --red:#c0392b; --radius:20px;
+    --shadow:0 10px 30px rgba(18,38,58,.08);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"IBM Plex Sans Arabic",system-ui,sans-serif; color:var(--ink);
+    background:var(--band2); line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,textarea{font:inherit}
+  button{cursor:pointer}
+  button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{
+    outline:3px solid rgba(29,111,184,.45); outline-offset:2px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .site-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .brand .mark{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ink)}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;line-height:1.2}
+  nav.main{margin-inline-start:auto;display:flex;gap:4px;flex-wrap:wrap}
+  nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+  nav.main a:hover{background:var(--band)}
+  /* ---------- hero / generator band ---------- */
+  .hero{
+    background:
+      repeating-linear-gradient(90deg, rgba(29,111,184,.05) 0 2px, transparent 2px 46px),
+      linear-gradient(180deg,var(--band),#f7fbfe);
+    border-bottom:1px solid var(--line);
+    padding:26px 0 30px;
+  }
+  .hero h1{font-family:Rubik,"IBM Plex Sans Arabic",sans-serif;font-size:clamp(1.55rem,4.5vw,2.4rem);line-height:1.3;margin:0 0 8px}
+  .hero h1 .hl{color:var(--accent)}
+  .hero p.lead{margin:0 0 18px;color:#33506b;max-width:720px;font-size:1.02rem}
+  .model-label{font-weight:700;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .models{display:flex;gap:8px;flex-wrap:wrap}
+  .model{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;
+    border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--ink);
+  }
+  .model.active{border-color:var(--accent);background:#fff4ef;color:var(--accent-dark)}
+  .model:disabled{opacity:.55;cursor:not-allowed;font-weight:600}
+  .soon{font-size:.7rem;font-weight:700;background:var(--band);color:var(--blue);border-radius:999px;padding:2px 8px}
+  /* ---------- generator card ---------- */
+  .gen-card{
+    background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+    margin-top:-6px;padding:20px;position:relative;z-index:2;
+  }
+  .gen-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}
+  .field{margin-bottom:18px}
+  .field>label,.field>.flabel{display:block;font-weight:700;margin-bottom:8px}
+  .field .hint{font-weight:500;color:var(--muted);font-size:.85rem}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{
+    flex:1 1 auto;min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);
+    background:#fff;font-weight:700;color:var(--ink);line-height:1.35;
+  }
+  .seg button small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+  .seg button.active{border-color:var(--blue);background:var(--band);color:#0f4c82}
+  .seg button.active small{color:#3d6d99}
+  .stepper-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .stepper-box{background:var(--band2);border:1px solid var(--line);border-radius:16px;padding:12px}
+  .stepper-box .flabel{font-weight:700;margin-bottom:8px;display:block}
+  .stepper{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .stepper button{
+    width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;
+    font-size:1.3rem;font-weight:700;color:var(--blue);line-height:1;display:grid;place-items:center;
+  }
+  .stepper button:active{background:var(--band)}
+  .stepper .val{font-family:Rubik,sans-serif;font-size:1.35rem;font-weight:700;min-width:52px;text-align:center}
+  .stepper .val small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:.7rem;color:var(--muted);font-weight:600}
+  .arr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .arr{
+    border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 8px;min-height:96px;
+    display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;color:var(--ink);text-align:center;
+  }
+  .arr small{font-weight:500;color:var(--muted);font-size:.75rem;line-height:1.4}
+  .arr.active{border-color:var(--blue);background:var(--band)}
+  .arr svg{flex:0 0 auto}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);
+    background:#fff;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:7px;
+  }
+  .chip .dot{width:9px;height:9px;border-radius:50%;background:#c3d3e2}
+  .chip[aria-pressed="true"]{border-color:var(--accent);background:#fff4ef;color:var(--accent-dark)}
+  .chip[aria-pressed="true"] .dot{background:var(--accent)}
+  textarea.notes{
+    width:100%;min-height:74px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;
+    resize:vertical;background:#fff;color:var(--ink);
+  }
+  textarea.notes::placeholder{color:#93a9bd}
+  /* summary panel */
+  .summary{
+    background:linear-gradient(180deg,#f2f8fd,#eaf3fb);border:1px solid #cfe2f2;border-radius:20px;
+    padding:18px;position:sticky;top:78px;
+  }
+  .summary h2{margin:0 0 4px;font-size:1.05rem}
+  .area-big{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}
+  .area-big .num{font-family:Rubik,sans-serif;font-size:2.5rem;font-weight:700;line-height:1;color:var(--ink)}
+  .unit-toggle{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+  .unit-toggle button{border:0;background:transparent;padding:6px 14px;min-height:38px;font-weight:700;color:var(--muted)}
+  .unit-toggle button.active{background:var(--blue);color:#fff}
+  .sum-lines{margin:10px 0;padding:0;list-style:none;font-size:.94rem}
+  .sum-lines li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #c9dcee}
+  .sum-lines li:last-child{border-bottom:0}
+  .sum-lines b{font-weight:700}
+  .fit{margin:14px 0 4px}
+  .fit .fit-label{display:flex;justify-content:space-between;font-size:.88rem;font-weight:700;margin-bottom:6px}
+  .fit-bar{height:12px;border-radius:999px;background:#dcebf7;overflow:hidden}
+  .fit-fill{height:100%;border-radius:999px;background:var(--green);transition:width .35s ease,background .35s ease}
+  .fit-fill.tight{background:#e0a11c}
+  .fit-fill.over{background:var(--red)}
+  .fit-msg{font-size:.9rem;margin:8px 0 0}
+  .fit-msg.ok{color:var(--green)}
+  .fit-msg.tight{color:var(--amber)}
+  .fit-msg.over{color:var(--red);font-weight:600}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
+    padding:10px 22px;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:1rem;
+    text-decoration:none;
+  }
+  .btn-accent{background:var(--accent);color:#fff;width:100%;margin-top:16px;font-size:1.08rem;box-shadow:0 8px 20px rgba(228,87,46,.28)}
+  .btn-accent:hover{background:var(--accent-dark)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+  .btn-blue{background:var(--blue);color:#fff}
+  .btn-small{min-height:44px;padding:8px 16px;font-size:.93rem}
+  .add-cont{margin-top:10px;width:100%}
+  /* ---------- results ---------- */
+  section.block{padding:34px 0 6px}
+  section[id]{scroll-margin-top:84px}
+  @media (max-width:640px){ section[id]{scroll-margin-top:124px} }
+  .sec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head h2{font-family:Rubik,"IBM Plex Sans Arabic",sans-serif;font-size:clamp(1.3rem,3.5vw,1.7rem);margin:0}
+  .sec-head .spacer{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .sec-sub{color:var(--muted);margin:0 0 16px}
+  .stale{
+    display:none;background:#fff7e6;border:1px solid #f0d9a8;color:#7a5606;border-radius:14px;
+    padding:10px 14px;font-weight:600;margin-bottom:14px;
+  }
+  .stale.show{display:block}
+  .plan-card{
+    background:#fff;border:2px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+    padding:18px;margin-bottom:20px;
+  }
+  .plan-card.selected{border-color:var(--accent)}
+  .plan-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .plan-top h3{margin:0;font-size:1.18rem}
+  .badge{font-size:.8rem;font-weight:700;background:var(--band);color:#0f4c82;border-radius:999px;padding:3px 11px}
+  .badge.fav{background:#fff4ef;color:var(--accent-dark)}
+  .plan-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:start}
+  .plan-svg{background:#fbfdff;border:1px solid var(--line);border-radius:16px;padding:8px}
+  .plan-svg svg{display:block;width:100%;height:auto}
+  .room-list{list-style:none;margin:0 0 12px;padding:0}
+  .room-list li{
+    display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.95rem;
+  }
+  .room-list li:last-child{border-bottom:0}
+  .room-list .sw{width:14px;height:14px;border-radius:4px;border:1px solid rgba(18,38,58,.18);flex:0 0 auto}
+  .room-list .ra{margin-inline-start:auto;font-weight:700;font-family:Rubik,sans-serif}
+  .pros{background:#f0f8f2;border:1px solid #cfe8d8;border-radius:14px;padding:10px 14px;font-size:.93rem;margin-bottom:10px}
+  .pros b{color:var(--green)}
+  .watch{background:#fff7e6;border:1px solid #f0d9a8;border-radius:14px;padding:10px 14px;font-size:.93rem;margin-bottom:12px}
+  .watch b{color:var(--amber)}
+  .select-btn{width:100%}
+  .plan-card.selected .select-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+  .selected-bar{
+    background:var(--ink);color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:8px;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .selected-bar .txt{font-weight:700}
+  .selected-bar .txt small{display:block;font-weight:500;color:#b9cbdc}
+  .selected-bar .actions{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .selected-bar .btn-ghost{background:transparent;color:#fff;border-color:#47617c}
+  .selected-bar .btn-ghost:hover{border-color:#fff;color:#fff}
+  /* ---------- info sections ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 8px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+  .step .n{
+    width:38px;height:38px;border-radius:50%;background:var(--band);color:var(--blue);
+    font-family:Rubik,sans-serif;font-weight:700;font-size:1.1rem;display:grid;place-items:center;margin-bottom:10px;
+  }
+  .step h3{margin:0 0 6px;font-size:1.05rem}
+  .step p{margin:0;color:var(--muted);font-size:.95rem}
+  .benefits{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin:10px 0}
+  .benefits div{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .benefits svg{flex:0 0 auto;margin-top:4px}
+  .benefits p{margin:0}
+  .benefits b{display:block}
+  .benefits span{color:var(--muted);font-size:.93rem}
+  .table-wrap{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:.96rem}
+  th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line)}
+  th{background:var(--band);font-weight:700}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{font-family:Rubik,"IBM Plex Sans Arabic",sans-serif}
+  .future{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .future span{background:#fff;border:1.5px dashed #b9cfe2;border-radius:999px;padding:8px 16px;font-weight:600;color:#33506b}
+  details.faq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 18px;margin-bottom:10px}
+  details.faq summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:44px}
+  details.faq p{margin:0 0 14px;color:#33506b}
+  footer{margin-top:36px;background:var(--ink);color:#c7d6e4;padding:26px 0 34px;font-size:.93rem}
+  footer b{color:#fff}
+  .toast{
+    position:fixed;inset-inline:0;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;justify-content:center;z-index:60;pointer-events:none;
+    opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease;
+  }
+  .toast.show{opacity:1;transform:none}
+  .toast span{background:var(--ink);color:#fff;font-weight:700;border-radius:999px;padding:10px 22px;box-shadow:var(--shadow)}
+  @media (max-width:900px){
+    .gen-grid{grid-template-columns:1fr}
+    .summary{position:static}
+    .plan-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .benefits{grid-template-columns:1fr}
+    .arr-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:560px){
+    .stepper-row{grid-template-columns:1fr}
+    nav.main a{padding:8px 8px;font-size:.86rem}
+    .brand small{display:none}
+    .gen-card{padding:16px;border-radius:20px}
+    .plan-card{padding:14px}
+    th,td{padding:10px}
+  }
+  @media print{
+    header.site,.hero,.gen-card,.sec-head .spacer,.selected-bar,.info-sec,footer,.toast,.select-btn{display:none!important}
+    body{background:#fff}
+    .plan-card{display:none;box-shadow:none}
+    .plan-card.selected{display:block;border:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-in">
+    <a class="brand" href="index.html">
+      <img src="/logo.svg" alt="" width="40" height="40" style="border-radius:12px"><span>ORMITA<small>Engineering Services · الخدمات الهندسية</small></span>
+    </a>
+    <nav class="main" aria-label="أقسام الصفحة">
+      <a href="index.html">الرئيسية</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#generator">مولّد المخططات</a>
+      <a href="#results">المخططات</a>
+      <a href="#sizes">مقاسات الحاويات</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>خدمات هندسية عملية، ومخطط بيت حاوية <span class="hl">Floor Plan</span> في ثوانٍ</h1>
+    <p class="lead">من خبرة ميدانية تتجاوز 15 عاماً في الإشراف والفحص الهندسي بالسعودية: صمّم بيت حاوية تفاعلياً هنا، أو اطلب خدمة هندسية لمشروعك — إشراف موقع، فحص تشطيبات، تقارير تقدم وكميات، ولوحات متابعة بالبيانات.</p>
+    <div class="model-label">نوع نموذج البيت</div>
+    <div class="models" role="group" aria-label="نوع نموذج البيت">
+      <button type="button" class="model active" aria-pressed="true">بيت حاوية</button>
+      <button type="button" class="model" disabled>فيلا <span class="soon">قريباً</span></button>
+      <button type="button" class="model" disabled>شقة <span class="soon">قريباً</span></button>
+      <button type="button" class="model" disabled>استراحة <span class="soon">قريباً</span></button>
+      <button type="button" class="model" disabled>مكتب موقع <span class="soon">قريباً</span></button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- ===================== GENERATOR ===================== -->
+  <section class="gen-card" id="generator" aria-label="مولّد المخططات">
+    <div class="gen-grid">
+      <div>
+        <div class="field">
+          <span class="flabel">مقاس الحاوية <span class="hint">Container Size</span></span>
+          <div class="seg" id="sizeSeg" role="group" aria-label="مقاس الحاوية">
+            <button type="button" data-size="20">20ft<small>6.06 × 2.44 م — نحو 14.8 م²</small></button>
+            <button type="button" data-size="40" class="active">40ft<small>12.19 × 2.44 م — نحو 29.7 م²</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="flabel">ترتيب الحاويات</span>
+          <div class="arr-grid" id="arrGrid" role="group" aria-label="ترتيب الحاويات">
+            <button type="button" class="arr active" data-arr="row">
+              <svg width="54" height="30" viewBox="0 0 54 30" fill="none" aria-hidden="true"><rect x="3" y="4" width="48" height="10" rx="2" stroke="#1d6fb8" stroke-width="2"/><rect x="3" y="16" width="48" height="10" rx="2" stroke="#1d6fb8" stroke-width="2"/></svg>
+              صف واحد<small>جنباً إلى جنب، عرض أوسع</small>
+            </button>
+            <button type="button" class="arr" data-arr="l">
+              <svg width="54" height="34" viewBox="0 0 54 34" fill="none" aria-hidden="true"><rect x="3" y="22" width="48" height="9" rx="2" stroke="#1d6fb8" stroke-width="2"/><rect x="40" y="3" width="11" height="28" rx="2" stroke="#1d6fb8" stroke-width="2"/></svg>
+              شكل L<small>جناحان بزاوية قائمة</small>
+            </button>
+            <button type="button" class="arr" data-arr="courtyard">
+              <svg width="54" height="34" viewBox="0 0 54 34" fill="none" aria-hidden="true"><rect x="3" y="3" width="48" height="9" rx="2" stroke="#1d6fb8" stroke-width="2"/><rect x="3" y="22" width="48" height="9" rx="2" stroke="#1d6fb8" stroke-width="2"/><rect x="14" y="14" width="26" height="6" rx="3" fill="#cdeeda"/></svg>
+              متوازية بفناء<small>جناحان حول فناء داخلي</small>
+            </button>
+            <button type="button" class="arr" data-arr="stacked">
+              <svg width="54" height="34" viewBox="0 0 54 34" fill="none" aria-hidden="true"><rect x="8" y="4" width="38" height="11" rx="2" stroke="#e4572e" stroke-width="2"/><rect x="3" y="19" width="48" height="11" rx="2" stroke="#1d6fb8" stroke-width="2"/></svg>
+              مكدّسة — دورين<small>دور أرضي ودور علوي</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="field stepper-row">
+          <div class="stepper-box">
+            <span class="flabel" id="lblCount">عدد الحاويات</span>
+            <div class="stepper" role="group" aria-labelledby="lblCount">
+              <button type="button" data-step="count" data-dir="1" aria-label="زيادة عدد الحاويات">+</button>
+              <span class="val" id="valCount">2</span>
+              <button type="button" data-step="count" data-dir="-1" aria-label="إنقاص عدد الحاويات">−</button>
+            </div>
+          </div>
+          <div class="stepper-box">
+            <span class="flabel" id="lblBed">غرف النوم</span>
+            <div class="stepper" role="group" aria-labelledby="lblBed">
+              <button type="button" data-step="bed" data-dir="1" aria-label="زيادة غرف النوم">+</button>
+              <span class="val" id="valBed">2</span>
+              <button type="button" data-step="bed" data-dir="-1" aria-label="إنقاص غرف النوم">−</button>
+            </div>
+          </div>
+          <div class="stepper-box">
+            <span class="flabel" id="lblBath">الحمامات</span>
+            <div class="stepper" role="group" aria-labelledby="lblBath">
+              <button type="button" data-step="bath" data-dir="1" aria-label="زيادة الحمامات">+</button>
+              <span class="val" id="valBath">1.5</span>
+              <button type="button" data-step="bath" data-dir="-1" aria-label="إنقاص الحمامات">−</button>
+            </div>
+          </div>
+        </div>
+        <p class="hint" style="margin:-8px 0 16px;color:var(--muted);font-size:.85rem">الحمام الكامل = 1، ودورة المياه بدون دش = 0.5. صفر غرف نوم يعني استوديو مفتوح.</p>
+
+        <div class="field">
+          <span class="flabel">نوع المطبخ</span>
+          <div class="seg" id="kitchenSeg" role="group" aria-label="نوع المطبخ">
+            <button type="button" data-kitchen="open" class="active">مفتوح<small>Open Kitchen على الصالة</small></button>
+            <button type="button" data-kitchen="semi">شبه مفتوح<small>Semi-Open بفتحة واسعة</small></button>
+            <button type="button" data-kitchen="closed">مغلق<small>Closed بغرفة مستقلة</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="flabel">فراغات إضافية <span class="hint">اختر ما تحتاجه</span></span>
+          <div class="chips" id="extraChips">
+            <button type="button" class="chip" data-extra="majlis" aria-pressed="true"><span class="dot"></span>مجلس</button>
+            <button type="button" class="chip" data-extra="laundry" aria-pressed="false"><span class="dot"></span>غرفة غسيل</button>
+            <button type="button" class="chip" data-extra="storage" aria-pressed="false"><span class="dot"></span>مخزن</button>
+            <button type="button" class="chip" data-extra="office" aria-pressed="false"><span class="dot"></span>مكتب</button>
+            <button type="button" class="chip" data-extra="balcony" aria-pressed="false"><span class="dot"></span>شرفة</button>
+            <button type="button" class="chip" data-extra="dressing" aria-pressed="false"><span class="dot"></span>غرفة ملابس</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <label for="notes">ملاحظاتك على التصميم <span class="hint">اختياري — تُرفق مع ملخص المخطط المختار</span></label>
+          <textarea class="notes" id="notes" placeholder="مثال: أريد المدخل من جهة الشرق، والمجلس منفصلاً عن الصالة قدر الإمكان…"></textarea>
+        </div>
+      </div>
+
+      <aside class="summary" aria-label="ملخص المساحة">
+        <h2>المساحة الإجمالية</h2>
+        <div class="area-big">
+          <span class="num" id="areaNum">59.5</span>
+          <span class="unit-toggle" role="group" aria-label="وحدة المساحة">
+            <button type="button" id="unitM" class="active">م²</button>
+            <button type="button" id="unitF">ft²</button>
+          </span>
+        </div>
+        <ul class="sum-lines">
+          <li><span>الحاويات</span><b id="sumContainers">2 × 40ft</b></li>
+          <li><span>الترتيب</span><b id="sumArr">صف واحد</b></li>
+          <li><span>أبعاد البصمة</span><b id="sumFoot">12.19 × 4.88 م</b></li>
+          <li><span>الغرف والحمامات</span><b id="sumRooms">2 نوم · 1.5 حمام</b></li>
+        </ul>
+        <div class="fit">
+          <div class="fit-label"><span>ملاءمة الفراغات للمساحة</span><span id="fitPct">—</span></div>
+          <div class="fit-bar"><div class="fit-fill" id="fitFill" style="width:0%"></div></div>
+          <p class="fit-msg ok" id="fitMsg"></p>
+          <button type="button" class="btn btn-ghost btn-small add-cont" id="addContainer" hidden>أضف حاوية لتوسيع المساحة</button>
+        </div>
+        <button type="button" class="btn btn-accent" id="generateBtn">إنشاء المخططات</button>
+        <p style="margin:10px 0 0;font-size:.85rem;color:var(--muted)">ثلاثة بدائل مختلفة في توزيع الفراغات، داخل نفس حدود الحاويات.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTS ===================== -->
+  <section class="block" id="results" aria-label="بدائل المخططات">
+    <div class="sec-head">
+      <h2>بدائل المخطط</h2>
+      <div class="spacer">
+        <button type="button" class="btn btn-ghost btn-small" id="furnitureBtn" aria-pressed="true">الأثاث: ظاهر</button>
+        <button type="button" class="btn btn-ghost btn-small" id="shuffleBtn">خلط البدائل</button>
+      </div>
+    </div>
+    <p class="sec-sub" id="resultsSub"></p>
+    <div class="stale" id="staleNote">غيّرت المدخلات — اضغط «إنشاء المخططات» لتحديث البدائل.</div>
+    <div id="planCards"></div>
+    <div class="selected-bar" id="selectedBar">
+      <div class="txt"><span id="selTitle">المخطط المختار</span><small id="selSub"></small></div>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost btn-small" id="copyBtn">نسخ الملخص</button>
+        <button type="button" class="btn btn-ghost btn-small" id="dlSvgBtn">تنزيل SVG</button>
+        <button type="button" class="btn btn-blue btn-small" id="dlPngBtn">تنزيل PNG</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INFO ===================== -->
+  <section class="block info-sec" id="how" aria-label="كيف يعمل">
+    <div class="sec-head"><h2>كيف يعمل المولّد؟</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>حدّد الحاويات</h3><p>المقاس 20ft أو 40ft، والعدد، والترتيب: صف واحد، شكل L، فناء داخلي، أو دورين. المساحة تُحسب تلقائياً من أبعاد الحاوية الحقيقية.</p></div>
+      <div class="step"><div class="n">2</div><h3>حدّد الفراغات</h3><p>غرف النوم والحمامات ونوع المطبخ، وأضف مجلساً أو مكتباً أو شرفة. مؤشر الملاءمة ينبّهك فوراً إذا ضاقت المساحة عن طلبك.</p></div>
+      <div class="step"><div class="n">3</div><h3>قارن واختر ونزّل</h3><p>ثلاثة بدائل بتوزيعات مختلفة ومساحة كل فراغ. اختر المفضل ونزّله SVG أو PNG أو انسخ ملخصه لمشاركته مع مقاول أو مصمم.</p></div>
+    </div>
+  </section>
+
+  <section class="block info-sec" aria-label="لماذا بيت الحاوية">
+    <div class="sec-head"><h2>لماذا بيت الحاوية؟</h2></div>
+    <div class="benefits">
+      <div><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10.5 8 15 17 5" stroke="#178a50" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>سرعة التنفيذ</b><span>الهيكل جاهز؛ التجهيز قصّ فتحات وعزل وتشطيب، لا صبّ خرسانة ولا انتظار معالجة.</span></p></div>
+      <div><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10.5 8 15 17 5" stroke="#178a50" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>قابلية النقل والتوسع</b><span>انقل البيت لموقع آخر، أو أضف حاوية لاحقاً بجانبه أو فوقه كلما كبرت الحاجة.</span></p></div>
+      <div><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10.5 8 15 17 5" stroke="#178a50" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>مناسب للاستراحات والمزارع</b><span>حل عملي للاستراحة والمزرعة وسكن العمال ومكاتب المواقع، ببصمة صغيرة على الأرض.</span></p></div>
+      <div><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10.5 8 15 17 5" stroke="#178a50" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>عرض ضيّق يجب احترامه</b><span>عرض الحاوية 2.44 م فقط؛ لذلك يوزّع المولّد الفراغات داخل هذا القيد الحقيقي لا خارجه.</span></p></div>
+    </div>
+  </section>
+
+  <section class="block info-sec" id="sizes" aria-label="مقاسات الحاويات">
+    <div class="sec-head"><h2>مقاسات الحاويات القياسية</h2></div>
+    <p class="sec-sub">أبعاد خارجية قياسية ISO؛ المساحة الصافية الداخلية أقل بنحو 5% بعد العزل والتشطيب.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>المقاس</th><th class="num">الطول</th><th class="num">العرض</th><th class="num">الارتفاع</th><th class="num">المساحة التقريبية</th><th>استخدام شائع</th></tr></thead>
+        <tbody>
+          <tr><td><b>20ft</b></td><td class="num">6.06 م</td><td class="num">2.44 م</td><td class="num">2.59 م</td><td class="num">14.8 م²</td><td>استوديو، مكتب، غرفة حارس</td></tr>
+          <tr><td><b>40ft</b></td><td class="num">12.19 م</td><td class="num">2.44 م</td><td class="num">2.59 م</td><td class="num">29.7 م²</td><td>بيت صغير بغرفة أو غرفتين</td></tr>
+          <tr><td><b>40ft High Cube</b></td><td class="num">12.19 م</td><td class="num">2.44 م</td><td class="num">2.90 م</td><td class="num">29.7 م²</td><td>نفس المساحة بسقف أعلى — الأفضل للسكن</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sec-head" style="margin-top:22px"><h2>نماذج قادمة</h2></div>
+    <p class="sec-sub">المولّد مبني ليتوسع: نفس محرك التوزيع سيخدم نماذج أخرى لاحقاً.</p>
+    <div class="future">
+      <span>فيلا — قريباً</span><span>شقة — قريباً</span><span>استراحة — قريباً</span><span>مكتب موقع — قريباً</span><span>تقدير تكلفة تقريبي — قريباً</span>
+    </div>
+  </section>
+
+  <section class="block info-sec" id="faq" aria-label="الأسئلة الشائعة">
+    <div class="sec-head"><h2>أسئلة شائعة</h2></div>
+    <details class="faq"><summary>هل هذه المخططات صالحة للتنفيذ مباشرة؟</summary><p>لا. هذه مخططات تصوّر أولية (Concept) لدراسة التوزيع والمساحات واتخاذ قرار قبل التصميم التفصيلي. التنفيذ يحتاج مخططات معمارية وإنشائية وكهرباء وسباكة من مكتب هندسي، ومراجعة اشتراطات البلدية والتراخيص في موقعك.</p></details>
+    <details class="faq"><summary>كم حاوية أحتاج لبيت عائلي صغير؟</summary><p>حاويتان 40ft (نحو 59 م²) تكفيان عادة لغرفتين وصالة ومجلس وحمام ونصف. ثلاث حاويات (نحو 89 م²) تمنح ثلاث غرف وراحة أكبر. جرّب مؤشر الملاءمة في المولّد: إذا تجاوز 100% فطلبك أكبر من المساحة.</p></details>
+    <details class="faq"><summary>ما الفرق بين الترتيبات الأربعة؟</summary><p>الصف الواحد أبسط وأرخص إنشائياً ويعطي عرضاً أوسع. شكل L يفصل جناح الضيوف عن جناح النوم ويحتضن حديقة. المتوازية بفناء تدخل الإضاءة والتهوية لقلب البيت. المكدّسة دورين توفّر مساحة الأرض وتناسب القطع الضيقة.</p></details>
+    <details class="faq"><summary>هل يمكنني التوسع لاحقاً بعد البناء؟</summary><p>نعم، هذه ميزة الحاويات الأساسية: صمّم اليوم بحاويتين واترك جهة مفتوحة لإضافة ثالثة بجانبهما أو فوقهما، مع تجهيز قواعدها من البداية إن أمكن.</p></details>
+    <details class="faq"><summary>ماذا عن العزل الحراري في مناخ حار؟</summary><p>الحديد ينقل الحرارة بسرعة، فالعزل ليس رفاهية: عزل خارجي أو داخلي بسماكة كافية، وسقف مظلّل أو مزدوج، وتوجيه الفتحات بعيداً عن شمس الغرب. ناقش نظام العزل مع المنفّذ قبل الشراء، واحسب أنه يخصم من العرض الداخلي.</p></details>
+  </section>
+
+  <section id="services" aria-label="الخدمات الهندسية">
+    <div class="sec-head"><h2>خدماتنا الهندسية</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:22px">
+      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px"><h3 style="margin:0 0 6px">مخططات بيوت الحاويات</h3><p style="margin:0;color:var(--muted)">تصوّرات أولية سريعة لتوزيع الفراغات داخل حاويات 20ft و40ft، ببدائل تقارن بينها قبل التنفيذ. جرّب المولّد في هذه الصفحة.</p></div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px"><h3 style="margin:0 0 6px">إشراف وفحص موقع</h3><p style="margin:0;color:var(--muted)">متابعة تنفيذ الأعمال المدنية والمعمارية، طلبات الفحص IR، ومراجعة المخططات وطرق التنفيذ واعتماد المواد.</p></div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px"><h3 style="margin:0 0 6px">جودة التشطيبات والعيوب</h3><p style="margin:0;color:var(--muted)">فحص التشطيبات، حصر العيوب والملاحظات، متابعة الإجراءات التصحيحية وNCR حتى الإغلاق والتسليم.</p></div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px"><h3 style="margin:0 0 6px">تقارير التقدم والكميات</h3><p style="margin:0;color:var(--muted)">تقارير يومية وأسبوعية واضحة: تقدم فعلي مقابل مخطط، كميات منفذة، عمالة ومواد، وأسباب التأخير.</p></div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px"><h3 style="margin:0 0 6px">صيانة وفحص مبانٍ قائمة</h3><p style="margin:0;color:var(--muted)">معاينة حالة المبنى، توثيق العيوب بالصور، وتقرير أولويات إصلاح يساعدك تقرر قبل ما تصرف.</p></div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px"><h3 style="margin:0 0 6px">لوحات متابعة المشاريع</h3><p style="margin:0;color:var(--muted)">تحويل بيانات المشروع إلى Dashboard بـ Power BI: تقدم، تكلفة، تأخير، وإنذار مبكر قبل ما تكبر المشكلة.</p></div>
+    </div>
+    <div style="background:var(--band);border-radius:16px;padding:20px;text-align:center;margin-bottom:26px">
+      <h3 style="margin:0 0 6px">عندك مشروع أو فكرة بيت حاوية؟</h3>
+      <p style="margin:0 0 12px;color:var(--muted)">ابعت تفاصيل المشروع والموقع والجدول الزمني، ونرد عليك بخطوة تالية واضحة.</p>
+      <a href="index.html#contact" style="display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 26px;border-radius:999px">اطلب الخدمة من ORMITA</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px"><b>ORMITA — Engineering Services</b> · <a href="index.html">الرئيسية</a> · <a href="index.html#contact">تواصل</a></p>
+    <p style="margin:0">المخططات المولّدة تصوّرات أولية لدراسة التوزيع والمساحات، وليست مخططات تنفيذية. الأبعاد قياسية تقريبية وقد تختلف حسب حالة الحاوية والتشطيب والعزل. راجع مكتباً هندسياً واشتراطات البلدية قبل التنفيذ.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTxt"></span></div>
+
+<script>
+"use strict";
+/* ================= state ================= */
+var SIZES = { "20": { L: 6.06, W: 2.44 }, "40": { L: 12.19, W: 2.44 } };
+var ARR_NAMES = { row: "صف واحد", l: "شكل L", courtyard: "متوازية بفناء داخلي", stacked: "مكدّسة — دورين" };
+var state = {
+  size: "40", count: 2, arr: "row", bed: 2, bath: 1.5, kitchen: "open",
+  extras: { majlis: true, laundry: false, storage: false, office: false, balcony: false, dressing: false },
+  unit: "m2", furniture: true, seed: 0, selected: 0
+};
+var variations = [];   /* {name, pros, watch, zones, wings, courtyard, total, svg} */
+var stale = false;
+
+function $(id){ return document.getElementById(id); }
+function totalArea(){ var s = SIZES[state.size]; return s.L * s.W * state.count; }
+function fmtArea(m2){
+  if (state.unit === "ft2") return Math.round(m2 * 10.7639).toLocaleString("en-US") + " ft²";
+  return (Math.round(m2 * 10) / 10).toFixed(1) + " م²";
+}
+function fmtNum(m2){
+  if (state.unit === "ft2") return Math.round(m2 * 10.7639).toLocaleString("en-US");
+  return (Math.round(m2 * 10) / 10).toFixed(1);
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ================= room program ================= */
+var EXTRA_DEFS = {
+  majlis:   { name: "مجلس",        type: "majlis",   weight: 13, min: 9,   cat: "public"  },
+  laundry:  { name: "غرفة غسيل",   type: "laundry",  weight: 4,  min: 2.5, cat: "service" },
+  storage:  { name: "مخزن",        type: "storage",  weight: 3,  min: 1.5, cat: "service" },
+  office:   { name: "مكتب",        type: "office",   weight: 8,  min: 5,   cat: "public"  },
+  balcony:  { name: "شرفة",        type: "balcony",  weight: 6,  min: 3.5, cat: "public"  },
+  dressing: { name: "غرفة ملابس",  type: "dressing", weight: 5,  min: 3,   cat: "private" }
+};
+function buildProgram(){
+  var rooms = [], i;
+  if (totalArea() >= 50) rooms.push({ name: "مدخل", type: "entrance", weight: 3.5, min: 2, cat: "public" });
+  var livingName = state.bed === 0 ? "استوديو معيشة ونوم" : "صالة معيشة";
+  if (state.kitchen === "open") {
+    rooms.push({ name: livingName + " + مطبخ مفتوح", type: "living", weight: 21, min: 13.5, cat: "public" });
+  } else {
+    rooms.push({ name: livingName, type: "living", weight: 14, min: 9, cat: "public" });
+    rooms.push({ name: state.kitchen === "semi" ? "مطبخ شبه مفتوح" : "مطبخ مغلق",
+                 type: "kitchen", weight: 7, min: 4.5, cat: "public" });
+  }
+  for (i = 0; i < state.bed; i++) {
+    rooms.push(i === 0
+      ? { name: "غرفة نوم رئيسية", type: "bed", weight: 12, min: 8,   cat: "private" }
+      : { name: "غرفة نوم " + (i + 1), type: "bed", weight: 9.5, min: 6.5, cat: "private" });
+  }
+  var full = Math.floor(state.bath), half = state.bath - full >= 0.5;
+  for (i = 0; i < full; i++)
+    rooms.push({ name: full > 1 ? "حمام " + (i + 1) : "حمام", type: "bath", weight: 4, min: 3, cat: "service" });
+  if (half) rooms.push({ name: "دورة مياه", type: "half", weight: 2.2, min: 1.5, cat: "service" });
+  Object.keys(EXTRA_DEFS).forEach(function(k){
+    if (state.extras[k]) { var d = EXTRA_DEFS[k];
+      rooms.push({ name: d.name, type: d.type, weight: d.weight, min: d.min, cat: d.cat }); }
+  });
+  return rooms;
+}
+function neededMin(rooms){ return rooms.reduce(function(a,r){ return a + r.min; }, 0); }
+function fitRatio(){ return neededMin(buildProgram()) / (totalArea() * 0.95); }
+
+/* order rooms per strategy; seed shuffles pairs / rotates */
+function orderRooms(rooms, strategy, seed){
+  function pick(types){
+    var out = [];
+    types.forEach(function(t){
+      rooms.forEach(function(r){ if (r.type === t) out.push(r); });
+    });
+    return out;
+  }
+  function rest(used){ return rooms.filter(function(r){ return used.indexOf(r) < 0; }); }
+  var ordered;
+  if (strategy === 0) {           /* social cluster at entrance -> private at far end */
+    ordered = pick(["entrance","living","kitchen","majlis","office","balcony"])
+      .concat(pick(["half","laundry","storage","bath"]))
+      .concat(pick(["bed","dressing"]));
+  } else if (strategy === 1) {    /* bedrooms on both ends, living in middle */
+    var beds = pick(["bed","dressing"]), pub = pick(["entrance","living","kitchen","majlis","office","balcony"]),
+        svc = pick(["bath","half","laundry","storage"]);
+    var halfB = Math.ceil(beds.length / 2);
+    ordered = beds.slice(0, halfB).concat(svc.slice(0,1)).concat(pub)
+      .concat(svc.slice(1)).concat(beds.slice(halfB));
+  } else {                        /* guest majlis separate; family living near bedrooms */
+    ordered = pick(["majlis","entrance","office","half"])
+      .concat(pick(["living","kitchen","balcony","laundry","storage"]))
+      .concat(pick(["bath","bed","dressing"]));
+  }
+  ordered = ordered.concat(rest(ordered));
+  if (seed % 2 === 1) {           /* swap adjacent pairs */
+    for (var i = 0; i + 1 < ordered.length; i += 2) {
+      var t = ordered[i]; ordered[i] = ordered[i+1]; ordered[i+1] = t;
+    }
+  }
+  if (seed >= 2 && ordered.length > 3) {
+    var r = seed % ordered.length;
+    ordered = ordered.slice(r).concat(ordered.slice(0, r));
+  }
+  return ordered;
+}
+
+/* ================= footprint / wings ================= */
+function buildWings(){
+  var s = SIZES[state.size], L = s.L, W = s.W, n = state.count, i;
+  function sideBySide(x, y, count){ /* horizontal containers stacked in y */
+    var cs = [];
+    for (var k = 0; k < count; k++) cs.push({ x: x, y: y + k * W, w: L, h: W });
+    return { x: x, y: y, w: L, h: count * W, containers: cs };
+  }
+  if (state.arr === "row") return { wings: [sideBySide(0, 0, n)], courtyard: null };
+  var a = Math.ceil(n / 2), b = n - a;
+  if (state.arr === "l") {
+    var w1 = sideBySide(0, 0, a), cs = [];
+    for (i = 0; i < b; i++) cs.push({ x: L - b * W + i * W, y: a * W, w: W, h: L });
+    var w2 = { x: L - b * W, y: a * W, w: b * W, h: L, containers: cs };
+    return { wings: [w1, w2], courtyard: null };
+  }
+  if (state.arr === "courtyard") {
+    var gap = Math.max(2.6, W);
+    return { wings: [sideBySide(0, 0, a), sideBySide(0, a * W + gap, b)],
+             courtyard: { x: 0, y: a * W, w: L, h: gap } };
+  }
+  /* stacked */
+  var g = sideBySide(0, 0, a), u = sideBySide(0, a * W + 1.6, b);
+  g.label = "الدور الأرضي"; u.label = "الدور العلوي";
+  return { wings: [g, u], courtyard: null };
+}
+function footprintText(){
+  var fp = buildWings(), maxX = 0, maxY = 0;
+  fp.wings.forEach(function(w){ maxX = Math.max(maxX, w.x + w.w); maxY = Math.max(maxY, w.y + w.h); });
+  if (state.arr === "stacked")
+    return fp.wings.map(function(w){ return w.w.toFixed(2) + " × " + w.h.toFixed(2); }).join(" + ") + " م (دورين)";
+  return maxX.toFixed(2) + " × " + maxY.toFixed(2) + " م";
+}
+
+/* assign ordered rooms to wings */
+function assignRooms(ordered, wings){
+  if (wings.length === 1) return [ordered];
+  var totalW = ordered.reduce(function(a,r){ return a + r.weight; }, 0);
+  var areas = wings.map(function(w){ return w.w * w.h; });
+  var share = areas[0] / (areas[0] + areas[1]);
+  var g1 = [], g2 = [];
+  if (state.arr === "stacked") {
+    var cap1 = totalW * share * 1.18, used1 = 0;
+    ordered.forEach(function(r){
+      var preferGround = r.cat !== "private" && r.type !== "bath";
+      if (preferGround && used1 + r.weight <= cap1) { g1.push(r); used1 += r.weight; }
+      else if (!preferGround) g2.push(r);
+      else { g2.push(r); }
+    });
+    /* keep at least the living room downstairs, bedrooms upstairs */
+    if (!g1.length) g1.push(g2.shift());
+    if (!g2.length) g2.push(g1.pop());
+    return [g1, g2];
+  }
+  var cum = 0;
+  ordered.forEach(function(r, idx){
+    var mid = (cum + r.weight / 2) / totalW;
+    if (idx === 0 || mid <= share) g1.push(r); else g2.push(r);
+    cum += r.weight;
+  });
+  if (!g2.length && g1.length > 1) g2.push(g1.pop());
+  if (!g1.length && g2.length > 1) g1.unshift(g2.shift());
+  return [g1, g2];
+}
+
+/* ================= layout inside a wing ================= */
+var MIN_SLICE = { bath: 1.5, half: 1.15, storage: 1.15, laundry: 1.4, entrance: 1.4, dressing: 1.5 };
+function sliceSizes(rooms, length){
+  var mins = rooms.map(function(r){ return MIN_SLICE[r.type] || 1.9; });
+  var sumMin = mins.reduce(function(a,b){ return a + b; }, 0);
+  var sumW = rooms.reduce(function(a,r){ return a + r.weight; }, 0);
+  var sizes = rooms.map(function(r){ return length * r.weight / sumW; });
+  if (sumMin >= length) return mins.map(function(m){ return length * m / sumMin; });
+  for (var iter = 0; iter < 4; iter++) {
+    var fixed = 0, freeW = 0, changed = false;
+    sizes = rooms.map(function(r, i){
+      if (sizes[i] < mins[i]) { fixed += mins[i]; return mins[i]; }
+      freeW += r.weight; return -1;
+    });
+    rooms.forEach(function(r, i){
+      if (sizes[i] < 0) sizes[i] = (length - fixed) * r.weight / freeW;
+      if (sizes[i] < mins[i] - 0.001) changed = true;
+    });
+    if (!changed) break;
+  }
+  var sum = sizes.reduce(function(a,b){ return a + b; }, 0);
+  return sizes.map(function(s){ return s * length / sum; });
+}
+function sliceRect(rect, rooms, axis, wingIdx, zones){
+  var sizes = sliceSizes(rooms, axis === "x" ? rect.w : rect.h), pos = axis === "x" ? rect.x : rect.y;
+  rooms.forEach(function(r, i){
+    zones.push(axis === "x"
+      ? { room: r, x: pos, y: rect.y, w: sizes[i], h: rect.h, wing: wingIdx }
+      : { room: r, x: rect.x, y: pos, w: rect.w, h: sizes[i], wing: wingIdx });
+    pos += sizes[i];
+  });
+}
+function splitByWeight(rooms, ratio){
+  var total = rooms.reduce(function(a,r){ return a + r.weight; }, 0), cum = 0, cut = 1;
+  for (var i = 0; i < rooms.length - 1; i++) {
+    cum += rooms[i].weight;
+    if (cum >= total * (ratio || 0.5)) { cut = i + 1; break; }
+    cut = i + 1;
+  }
+  cut = Math.max(1, Math.min(rooms.length - 1, cut));
+  return [rooms.slice(0, cut), rooms.slice(cut)];
+}
+function layoutWing(wing, rooms, strategy, wingIdx){
+  var zones = [];
+  if (!rooms.length) return zones;
+  if (rooms.length === 1) {
+    zones.push({ room: rooms[0], x: wing.x, y: wing.y, w: wing.w, h: wing.h, wing: wingIdx });
+    return zones;
+  }
+  var useBands = strategy !== 1 && rooms.length >= 5 && wing.h >= 4.6 && wing.w >= wing.h;
+  var useCols  = strategy !== 1 && rooms.length >= 5 && wing.w >= 4.6 && wing.h > wing.w;
+  if (useBands || useCols) {
+    var groups = splitByWeight(rooms, strategy === 2 ? 0.62 : 0.5);
+    var gw = groups.map(function(g){ return g.reduce(function(a,r){ return a + r.weight; }, 0); });
+    var corr = 0.85;
+    if (useBands) {
+      var availH = wing.h - corr;
+      var h1 = Math.max(2.05, Math.min(availH - 2.05, availH * gw[0] / (gw[0] + gw[1])));
+      sliceRect({ x: wing.x, y: wing.y, w: wing.w, h: h1 }, groups[0], "x", wingIdx, zones);
+      zones.push({ room: { name: "ممر", type: "corridor", weight: 0, min: 0, cat: "service" },
+                   x: wing.x, y: wing.y + h1, w: wing.w, h: corr, wing: wingIdx });
+      sliceRect({ x: wing.x, y: wing.y + h1 + corr, w: wing.w, h: availH - h1 }, groups[1], "x", wingIdx, zones);
+    } else {
+      var availW = wing.w - corr;
+      var w1 = Math.max(2.05, Math.min(availW - 2.05, availW * gw[0] / (gw[0] + gw[1])));
+      sliceRect({ x: wing.x, y: wing.y, w: w1, h: wing.h }, groups[0], "y", wingIdx, zones);
+      zones.push({ room: { name: "ممر", type: "corridor", weight: 0, min: 0, cat: "service" },
+                   x: wing.x + w1, y: wing.y, w: corr, h: wing.h, wing: wingIdx });
+      sliceRect({ x: wing.x + w1 + corr, y: wing.y, w: availW - w1, h: wing.h }, groups[1], "y", wingIdx, zones);
+    }
+    return zones;
+  }
+  sliceRect(wing, rooms, wing.w >= wing.h ? "x" : "y", wingIdx, zones);
+  return zones;
+}
+
+/* ================= SVG plan rendering ================= */
+var COLORS = {
+  living: "#fce7d6", kitchen: "#fdebc8", majlis: "#e4def7", bed: "#dcebfa",
+  bath: "#d3f0ee", half: "#d3f0ee", laundry: "#e2e8f0", storage: "#e7e0d4",
+  office: "#ddf0d5", balcony: "#d9f2dc", dressing: "#f9dee7",
+  entrance: "#fff3cd", corridor: "#eef3f8"
+};
+var S = 10; /* svg units per metre */
+function X(v){ return Math.round(v * S * 10) / 10; }
+var svgUid = 0;
+
+function furnitureSVG(z, uid, idx){
+  var t = z.room.type, x = z.x, y = z.y, w = z.w, h = z.h, out = [];
+  var st = 'fill="#ffffff" fill-opacity="0.55" stroke="#8aa0b4" stroke-width="0.14"';
+  function R(rx, ry, rw, rh, extra){
+    return '<rect x="' + X(rx) + '" y="' + X(ry) + '" width="' + X(rw) + '" height="' + X(rh) +
+           '" rx="0.6" ' + st + (extra || "") + '/>';
+  }
+  function C(cx, cy, r, extra){
+    return '<circle cx="' + X(cx) + '" cy="' + X(cy) + '" r="' + X(r) + '" ' + st + (extra || "") + '/>';
+  }
+  if (t === "corridor") return "";
+  if (Math.min(w, h) < 1.25 && t !== "bath" && t !== "half") return "";
+  if (t === "bed") {
+    var bw = Math.min(1.6, w - 0.8), bh = Math.min(2.1, h - 0.8);
+    if (bw > 0.7 && bh > 1.1) {
+      out.push(R(x + 0.35, y + 0.3, bw, bh));
+      out.push(R(x + 0.45, y + 0.4, bw / 2 - 0.12, 0.38));
+      out.push(R(x + 0.45 + bw / 2, y + 0.4, bw / 2 - 0.12, 0.38));
+      out.push(R(x + w - 0.75, y + 0.3, 0.42, 0.42));
+    }
+  } else if (t === "living" || t === "kitchen") {
+    if (t === "living" && state.kitchen === "open" || t === "kitchen") {
+      var cw = Math.min(w - 0.5, 3.4);
+      out.push(R(x + 0.25, y + 0.22, cw, 0.6));
+      out.push(R(x + 0.45, y + 0.32, 0.55, 0.4));
+      out.push(C(x + 1.45, y + 0.42, 0.13)); out.push(C(x + 1.8, y + 0.42, 0.13));
+      out.push(C(x + 1.45, y + 0.68, 0.1));  out.push(C(x + 1.8, y + 0.68, 0.1));
+    }
+    if (t === "living" && w >= 2.4 && h >= 2.2) {
+      var sw = Math.min(2.7, w - 1.0);
+      out.push(R(x + (w - sw) / 2, y + h - 1.05, sw, 0.85));
+      out.push(R(x + (w - sw) / 2 + 0.35, y + h - 1.85, sw - 0.7, 0.55));
+    }
+  } else if (t === "majlis") {
+    if (w > 2.6) { out.push(R(x + 0.25, y + 0.22, w - 0.5, 0.65)); out.push(R(x + 0.25, y + h - 0.87, w - 0.5, 0.65)); }
+    if (h > 2.6) out.push(R(x + 0.22, y + 0.25, 0.65, h - 0.5));
+    if (w > 2.2 && h > 2.2) out.push(C(x + w / 2, y + h / 2, 0.42));
+  } else if (t === "bath") {
+    if (w >= 1.9) out.push(R(x + 0.2, y + 0.2, Math.min(1.7, w - 0.4), 0.75));
+    out.push(C(x + w - 0.45, y + h - 0.5, 0.21));
+    out.push(R(x + 0.2, y + h - 0.75, 0.55, 0.45));
+  } else if (t === "half") {
+    out.push(C(x + 0.45, y + 0.55, 0.21));
+    out.push(R(x + w - 0.75, y + h - 0.7, 0.55, 0.45));
+  } else if (t === "office") {
+    out.push(R(x + 0.3, y + 0.3, Math.min(1.6, w - 0.6), 0.7));
+    out.push(C(x + 1.0, y + 1.35, 0.3));
+  } else if (t === "laundry") {
+    out.push(R(x + 0.25, y + 0.25, 0.65, 0.65));
+    if (w > 1.8) out.push(R(x + 1.05, y + 0.25, 0.65, 0.65));
+  } else if (t === "storage" || t === "dressing") {
+    var n = Math.max(2, Math.floor(w / 0.7)), i;
+    for (i = 0; i < n; i++) out.push(R(x + 0.2 + i * ((w - 0.4) / n), y + 0.2, (w - 0.4) / n - 0.06, 0.55));
+  } else if (t === "balcony") {
+    out.push(C(x + 0.5, y + 0.5, 0.3, ' fill="#bfe6c8"'));
+    out.push(C(x + w - 0.5, y + h - 0.5, 0.3, ' fill="#bfe6c8"'));
+    if (w > 2.4 && h > 2) out.push(C(x + w / 2, y + h / 2, 0.45));
+  } else if (t === "entrance") {
+    out.push('<rect x="' + X(x + 0.3) + '" y="' + X(y + 0.3) + '" width="' + X(w - 0.6) +
+             '" height="' + X(h - 0.6) + '" rx="0.6" fill="none" stroke="#c9a227" stroke-width="0.14" stroke-dasharray="0.7 0.5"/>');
+  }
+  if (!out.length) return "";
+  return '<g clip-path="url(#clip-' + uid + '-' + idx + ')">' + out.join("") + "</g>";
+}
+
+function pointInRects(px, py, rects){
+  return rects.some(function(r){
+    return px > r.x + 0.01 && px < r.x + r.w - 0.01 && py > r.y + 0.01 && py < r.y + r.h - 0.01;
+  });
+}
+function zoneEdges(z){
+  return [
+    { side: "top",    len: z.w, mx: z.x + z.w / 2, my: z.y,       ox: 0, oy: -1 },
+    { side: "bottom", len: z.w, mx: z.x + z.w / 2, my: z.y + z.h, ox: 0, oy: 1 },
+    { side: "left",   len: z.h, mx: z.x,           my: z.y + z.h / 2, ox: -1, oy: 0 },
+    { side: "right",  len: z.h, mx: z.x + z.w,     my: z.y + z.h / 2, ox: 1, oy: 0 }
+  ];
+}
+function findEntrance(zones, containers){
+  var prefs = ["entrance", "living", "majlis"];
+  for (var p = 0; p < prefs.length; p++) {
+    var cand = zones.filter(function(z){ return z.room.type === prefs[p]; });
+    for (var c = 0; c < cand.length; c++) {
+      var edges = zoneEdges(cand[c]).filter(function(e){
+        return e.len >= 1.4 && !pointInRects(e.mx + e.ox * 0.08, e.my + e.oy * 0.08, containers);
+      });
+      if (edges.length) {
+        edges.sort(function(a, b){
+          var rank = { bottom: 0, top: 1, right: 2, left: 3 };
+          return rank[a.side] - rank[b.side] || b.len - a.len;
+        });
+        return { zone: cand[c], edge: edges[0] };
+      }
+    }
+  }
+  return null;
+}
+function doorSVG(z, zones){
+  var best = null, bestScore = -1;
+  zones.forEach(function(o){
+    if (o === z || o.wing !== z.wing) return;
+    var shared = null;
+    var yOverlap = Math.min(z.y + z.h, o.y + o.h) - Math.max(z.y, o.y);
+    var xOverlap = Math.min(z.x + z.w, o.x + o.w) - Math.max(z.x, o.x);
+    if (Math.abs(o.x + o.w - z.x) < 0.02 && yOverlap > 0.7)
+      shared = { px: z.x, py: (Math.max(z.y, o.y) + Math.min(z.y + z.h, o.y + o.h)) / 2, nx: 1, ny: 0, tx: 0, ty: 1 };
+    else if (Math.abs(z.x + z.w - o.x) < 0.02 && yOverlap > 0.7)
+      shared = { px: z.x + z.w, py: (Math.max(z.y, o.y) + Math.min(z.y + z.h, o.y + o.h)) / 2, nx: -1, ny: 0, tx: 0, ty: 1 };
+    else if (Math.abs(o.y + o.h - z.y) < 0.02 && xOverlap > 0.7)
+      shared = { px: (Math.max(z.x, o.x) + Math.min(z.x + z.w, o.x + o.w)) / 2, py: z.y, nx: 0, ny: 1, tx: 1, ty: 0 };
+    else if (Math.abs(z.y + z.h - o.y) < 0.02 && xOverlap > 0.7)
+      shared = { px: (Math.max(z.x, o.x) + Math.min(z.x + z.w, o.x + o.w)) / 2, py: z.y + z.h, nx: 0, ny: -1, tx: 1, ty: 0 };
+    if (!shared) return;
+    var score = o.room.type === "corridor" ? 4
+      : ["entrance","living","majlis"].indexOf(o.room.type) >= 0 ? 3
+      : o.room.cat === "service" ? 1 : 2;
+    if (score > bestScore) { bestScore = score; best = shared; }
+  });
+  if (!best) return "";
+  var depth = best.nx !== 0 ? z.w : z.h;
+  var len = Math.min(0.8, depth * 0.75);
+  var leafX = best.px + best.tx * len, leafY = best.py + best.ty * len;
+  var arcX = best.px + best.nx * len, arcY = best.py + best.ny * len;
+  var cross = best.tx * best.ny - best.ty * best.nx;
+  var sweep = cross > 0 ? 1 : 0;
+  return '<line x1="' + X(best.px - best.tx * 0.45) + '" y1="' + X(best.py - best.ty * 0.45) +
+         '" x2="' + X(best.px + best.tx * 0.45) + '" y2="' + X(best.py + best.ty * 0.45) +
+         '" stroke="#ffffff" stroke-width="0.42"/>' +
+         '<path d="M ' + X(best.px) + " " + X(best.py) + " L " + X(leafX) + " " + X(leafY) +
+         " A " + X(len) + " " + X(len) + " 0 0 " + sweep + " " + X(arcX) + " " + X(arcY) +
+         '" fill="none" stroke="#47617c" stroke-width="0.15"/>';
+}
+function windowsSVG(z, containers, entrance){
+  if (z.room.type === "corridor" || z.room.type === "storage") return "";
+  var out = [];
+  zoneEdges(z).forEach(function(e){
+    var minLen = (z.room.type === "bath" || z.room.type === "half") ? 1.1 : 1.6;
+    if (e.len < minLen) return;
+    if (pointInRects(e.mx + e.ox * 0.08, e.my + e.oy * 0.08, containers)) return;
+    if (entrance && entrance.zone === z && entrance.edge.side === e.side) return;
+    var seg = (z.room.type === "bath" || z.room.type === "half") ? 0.8 : Math.min(2.4, e.len * 0.55);
+    var tx = e.oy !== 0 ? 1 : 0, ty = e.ox !== 0 ? 1 : 0;
+    var x1 = e.mx - tx * seg / 2, y1 = e.my - ty * seg / 2;
+    var x2 = e.mx + tx * seg / 2, y2 = e.my + ty * seg / 2;
+    out.push('<line x1="' + X(x1) + '" y1="' + X(y1) + '" x2="' + X(x2) + '" y2="' + X(y2) +
+             '" stroke="#ffffff" stroke-width="0.46"/>');
+    [-0.1, 0.1].forEach(function(off){
+      out.push('<line x1="' + X(x1 + e.ox * off) + '" y1="' + X(y1 + e.oy * off) +
+               '" x2="' + X(x2 + e.ox * off) + '" y2="' + X(y2 + e.oy * off) +
+               '" stroke="#5ea8dd" stroke-width="0.17"/>');
+    });
+  });
+  return out.join("");
+}
+function labelSVG(z){
+  var cx = z.x + z.w / 2, cy = z.y + z.h / 2;
+  var name = z.room.name;
+  var rotate = z.h > z.w * 1.65;
+  var fs = Math.min(3.5, Math.max(2.0, Math.min(z.w, z.h) * 1.55));
+  var avail = (rotate ? z.h : z.w) * S * 0.94;
+  var est = name.length * fs * 0.5;
+  if (est > avail) fs = Math.max(1.65, fs * avail / est);
+  var showArea = z.room.type !== "corridor" && z.h >= 1.15;
+  var halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="0.55" stroke-linejoin="round"';
+  var inner = '<tspan x="' + X(cx) + '" dy="' + (showArea ? -fs * 0.18 : fs * 0.36) + '">' + esc(name) + "</tspan>";
+  if (showArea) inner += '<tspan x="' + X(cx) + '" dy="' + fs * 1.12 + '" font-size="' + (fs * 0.8).toFixed(2) +
+                         '" font-weight="500" fill="#47617c">' + esc(fmtArea(z.w * z.h)) + "</tspan>";
+  return '<text x="' + X(cx) + '" y="' + X(cy) + '" text-anchor="middle" direction="rtl" ' +
+         'font-family="\'IBM Plex Sans Arabic\',sans-serif" font-size="' + fs.toFixed(2) +
+         '" font-weight="600" fill="#16324a" ' + halo +
+         (rotate ? ' transform="rotate(-90 ' + X(cx) + " " + X(cy) + ')"' : "") + ">" + inner + "</text>";
+}
+
+function renderPlanSVG(v){
+  var uid = ++svgUid;
+  var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+  v.wings.forEach(function(w){
+    minX = Math.min(minX, w.x); minY = Math.min(minY, w.y);
+    maxX = Math.max(maxX, w.x + w.w); maxY = Math.max(maxY, w.y + w.h);
+  });
+  var ml = 1.7, mr = 1.7, mt = 2.0, mb = 1.8;
+  var vbX = (minX - ml) * S, vbY = (minY - mt) * S;
+  var vbW = (maxX - minX + ml + mr) * S, vbH = (maxY - minY + mt + mb) * S;
+  v.vb = { w: vbW, h: vbH };
+  var allContainers = [];
+  v.wings.forEach(function(w){ allContainers = allContainers.concat(w.containers); });
+  var entrance = findEntrance(v.zones, state.arr === "stacked" ? v.wings[0].containers : allContainers);
+  var p = [];
+  p.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vbX + " " + vbY + " " + vbW + " " + vbH +
+         '" role="img" aria-label="' + esc(v.title) + '">');
+  p.push("<defs>");
+  v.zones.forEach(function(z, i){
+    p.push('<clipPath id="clip-' + uid + "-" + i + '"><rect x="' + X(z.x + 0.06) + '" y="' + X(z.y + 0.06) +
+           '" width="' + X(z.w - 0.12) + '" height="' + X(z.h - 0.12) + '"/></clipPath>');
+  });
+  p.push('<pattern id="hatch-' + uid + '" width="1.1" height="1.1" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">' +
+         '<rect width="1.1" height="1.1" fill="#d9f2dc"/><line x1="0" y1="0" x2="0" y2="1.1" stroke="#9fd3a8" stroke-width="0.35"/></pattern>');
+  p.push("</defs>");
+  p.push('<rect x="' + vbX + '" y="' + vbY + '" width="' + vbW + '" height="' + vbH + '" fill="#ffffff"/>');
+  /* title + north */
+  p.push('<text x="' + X(maxX) + '" y="' + X(minY - 1.25) + '" text-anchor="start" direction="rtl" ' +
+         'font-family="\'IBM Plex Sans Arabic\',sans-serif" font-size="3.6" font-weight="700" fill="#12263a">' +
+         esc(v.title) + "</text>");
+  p.push('<g transform="translate(' + X(minX - 0.9) + " " + X(minY - 1.15) + ')">' +
+         '<circle r="4.6" fill="#e8f2fa"/><path d="M0 -3.4 L1.5 1.8 L0 0.7 L-1.5 1.8 Z" fill="#1d6fb8"/>' +
+         '<text y="-5.6" text-anchor="middle" font-family="Rubik,sans-serif" font-size="3.2" font-weight="700" fill="#1d6fb8">N</text></g>');
+  /* courtyard */
+  if (v.courtyard) {
+    var cy = v.courtyard;
+    p.push('<rect x="' + X(cy.x) + '" y="' + X(cy.y) + '" width="' + X(cy.w) + '" height="' + X(cy.h) +
+           '" fill="#e3f4e8" stroke="#178a50" stroke-width="0.22" stroke-dasharray="1.2 0.8"/>');
+    [-0.28, 0, 0.28].forEach(function(f){
+      p.push('<circle cx="' + X(cy.x + cy.w / 2 + f * cy.w) + '" cy="' + X(cy.y + cy.h / 2) +
+             '" r="' + X(Math.min(0.55, cy.h * 0.3)) + '" fill="#bfe6c8" stroke="#178a50" stroke-width="0.14"/>');
+    });
+    p.push('<text x="' + X(cy.x + cy.w / 2) + '" y="' + X(cy.y + cy.h / 2 + 0.95) + '" text-anchor="middle" direction="rtl" ' +
+           'font-family="\'IBM Plex Sans Arabic\',sans-serif" font-size="3" font-weight="700" fill="#14663c" ' +
+           'paint-order="stroke" stroke="#e3f4e8" stroke-width="0.6">فناء داخلي · ' + esc(fmtArea(cy.w * cy.h)) + "</text>");
+  }
+  /* zones */
+  v.zones.forEach(function(z){
+    var fill = z.room.type === "balcony" ? "url(#hatch-" + uid + ")" : (COLORS[z.room.type] || "#eef3f8");
+    p.push('<rect x="' + X(z.x) + '" y="' + X(z.y) + '" width="' + X(z.w) + '" height="' + X(z.h) +
+           '" fill="' + fill + '" stroke="rgba(18,38,58,0.35)" stroke-width="0.22"/>');
+  });
+  if (state.furniture) v.zones.forEach(function(z, i){ p.push(furnitureSVG(z, uid, i)); });
+  /* container seams + corner posts */
+  allContainers.forEach(function(c){
+    p.push('<rect x="' + X(c.x) + '" y="' + X(c.y) + '" width="' + X(c.w) + '" height="' + X(c.h) +
+           '" fill="none" stroke="#47617c" stroke-width="0.16" stroke-dasharray="1.3 0.9" opacity="0.55"/>');
+    [[c.x, c.y], [c.x + c.w, c.y], [c.x, c.y + c.h], [c.x + c.w, c.y + c.h]].forEach(function(pt){
+      p.push('<rect x="' + X(pt[0] - 0.14) + '" y="' + X(pt[1] - 0.14) + '" width="2.8" height="2.8" fill="#12263a"/>');
+    });
+  });
+  /* wing outlines + labels */
+  v.wings.forEach(function(w){
+    p.push('<rect x="' + X(w.x) + '" y="' + X(w.y) + '" width="' + X(w.w) + '" height="' + X(w.h) +
+           '" fill="none" stroke="#12263a" stroke-width="0.5"/>');
+    if (w.label) {
+      p.push('<text x="' + X(w.x + w.w) + '" y="' + X(w.y - 0.42) + '" text-anchor="start" direction="rtl" ' +
+             'font-family="\'IBM Plex Sans Arabic\',sans-serif" font-size="3.1" font-weight="700" fill="#12263a">' +
+             esc(w.label + " — " + w.w.toFixed(2) + " × " + w.h.toFixed(2) + " م") + "</text>");
+    }
+  });
+  /* windows + doors */
+  v.zones.forEach(function(z){
+    var containers = state.arr === "stacked" ? v.wings[z.wing].containers : allContainers;
+    p.push(windowsSVG(z, containers, entrance));
+  });
+  v.zones.forEach(function(z){ if (z.room.type !== "corridor") p.push(doorSVG(z, v.zones)); });
+  /* entrance marker */
+  if (entrance) {
+    var e = entrance.edge, nx = -e.ox, ny = -e.oy;
+    var tx = e.oy !== 0 ? 1 : 0, ty = e.ox !== 0 ? 1 : 0;
+    p.push('<line x1="' + X(e.mx - tx * 0.55) + '" y1="' + X(e.my - ty * 0.55) + '" x2="' + X(e.mx + tx * 0.55) +
+           '" y2="' + X(e.my + ty * 0.55) + '" stroke="#ffffff" stroke-width="0.55"/>');
+    p.push('<line x1="' + X(e.mx + e.ox * 1.05) + '" y1="' + X(e.my + e.oy * 1.05) + '" x2="' + X(e.mx + e.ox * 0.3) +
+           '" y2="' + X(e.my + e.oy * 0.3) + '" stroke="#e4572e" stroke-width="0.34"/>');
+    var tipX = e.mx + e.ox * 0.18, tipY = e.my + e.oy * 0.18;
+    p.push('<path d="M ' + X(tipX) + " " + X(tipY) + " L " + X(tipX + e.ox * 0.42 - tx * 0.26) + " " + X(tipY + e.oy * 0.42 - ty * 0.26) +
+           " L " + X(tipX + e.ox * 0.42 + tx * 0.26) + " " + X(tipY + e.oy * 0.42 + ty * 0.26) + ' Z" fill="#e4572e"/>');
+    p.push('<text x="' + X(e.mx + nx * 0.85) + '" y="' + X(e.my + ny * 0.85) + '" text-anchor="middle" direction="rtl" ' +
+           'font-family="\'IBM Plex Sans Arabic\',sans-serif" font-size="2.7" font-weight="700" fill="#c7431f" ' +
+           'paint-order="stroke" stroke="#ffffff" stroke-width="0.55">المدخل</text>');
+  }
+  /* labels */
+  v.zones.forEach(function(z){ p.push(labelSVG(z)); });
+  /* dimensions (non-stacked) */
+  if (state.arr !== "stacked") {
+    var dimY = maxY + 0.95, dimX = minX - 0.95;
+    var dimStyle = 'stroke="#5b7186" stroke-width="0.16"';
+    p.push('<line x1="' + X(minX) + '" y1="' + X(dimY) + '" x2="' + X(maxX) + '" y2="' + X(dimY) + '" ' + dimStyle + '/>');
+    [minX, maxX].forEach(function(px){
+      p.push('<line x1="' + X(px) + '" y1="' + X(dimY - 0.28) + '" x2="' + X(px) + '" y2="' + X(dimY + 0.28) + '" ' + dimStyle + '/>');
+    });
+    p.push('<text x="' + X((minX + maxX) / 2) + '" y="' + X(dimY - 0.32) + '" text-anchor="middle" ' +
+           'font-family="Rubik,sans-serif" font-size="3" font-weight="600" fill="#33506b" ' +
+           'paint-order="stroke" stroke="#ffffff" stroke-width="0.55">' + (maxX - minX).toFixed(2) + " م</text>");
+    p.push('<line x1="' + X(dimX) + '" y1="' + X(minY) + '" x2="' + X(dimX) + '" y2="' + X(maxY) + '" ' + dimStyle + '/>');
+    [minY, maxY].forEach(function(py){
+      p.push('<line x1="' + X(dimX - 0.28) + '" y1="' + X(py) + '" x2="' + X(dimX + 0.28) + '" y2="' + X(py) + '" ' + dimStyle + '/>');
+    });
+    p.push('<text x="' + X(dimX - 0.35) + '" y="' + X((minY + maxY) / 2) + '" text-anchor="middle" ' +
+           'font-family="Rubik,sans-serif" font-size="3" font-weight="600" fill="#33506b" ' +
+           'paint-order="stroke" stroke="#ffffff" stroke-width="0.55" transform="rotate(-90 ' +
+           X(dimX - 0.35) + " " + X((minY + maxY) / 2) + ')">' + (maxY - minY).toFixed(2) + " م</text>");
+  }
+  p.push("</svg>");
+  return p.join("");
+}
+
+/* ================= variations ================= */
+var STRATEGIES = [
+  { name: "الاجتماعي عند المدخل",
+    pros: "الصالة والمجلس قرب المدخل، وغرف النوم في الطرف الأهدأ — فصل واضح بين الضيوف والخصوصية.",
+    watch: "الحركة نحو غرف النوم تمر بمحاذاة الفراغات الاجتماعية." },
+  { name: "الخصوصية على الطرفين",
+    pros: "غرف النوم موزعة على الطرفين والصالة في القلب، فتصل الإضاءة والتهوية لأكثر من جهة.",
+    watch: "المسافة بين غرف النوم أطول؛ يناسب جناحاً مستقلاً للضيوف أو الأبناء." },
+  { name: "مجلس ضيوف منفصل",
+    pros: "المجلس أكبر ومستقل عند المدخل مع دورة مياه للضيوف، وصالة العائلة قريبة من غرف النوم في الجهة الأخرى.",
+    watch: "صالة العائلة أصغر قليلاً لصالح المجلس؛ يناسب من يستقبل ضيوفاً كثيراً." }
+];
+function buildVariations(){
+  var program = buildProgram();
+  var fp = buildWings();
+  var tight = fitRatio() > 1;
+  var WEIGHT_MULT = [
+    { living: 1.12, kitchen: 1.12, majlis: 1.05 },
+    { bed: 1.1, living: 1.05 },
+    { majlis: 1.35, living: 0.9, kitchen: 0.95, bed: 1.08 }
+  ];
+  return STRATEGIES.map(function(st, si){
+    var mult = WEIGHT_MULT[si];
+    var weighted = program.map(function(r){
+      var copy = Object.assign({}, r);
+      if (mult[r.type]) copy.weight = r.weight * mult[r.type];
+      return copy;
+    });
+    var ordered = orderRooms(weighted, si, state.seed);
+    var groups = assignRooms(ordered, fp.wings);
+    var zones = [];
+    fp.wings.forEach(function(wing, wi){
+      zones = zones.concat(layoutWing(wing, groups[wi] || [], si, wi));
+    });
+    if ((state.seed + si) % 2 === 1) {  /* mirror for variety */
+      zones.forEach(function(z){
+        var wing = fp.wings[z.wing];
+        z.x = wing.x + (wing.w - (z.x - wing.x) - z.w);
+      });
+    }
+    var total = zones.reduce(function(a, z){ return a + z.w * z.h; }, 0);
+    var v = {
+      idx: si, name: st.name, pros: st.pros,
+      watch: st.watch + (tight ? " تنبيه: الفراغات مضغوطة في هذه المساحة — إضافة حاوية تمنح راحة حقيقية." : ""),
+      zones: zones, wings: fp.wings, courtyard: fp.courtyard, total: total,
+      title: "بديل " + (si + 1) + " — " + st.name + " · " + state.count + " × " + state.size + "ft · " + fmtArea(total)
+    };
+    v.svg = renderPlanSVG(v);
+    /* aggregated room list */
+    var agg = {};
+    zones.forEach(function(z){
+      var key = z.room.name;
+      if (!agg[key]) agg[key] = { name: key, type: z.room.type, area: 0 };
+      agg[key].area += z.w * z.h;
+    });
+    v.roomList = Object.keys(agg).map(function(k){ return agg[k]; })
+      .sort(function(a, b){ return b.area - a.area; });
+    return v;
+  });
+}
+
+/* ================= UI ================= */
+var KITCHEN_NAMES = { open: "مطبخ مفتوح", semi: "مطبخ شبه مفتوح", closed: "مطبخ مغلق" };
+function specLine(){
+  return state.count + " حاوية " + state.size + "ft · " + ARR_NAMES[state.arr] + " · " +
+    fmtArea(totalArea()) + " · " +
+    (state.bed === 0 ? "استوديو" : state.bed + " غرفة نوم") + " · " +
+    state.bath + " حمام · " + KITCHEN_NAMES[state.kitchen];
+}
+function toast(msg){
+  $("toastTxt").textContent = msg;
+  $("toast").classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ $("toast").classList.remove("show"); }, 2400);
+}
+function syncControls(){
+  document.querySelectorAll("#sizeSeg button").forEach(function(b){
+    b.classList.toggle("active", b.dataset.size === state.size);
+  });
+  document.querySelectorAll("#arrGrid button").forEach(function(b){
+    b.classList.toggle("active", b.dataset.arr === state.arr);
+  });
+  document.querySelectorAll("#kitchenSeg button").forEach(function(b){
+    b.classList.toggle("active", b.dataset.kitchen === state.kitchen);
+  });
+  document.querySelectorAll("#extraChips .chip").forEach(function(c){
+    c.setAttribute("aria-pressed", state.extras[c.dataset.extra] ? "true" : "false");
+  });
+  $("valCount").textContent = state.count;
+  $("valBed").innerHTML = state.bed === 0 ? '0<small>استوديو</small>' : state.bed;
+  $("valBath").textContent = state.bath;
+  $("unitM").classList.toggle("active", state.unit === "m2");
+  $("unitF").classList.toggle("active", state.unit === "ft2");
+  $("furnitureBtn").textContent = state.furniture ? "الأثاث: ظاهر" : "الأثاث: مخفي";
+  $("furnitureBtn").setAttribute("aria-pressed", state.furniture ? "true" : "false");
+}
+function updateSummary(){
+  var total = totalArea(), ratio = fitRatio();
+  $("areaNum").textContent = fmtNum(total);
+  $("sumContainers").textContent = state.count + " × " + state.size + "ft";
+  $("sumArr").textContent = ARR_NAMES[state.arr];
+  $("sumFoot").textContent = footprintText();
+  $("sumRooms").textContent = (state.bed === 0 ? "استوديو" : state.bed + " نوم") + " · " + state.bath + " حمام";
+  var fill = $("fitFill"), msg = $("fitMsg");
+  fill.style.width = Math.min(100, ratio * 100) + "%";
+  fill.className = "fit-fill" + (ratio > 1 ? " over" : ratio > 0.85 ? " tight" : "");
+  $("fitPct").textContent = Math.round(ratio * 100) + "% من الحد الأدنى";
+  if (ratio > 1) {
+    msg.className = "fit-msg over";
+    msg.textContent = "الفراغات المطلوبة تحتاج نحو " + fmtArea(neededMin(buildProgram())) +
+      " كحد أدنى، والمتاح " + fmtArea(total) + ". أضف حاوية أو قلّل الفراغات.";
+  } else if (ratio > 0.85) {
+    msg.className = "fit-msg tight";
+    msg.textContent = "المساحة تكفي بصعوبة؛ الغرف ستكون مضغوطة. حاوية إضافية تمنح راحة أكبر.";
+  } else {
+    msg.className = "fit-msg ok";
+    msg.textContent = "المساحة كافية للفراغات المطلوبة مع هامش مريح.";
+  }
+  $("addContainer").hidden = !(ratio > 0.85 && state.count < 8);
+}
+function renderCards(){
+  var html = variations.map(function(v, i){
+    var rooms = v.roomList.map(function(r){
+      return '<li><span class="sw" style="background:' + (COLORS[r.type] || "#eef3f8") + '"></span>' +
+             esc(r.name) + '<span class="ra">' + esc(fmtArea(r.area)) + "</span></li>";
+    }).join("");
+    var sel = i === state.selected;
+    return '<article class="plan-card' + (sel ? " selected" : "") + '" data-idx="' + i + '">' +
+      '<div class="plan-top"><h3>بديل ' + (i + 1) + " — " + esc(v.name) + "</h3>" +
+      '<span class="badge">' + esc(fmtArea(v.total)) + "</span>" +
+      '<span class="badge">' + state.count + " × " + state.size + "ft</span>" +
+      (sel ? '<span class="badge fav">المفضل</span>' : "") + "</div>" +
+      '<div class="plan-grid"><div class="plan-svg">' + v.svg + "</div>" +
+      "<div><ul class=\"room-list\">" + rooms + "</ul>" +
+      '<div class="pros"><b>الميزة:</b> ' + esc(v.pros) + "</div>" +
+      '<div class="watch"><b>انتبه:</b> ' + esc(v.watch) + "</div>" +
+      '<button type="button" class="btn btn-ghost select-btn" data-select="' + i + '">' +
+      (sel ? "هذا هو المخطط المختار" : "اختيار هذا البديل كمفضل") + "</button>" +
+      "</div></div></article>";
+  }).join("");
+  $("planCards").innerHTML = html;
+  $("resultsSub").textContent = specLine() +
+    (state.seed > 0 ? " — بعد الخلط رقم " + state.seed : "") +
+    ". الأبواب مرسومة بأقواس الفتح، والنوافذ بخطوط زرقاء على الجدران الخارجية، والسهم البرتقالي عند المدخل.";
+}
+function updateSelectedBar(){
+  var v = variations[state.selected];
+  if (!v) return;
+  $("selTitle").textContent = "المخطط المختار: بديل " + (state.selected + 1) + " — " + v.name;
+  var notes = $("notes").value.trim();
+  $("selSub").textContent = specLine() + (notes ? " · ملاحظاتك: " + notes : "");
+}
+function generate(scroll){
+  variations = buildVariations();
+  if (state.selected >= variations.length) state.selected = 0;
+  stale = false;
+  $("staleNote").classList.remove("show");
+  renderCards();
+  updateSelectedBar();
+  if (scroll) $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function markStale(){
+  syncControls(); updateSummary();
+  if (!stale) { stale = true; $("staleNote").classList.add("show"); }
+}
+
+/* events */
+$("sizeSeg").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-size]"); if (!b) return;
+  state.size = b.dataset.size; markStale();
+});
+$("arrGrid").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-arr]"); if (!b) return;
+  state.arr = b.dataset.arr;
+  if (state.arr !== "row" && state.count < 2) {
+    state.count = 2;
+    toast("هذا الترتيب يحتاج حاويتين على الأقل — زدنا العدد إلى 2");
+  }
+  markStale();
+});
+$("kitchenSeg").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-kitchen]"); if (!b) return;
+  state.kitchen = b.dataset.kitchen; markStale();
+});
+$("extraChips").addEventListener("click", function(e){
+  var c = e.target.closest(".chip[data-extra]"); if (!c) return;
+  state.extras[c.dataset.extra] = !state.extras[c.dataset.extra];
+  markStale();
+});
+document.querySelectorAll("[data-step]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var key = btn.dataset.step, dir = parseInt(btn.dataset.dir, 10);
+    if (key === "count") {
+      state.count = Math.max(1, Math.min(8, state.count + dir));
+      if (state.count === 1 && state.arr !== "row") {
+        state.arr = "row";
+        toast("حاوية واحدة تعني صفاً واحداً — عدّلنا الترتيب");
+      }
+    } else if (key === "bed") {
+      state.bed = Math.max(0, Math.min(6, state.bed + dir));
+    } else if (key === "bath") {
+      state.bath = Math.max(0.5, Math.min(4, state.bath + dir * 0.5));
+    }
+    markStale();
+  });
+});
+$("notes").addEventListener("input", updateSelectedBar);
+$("unitM").addEventListener("click", function(){ if (state.unit !== "m2") { state.unit = "m2"; syncControls(); updateSummary(); generate(false); } });
+$("unitF").addEventListener("click", function(){ if (state.unit !== "ft2") { state.unit = "ft2"; syncControls(); updateSummary(); generate(false); } });
+$("generateBtn").addEventListener("click", function(){ generate(true); toast("تم إنشاء ثلاثة بدائل"); });
+$("shuffleBtn").addEventListener("click", function(){ state.seed++; generate(false); toast("خلطنا توزيع البدائل"); });
+$("furnitureBtn").addEventListener("click", function(){
+  state.furniture = !state.furniture; syncControls(); generate(false);
+});
+$("addContainer").addEventListener("click", function(){
+  if (state.count < 8) { state.count++; syncControls(); updateSummary(); generate(true); }
+});
+$("planCards").addEventListener("click", function(e){
+  var b = e.target.closest("[data-select]"); if (!b) return;
+  state.selected = parseInt(b.dataset.select, 10);
+  renderCards(); updateSelectedBar();
+  toast("اخترت البديل " + (state.selected + 1));
+});
+
+/* downloads + copy */
+function downloadBlob(blob, filename){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+$("dlSvgBtn").addEventListener("click", function(){
+  var v = variations[state.selected]; if (!v) return;
+  downloadBlob(new Blob([v.svg], { type: "image/svg+xml;charset=utf-8" }),
+               "container-plan-" + (state.selected + 1) + ".svg");
+  toast("تم تنزيل ملف SVG");
+});
+$("dlPngBtn").addEventListener("click", function(){
+  var v = variations[state.selected]; if (!v) return;
+  var url = URL.createObjectURL(new Blob([v.svg], { type: "image/svg+xml;charset=utf-8" }));
+  var img = new Image();
+  img.onload = function(){
+    var scale = 1800 / v.vb.w;
+    var canvas = document.createElement("canvas");
+    canvas.width = 1800; canvas.height = Math.round(v.vb.h * scale);
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(function(blob){
+      if (blob) { downloadBlob(blob, "container-plan-" + (state.selected + 1) + ".png"); toast("تم تنزيل صورة PNG"); }
+    }, "image/png");
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); toast("تعذّر إنشاء الصورة — جرّب تنزيل SVG"); };
+  img.src = url;
+});
+$("copyBtn").addEventListener("click", function(){
+  var v = variations[state.selected]; if (!v) return;
+  var notes = $("notes").value.trim();
+  var lines = [
+    "مخطط بيت حاوية — بديل " + (state.selected + 1) + " (" + v.name + ")",
+    specLine(),
+    "أبعاد البصمة: " + footprintText(),
+    "",
+    "الفراغات:"
+  ];
+  v.roomList.forEach(function(r){ lines.push("- " + r.name + ": " + fmtArea(r.area)); });
+  if (v.courtyard) lines.push("- فناء داخلي: " + fmtArea(v.courtyard.w * v.courtyard.h) + " (خارج المساحة المسقوفة)");
+  lines.push("", "الميزة: " + v.pros, "انتبه: " + v.watch);
+  if (notes) lines.push("", "ملاحظاتي: " + notes);
+  lines.push("", "ملاحظة: مخطط تصوّر أولي، وليس مخططاً تنفيذياً.");
+  var text = lines.join("\n");
+  function done(){ toast("تم نسخ ملخص المخطط"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (err) { toast("تعذّر النسخ تلقائياً"); }
+    ta.remove();
+  }
+});
+
+/* init */
+syncControls();
+updateSummary();
+generate(false);
+</script>
+</body>
+</html>
