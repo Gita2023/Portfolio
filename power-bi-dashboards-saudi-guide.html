@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050d1c">
+<title>لوحات Power BI للشركات في السعودية: من البيانات إلى القرار | ORMITA</title>
+<meta name="description" content="كيف تبني لوحة Power BI ناجحة لشركتك في السعودية: تحديد القرار، مؤشرات KPI، جودة البيانات، النموذج النجمي Star Schema، والأخطاء الشائعة، مع أمثلة مشاريع حقيقية.">
+<link rel="canonical" href="https://ormita.netlify.app/power-bi-dashboards-saudi-guide.html">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ORMITA">
+<meta property="og:title" content="لوحات Power BI للشركات في السعودية: من البيانات إلى القرار">
+<meta property="og:description" content="القرار أولاً، ثم KPI، ثم جودة البيانات: دليل عملي لبناء Dashboard يغيّر طريقة إدارة شركتك.">
+<meta property="og:url" content="https://ormita.netlify.app/power-bi-dashboards-saudi-guide.html">
+<meta property="og:image" content="https://ormita.netlify.app/og-orbit.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"لوحات Power BI للشركات في السعودية: من البيانات إلى القرار","inLanguage":"ar","author":{"@type":"Person","name":"Mohamed Sameer"},"publisher":{"@type":"Organization","name":"ORMITA Analytics Solutions"},"datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntityOfPage":"https://ormita.netlify.app/power-bi-dashboards-saudi-guide.html"}
+</script>
+<style>
+body{margin:0;background:#050d1c;color:#e8f0fa;font-family:Tajawal,system-ui,sans-serif;line-height:1.9}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+a{color:#2de2cf}h1{font-size:2rem;line-height:1.4}h2{margin-top:2em;color:#6fe9ff}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#e8f0fa;font-weight:800}
+.brand img{width:42px;height:42px;border-radius:12px}
+.cta{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;margin:28px 0}
+.btn{display:inline-block;background:linear-gradient(110deg,#2de2cf,#6fe9ff);color:#04222b;font-weight:800;padding:10px 22px;border-radius:999px;text-decoration:none}
+.muted{color:#9db0c7}li{margin:.4em 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="brand" href="index.html"><img src="/logo.svg" alt="">ORMITA</a>
+<h1>لوحات Power BI للشركات في السعودية: من البيانات إلى القرار</h1>
+<p class="muted">بقلم محمد سمير — محلل بيانات ومطوّر Power BI، وخبرة تشغيل وإشراف موقع أكثر من 15 سنة.</p>
+
+<p>أغلب لوحات المتابعة Dashboard بتفشل مش لأن الرسوم وحشة، لكن لأنها اتبنت من غير قرار واضح تخدمه. اللوحة الناجحة بتجاوب على سؤال إداري محدد في ثوانٍ: فين المشكلة؟ حجمها كام؟ ونعمل إيه؟ الدليل ده بيشرح الترتيب الصح لبناء لوحة Power BI تعيش وتتستخدم فعلاً.</p>
+
+<h2>1. ابدأ بالقرار، مش بالبيانات</h2>
+<p>قبل فتح Power BI اسأل: مين هيشوف اللوحة؟ وإيه القرار الأسبوعي أو اليومي اللي هياخده بناءً عليها؟ لوحة مدير مبيعات غير لوحة مدير مشروع إنشائي غير لوحة صاحب مطعم. القرار بيحدد المؤشرات، والمؤشرات بتحدد البيانات المطلوبة، مش العكس.</p>
+
+<h2>2. مؤشرات KPI قليلة ومعرّفة بدقة</h2>
+<ul>
+<li>من 5 إلى 8 مؤشرات رئيسية في الصفحة الأولى تكفي؛ الباقي صفحات تفصيلية Drill-through.</li>
+<li>كل مؤشر له تعريف مكتوب: البسط والمقام والفترة والمصدر. «نسبة التأخير» من غير تعريف هتختلف من شخص لآخر.</li>
+<li>قارن دائماً بمرجع: الخطة، أو نفس الفترة السنة اللي فاتت، أو الهدف. الرقم لوحده لا يعني شيئاً.</li>
+</ul>
+
+<h2>3. جودة البيانات قبل جمال الرسوم</h2>
+<p>اللوحة مرآة لبياناتك: تكرارات، قيم ناقصة، أسماء فروع مكتوبة بثلاث طرق، وتواريخ بصيغ مختلفة هتطلع أرقام غلط مهما كان التصميم جميل. خطوة التنظيف والتحقق والمطابقة Reconciliation في Power Query وSQL هي اللي بتخلي الإدارة تثق في الرقم وتستخدمه.</p>
+
+<h2>4. نموذج بيانات نظيف: Star Schema</h2>
+<p>جداول حقائق Fact للمعاملات وجداول أبعاد Dimension للفروع والمنتجات والتواريخ، وعلاقات واضحة، ومقاييس DAX مكتوبة مرة واحدة وتُعاد استخدامها. النموذج النظيف بيخلي اللوحة سريعة، والتعديل عليها بعد شهور سهل، بدل ملف واحد متضخم محدش يقدر يلمسه.</p>
+
+<h2>5. تصميم يقرأ في 10 ثوانٍ</h2>
+<ul>
+<li>الأهم أعلى اليمين (في الواجهة العربية) وبأكبر حجم.</li>
+<li>لون واحد للتنبيه، والباقي هادئ. الأحمر والأخضر للانحراف عن الهدف بس.</li>
+<li>كل رسم له عنوان بيقول النتيجة، مش وصف المحور.</li>
+<li>فلاتر قليلة وواضحة: الفترة، الفرع، الفئة.</li>
+</ul>
+
+<div class="cta">
+<strong>عايز تشوف أمثلة شغالة؟</strong>
+<p>عندنا 27 دراسة حالة: لوحات Power BI و16 مشروع تحليل بيانات للسوق السعودي بـ Python وSQL ولوحات حية، في الإنشاءات والتجزئة واللوجستيات والعقار وسوق العمل.</p>
+<a class="btn" href="data%20analysis.html">شاهد مشاريع تحليل البيانات</a>
+</div>
+
+<h2>أخطاء شائعة</h2>
+<ul>
+<li>نسخ تقرير Excel كما هو داخل Power BI بدل إعادة تصميمه كلوحة قرار.</li>
+<li>مقاييس DAX محسوبة داخل الرسوم بدل نموذج موحّد، فتتضارب الأرقام بين الصفحات.</li>
+<li>تحديث يدوي كل مرة بدل Refresh مجدول من المصدر.</li>
+<li>غياب مالك للوحة مسؤول عن تعريفات المؤشرات وتحديثها.</li>
+</ul>
+
+<p>قبل ما تبدأ مشروع لوحة، جرّب <a href="checklist.html">قائمة جاهزية الـ Dashboard المجانية</a>، ولو عايز نبنيها لك من البيانات الخام لحد القرار، شوف <a href="index.html#packages">باقات ORMITA</a> أو <a href="index.html#contact">اطلب مكالمة اكتشاف مجانية</a>.</p>
+</div>
+</body>
+</html>
