@@ -367,6 +367,17 @@
   .req-card h3{margin:0 0 6px;font-size:1.02rem}
   .req-card p{margin:0;color:var(--muted);font-size:.93rem}
   @media (max-width:820px){.villa-grid{grid-template-columns:1fr}}
+
+  .level-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .level-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .level-head h4{margin:0;font-size:1.15rem;color:#0a1f3a}
+  .level-head>span{font-weight:700;color:var(--accent-dark)}
+  .level-dl{margin-inline-start:auto;display:flex;gap:6px}
+  .area-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:.92rem}
+  .area-table th,.area-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  .area-table thead th{background:#0a1f3a;color:#fff}
+  .area-table tr:last-child th,.area-table tr:last-child td{border-bottom:0}
+  @media (max-width:640px){.area-table{font-size:.82rem}.area-table th,.area-table td{padding:8px}}
   /* villa paid packages */
   .vpkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
   .vpkg{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;position:relative;display:flex;flex-direction:column}
@@ -896,15 +907,17 @@
           <div id="villaWarn"></div>
           <button type="button" class="btn btn-accent" id="villaGenBtn" style="width:100%">إنشاء بدائل الفيلا</button>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-            <button type="button" class="btn btn-ghost btn-small" id="villaDlSvg">تنزيل SVG</button>
+            <button type="button" class="btn btn-ghost btn-small" id="villaDlSvg">تنزيل كل الأدوار SVG</button>
             <button type="button" class="btn btn-ghost btn-small" id="villaCopy">نسخ ملخص الطلب</button>
           </div>
-          <p class="sec-sub" style="margin-top:12px">البديل المعروض هو الدور الأرضي؛ غرف النوم في الدور الأول عند اختيار دورين. الواجهات والقطاعات وجدول الكميات ضمن <a href="#villa-packages">باقات تصميم الفلل</a> المدفوعة بالأسفل وتُسلَّم بعد الطلب، ولا تُولَّد داخل الصفحة.</p>
+          <p class="sec-sub" style="margin-top:12px">كل بديل يعرض الدور الأرضي والدور الأول والسطح/الملحق بمساقط منفصلة واضحة، والدرج في نفس المكان بكل الأدوار. الواجهات والقطاعات وجدول الكميات ضمن <a href="#villa-packages">باقات تصميم الفلل</a> المدفوعة بالأسفل وتُسلَّم بعد الطلب، ولا تُولَّد داخل الصفحة.</p>
         </div>
         <div>
-          <div class="seg" id="villaVarSeg" role="group" aria-label="بدائل توزيع الفيلا" style="margin-bottom:12px"></div>
-          <div class="plan-svg" id="villaPlan"></div>
-          <ul class="room-list" id="villaRooms" style="margin-top:12px"></ul>
+          <div class="seg" id="villaVarSeg" role="group" aria-label="بدائل توزيع الفيلا" style="margin-bottom:8px"></div>
+          <div class="seg" id="villaLevelSeg" role="group" aria-label="أدوار الفيلا" style="margin-bottom:12px"></div>
+          <div id="villaPlan"></div>
+          <h4 style="margin:6px 0 8px">جدول مساحات الأدوار</h4>
+          <div id="villaSchedule"></div>
         </div>
       </div>
     </div>
@@ -917,10 +930,10 @@
         <div class="col">
           <h3>المجاني — مخطط الفيلا الأولي</h3>
           <ul>
-            <li><span class="tick">✓</span> ثلاثة بدائل توزيع للدور الأرضي داخل الارتدادات</li>
+            <li><span class="tick">✓</span> ثلاثة بدائل توزيع بمساقط الأرضي والأول والسطح داخل الارتدادات</li>
             <li><span class="tick">✓</span> نسبة البناء مقابل حد 75% وتنبيهات الاشتراطات</li>
-            <li><span class="tick">✓</span> مساحات الفراغات وعدد المواقف المطلوبة</li>
-            <li><span class="tick">✓</span> تنزيل البديل المختار SVG ونسخ ملخص الطلب</li>
+            <li><span class="tick">✓</span> جدول مساحات لكل دور وعدد المواقف المطلوبة</li>
+            <li><span class="tick">✓</span> تنزيل كل دور SVG/PNG ونسخ ملخص الطلب</li>
           </ul>
         </div>
         <div class="col paid">
@@ -2088,117 +2101,215 @@ generate(false);
   "use strict";
   var $=function(id){return document.getElementById(id)};
   var chips={majlis:true,maid:false,driver:false,courtyard:false};
-  var variant=0, lastSvg="", lastSummary="";
+  var variant=0, levelView='all', lastSvg="", lastSummary="", levelSvgs={};
   document.querySelectorAll('#villaChips .chip').forEach(function(c){
     c.addEventListener('click',function(){var k=c.dataset.v;chips[k]=!chips[k];c.setAttribute('aria-pressed',chips[k]);render();});
   });
   ['vW','vD','vStreet','vFloors','vBed','vBath'].forEach(function(id){$(id).addEventListener('input',render);});
-  $('villaGenBtn').addEventListener('click',function(){render();document.getElementById('villaPlan').scrollIntoView({behavior:'smooth',block:'center'});});
+  $('villaGenBtn').addEventListener('click',function(){render();document.getElementById('villaPlan').scrollIntoView({behavior:'smooth',block:'start'});});
   var mb=$('villaModelBtn'); if(mb) mb.addEventListener('click',function(){document.getElementById('villa').scrollIntoView({behavior:'smooth'});});
   function num(id,d){var v=parseFloat($(id).value);return isNaN(v)?d:v;}
-  function rooms(floors,bed,bath){
-    var r=[];
-    if(chips.majlis) r.push(['مجلس رجال',30,'#f6d8b8']);
-    r.push(['صالة عائلية',34,'#cfe6f5'],['مطبخ',16,'#d9efd9'],['غرفة طعام',18,'#f3e2f0'],['حمام ضيوف',5,'#d7e8e4']);
-    if(floors===1){ for(var i=0;i<bed;i++) r.push(['غرفة نوم '+(i+1),i===0?24:16,'#fde8d7']); }
-    else r.push(['درج + بهو',14,'#e6e6e6']);
-    if(chips.maid) r.push(['غرفة خادمة',10,'#eee3f5']);
-    if(chips.driver) r.push(['غرفة سائق',10,'#e3ecf5']);
-    if(chips.courtyard) r.push(['فناء داخلي',18,'#e2f3e2']);
-    r.push(['مخزن / غسيل',8,'#ececec']);
-    return r;
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+  /* ---- programme: 3x3 zone grid per level, stair cell fixed per variant ---- */
+  function cells(level,floors,bed,bath){
+    var C={majlis:'#f6d8b8',live:'#cfe6f5',kitchen:'#d9efd9',dining:'#f3e2f0',bath:'#d7e8e4',
+      bed:'#fde8d7',master:'#fbd9b0',stair:'#dbe6ef',entry:'#e8eef4',store:'#ececec',
+      maid:'#eee3f5',court:'#cdeccd',terrace:'#e6f2df',annex:'#f6d8b8'};
+    function r(name,color){return {name:name,color:color};}
+    if(level==='ground'){
+      var back3 = chips.maid? r('غرفة خادمة + حمام',C.maid) : (chips.driver? r('غرفة سائق + حمام',C.maid) : r('غرفة إضافية / مكتب',C.bed));
+      var back2 = (chips.maid&&chips.driver)? r('غرفة سائق',C.maid) : r('مخزن / غسيل',C.store);
+      return [
+        [chips.majlis? r('مجلس رجال',C.majlis):r('استقبال ضيوف',C.majlis), r('مدخل رئيسي',C.entry), r('درج',C.stair)],
+        [r('صالة عائلية',C.live), chips.courtyard? r('فناء داخلي',C.court):r('غرفة طعام',C.dining), r('حمام ضيوف + مغاسل',C.bath)],
+        [r('مطبخ',C.kitchen), back2, back3]
+      ];
+    }
+    if(level==='first'){
+      var extra=['مكتب / غرفة ألعاب','صالة علوية','غرفة ملابس'];
+      function bedCell(i,label){ return i<bed? r(label||('غرفة نوم '+(i+1)), i===0?C.master:C.bed) : r(extra[(i-bed)%extra.length],C.live); }
+      return [
+        [bedCell(0,'غرفة النوم الرئيسية'), r('صالة عائلية علوية',C.live), r('درج',C.stair)],
+        [bedCell(1), bedCell(2), r('حمام مشترك',C.bath)],
+        [bedCell(3), r(bath>=3?'حمام رئيسي + ملابس':'غرفة ملابس',C.bath), bedCell(4)]
+      ];
+    }
+    return null; /* roof handled separately */
   }
-  function layout(list,W,D,mode){
-    // row-pack rooms into footprint W x D, order varies by mode
-    var items=list.slice();
-    if(mode===1) items.reverse();
-    if(mode===2) items.sort(function(a,b){return b[1]-a[1];});
-    var total=items.reduce(function(s,r){return s+r[1];},0);
-    var rows=[],row=[],rowArea=0;
-    items.forEach(function(r){ row.push(r); rowArea+=r[1];
-      if(rowArea/total*D>3.2||row.length>=3){rows.push([row,rowArea]);row=[];rowArea=0;} });
-    if(row.length) rows.push([row,rowArea]);
-    var out=[],y=0;
-    rows.forEach(function(pair){ var rh=pair[1]/total*D, x=0;
-      pair[0].forEach(function(r){ var rw=r[1]/pair[1]*W;
-        out.push({name:r[0],area:r[1],color:r[2],x:x,y:y,w:rw,h:rh}); x+=rw; });
-      y+=rh; });
+  function placeGrid(grid,fw,fd){
+    var colW=[0.38,0.32,0.30], rowH=[0.30,0.38,0.32], out=[], y=0;
+    for(var i=0;i<3;i++){ var x=0;
+      for(var j=0;j<3;j++){ var w=fw*colW[j], h=fd*rowH[i];
+        out.push({name:grid[i][j].name,color:grid[i][j].color,x:x,y:y,w:w,h:h,area:w*h});
+        x+=w; }
+      y+=fd*rowH[i]; }
     return out;
   }
+  function roofRooms(fw,fd){
+    /* annex at back: 85% width x 60% depth = 51% of footprint (<=70% limit) */
+    var aw=fw*0.85, ah=fd*0.60, ax=0, ay=fd-ah, out=[];
+    out.push({name:'تراس السطح',color:'#e6f2df',x:0,y:0,w:fw,h:ay,area:fw*ay,terrace:true});
+    out.push({name:'غرفة ملحق',color:'#f6d8b8',x:ax,y:ay,w:aw*0.55,h:ah,area:aw*0.55*ah});
+    out.push({name:'حمام ملحق',color:'#d7e8e4',x:ax+aw*0.55,y:ay,w:aw*0.22,h:ah*0.55,area:aw*0.22*ah*0.55});
+    out.push({name:'مطبخ تحضيري',color:'#d9efd9',x:ax+aw*0.55,y:ay+ah*0.55,w:aw*0.22,h:ah*0.45,area:aw*0.22*ah*0.45});
+    out.push({name:'درج',color:'#dbe6ef',x:ax+aw*0.77,y:ay,w:fw-aw*0.77,h:ah,area:(fw-aw*0.77)*ah});
+    return out;
+  }
+  function transform(rooms,fw,fd){
+    return rooms.map(function(r){
+      var o={name:r.name,color:r.color,x:r.x,y:r.y,w:r.w,h:r.h,area:r.area,terrace:r.terrace};
+      if(variant===1){ o.x=fw-r.x-r.w; }
+      if(variant===2){ o.y=fd-r.y-r.h; }
+      return o;
+    });
+  }
+
+  function levelSvg(level,title,rooms,ctx){
+    var S=24, pad=40, head=44, vw=ctx.W*S+pad*2, vh=ctx.D*S+pad*2+head+22;
+    var fx=pad+ctx.side*S+((ctx.bw-ctx.fw)/2)*S, fy=pad+head+ctx.front*S;
+    var s='<svg viewBox="0 0 '+vw+' '+vh+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(title)+'">';
+    s+='<rect width="'+vw+'" height="'+vh+'" fill="#fbfdff"/>';
+    s+='<rect width="'+vw+'" height="'+head+'" fill="#0a1f3a"/>';
+    s+='<text x="'+(vw/2)+'" y="29" font-size="19" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="sans-serif">'+esc(title)+'</text>';
+    /* plot + setback */
+    s+='<rect x="'+pad+'" y="'+(pad+head)+'" width="'+ctx.W*S+'" height="'+ctx.D*S+'" fill="#eef6ee" stroke="#7aa87a" stroke-width="2"/>';
+    s+='<rect x="'+(pad+ctx.side*S)+'" y="'+(pad+head+ctx.front*S)+'" width="'+ctx.bw*S+'" height="'+ctx.bd*S+'" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="7 5"/>';
+    s+='<text x="'+(pad+ctx.side*S+4)+'" y="'+(pad+head+ctx.front*S-5)+'" font-size="10" fill="#c0392b">خط الارتداد</text>';
+    /* street + north */
+    s+='<rect x="'+pad+'" y="'+(head+6)+'" width="'+ctx.W*S+'" height="'+(pad-12)+'" fill="#dbe6ef"/>';
+    s+='<text x="'+(pad+ctx.W*S/2)+'" y="'+(head+24)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#33506b">الشارع '+ctx.street+'م — ارتداد أمامي '+ctx.front.toFixed(1)+'م</text>';
+    s+='<g transform="translate('+(vw-26)+','+(head+52)+')"><circle r="15" fill="#0a1f3a"/><path d="M0,-11 L5,5 L0,1 L-5,5 Z" fill="#2de2cf"/><text y="26" font-size="10" text-anchor="middle" fill="#33506b">شمال</text></g>';
+    /* parking on ground */
+    if(level==='ground'){
+      for(var pi=0;pi<ctx.parking;pi++){
+        var pw=Math.min(2.8,ctx.W/3), px=pad+ctx.W*S-(pi+1)*(pw*S+6);
+        s+='<rect x="'+px+'" y="'+(pad+head+4)+'" width="'+pw*S+'" height="'+Math.max(24,(ctx.front-0.4)*S)+'" fill="#c9d9ea" stroke="#5b7186" stroke-width="1.4"/>';
+        s+='<text x="'+(px+pw*S/2)+'" y="'+(pad+head+24)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#0a1f3a">موقف</text>';
+      }
+    }
+    /* rooms */
+    rooms.forEach(function(r){
+      var x=fx+r.x*S, y=fy+r.y*S, w=r.w*S, h=r.h*S;
+      s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+r.color+'" stroke="#0a1f3a" stroke-width="2.2"/>';
+      if(r.terrace){
+        for(var gx=x+14;gx<x+w-6;gx+=22) s+='<line x1="'+gx+'" y1="'+(y+6)+'" x2="'+gx+'" y2="'+(y+h-6)+'" stroke="#b9d8a8" stroke-width="3"/>';
+      }
+      if(r.name==='درج'){
+        var steps=6;
+        for(var i=1;i<steps;i++) s+='<line x1="'+x+'" y1="'+(y+h*i/steps)+'" x2="'+(x+w)+'" y2="'+(y+h*i/steps)+'" stroke="#5b7186" stroke-width="1.2"/>';
+        s+='<path d="M'+(x+w/2)+','+(y+h-8)+' L'+(x+w/2)+','+(y+14)+' M'+(x+w/2-6)+','+(y+22)+' L'+(x+w/2)+','+(y+12)+' L'+(x+w/2+6)+','+(y+22)+'" stroke="#0a1f3a" stroke-width="2" fill="none"/>';
+      }
+      /* door swing hint bottom-left of each room */
+      if(!r.terrace && w>50 && h>44){
+        s+='<path d="M'+(x+4)+','+(y+h-4)+' A20,20 0 0 1 '+(x+24)+','+(y+h-24)+'" stroke="#8aa0b4" stroke-width="1.2" fill="none"/>';
+      }
+      if(w>52&&h>34){
+        s+='<text x="'+(x+w/2)+'" y="'+(y+h/2-2)+'" font-size="'+(w>120?15:12.5)+'" font-weight="700" text-anchor="middle" fill="#0a1f3a" font-family="sans-serif">'+esc(r.name)+'</text>';
+        s+='<text x="'+(x+w/2)+'" y="'+(y+h/2+16)+'" font-size="11" text-anchor="middle" fill="#33506b">'+r.area.toFixed(0)+' م² · '+r.w.toFixed(1)+'×'+r.h.toFixed(1)+'م</text>';
+      }
+    });
+    /* footprint outline + dimensions */
+    s+='<rect x="'+fx+'" y="'+fy+'" width="'+ctx.fw*S+'" height="'+ctx.fd*S+'" fill="none" stroke="#0a1f3a" stroke-width="3.4"/>';
+    s+='<text x="'+(fx+ctx.fw*S/2)+'" y="'+(fy+ctx.fd*S+18)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#0a1f3a">المبنى '+ctx.fw.toFixed(1)+'×'+ctx.fd.toFixed(1)+'م</text>';
+    s+='<text x="'+(pad+ctx.W*S/2)+'" y="'+(vh-4)+'" font-size="11" text-anchor="middle" fill="#5b7186">أرض '+ctx.W+'×'+ctx.D+'م · نسبة بناء '+ctx.coverage.toFixed(0)+'% · تصوّر أولي ليس مخطط ترخيص</text>';
+    s+='</svg>';
+    return s;
+  }
+
   function render(){
     var W=Math.max(10,num('vW',20)), D=Math.max(12,num('vD',25)), street=num('vStreet',15);
-    var floors=parseInt($('vFloors').value,10), bed=Math.round(num('vBed',4)), bath=Math.round(num('vBath',3));
+    var floors=parseInt($('vFloors').value,10), bed=Math.max(1,Math.round(num('vBed',4))), bath=Math.max(1,Math.round(num('vBath',3)));
     var plot=W*D;
     var front = street>=30?6:Math.max(3,street/5);
     var side=1.5, rear=1.5;
     var bw=Math.max(6,W-side*2), bd=Math.max(8,D-front-rear);
     var buildable=bw*bd, maxFoot=plot*0.75;
-    var list=rooms(floors,bed,bath);
-    var need=list.reduce(function(s,r){return s+r[1];},0)*1.12; // walls/circulation
-    var foot=Math.min(buildable,maxFoot,Math.max(need,plot*0.35));
-    var scale=Math.sqrt(foot/(bw*bd));
-    var fw=bw*Math.min(1,scale*1.15), fd=foot/fw;
+    var foot=Math.min(buildable,maxFoot,Math.max(plot*0.42,180));
+    var fw=Math.min(bw,Math.sqrt(foot*1.15)), fd=foot/fw;
     if(fd>bd){fd=bd;fw=foot/fd;}
+    if(fw>bw){fw=bw;fd=foot/fw;}
+    foot=fw*fd;
     var coverage=foot/plot*100;
     var parking=plot<=400?1:2;
-    var height=floors*3.3+1.2;
-    var upperNeed=floors===2? bed*18+bath*6+20:0;
+    var height=floors*3.3+3.0;
+    var annexArea=foot*0.51, annexPct=51;
+    var ctx={W:W,D:D,street:street,front:front,side:side,bw:bw,bd:bd,fw:fw,fd:fd,parking:parking,coverage:coverage};
     var warns=[];
-    if(need>maxFoot) warns.push('برنامج الدور الأرضي ('+Math.round(need)+'م²) يتجاوز حد نسبة البناء 75% ('+Math.round(maxFoot)+'م²) — قلّل الفراغات أو انقل جزءاً للدور الأول/الملحق.');
-    if(need>buildable) warns.push('البرنامج أكبر من المساحة القابلة للبناء بعد الارتدادات ('+Math.round(buildable)+'م²).');
-    if(floors===2&&upperNeed>maxFoot) warns.push('غرف النوم والحمامات بالدور الأول قد تتجاوز حد 75% — راجع العدد أو مساحات الغرف.');
+    if(foot>=maxFoot-1) warns.push('مسطح الدور الأرضي عند حد نسبة البناء 75% ('+Math.round(maxFoot)+'م²) — أي توسعة تحتاج مراجعة نظام بناء القطعة.');
+    if(bed>5) warns.push('عدد غرف النوم ('+bed+') كبير على مسطح الدور الأول — بعض الغرف ستكون صغيرة، راجع البرنامج أو كبّر الأرض.');
     if(height>14) warns.push('الارتفاع التقديري يتجاوز 14م.');
     $('villaStats').innerHTML=
       '<div class="villa-stat"><b>'+Math.round(plot)+' م²</b><span>مساحة الأرض</span></div>'+
       '<div class="villa-stat"><b>'+coverage.toFixed(0)+'%</b><span>نسبة بناء الأرضي (الحد 75%)</span></div>'+
       '<div class="villa-stat"><b>'+front.toFixed(1)+' م</b><span>الارتداد الأمامي</span></div>'+
       '<div class="villa-stat"><b>'+parking+'</b><span>مواقف مطلوبة داخل الملكية</span></div>'+
-      '<div class="villa-stat"><b>'+Math.round(foot)+' م²</b><span>مسطح الدور الأرضي</span></div>'+
-      '<div class="villa-stat"><b>'+height.toFixed(1)+' م</b><span>ارتفاع تقديري (الحد 14م)</span></div>';
+      '<div class="villa-stat"><b>'+Math.round(foot)+' م²</b><span>مسطح كل دور</span></div>'+
+      '<div class="villa-stat"><b>'+Math.round(annexArea)+' م²</b><span>ملحق السطح ('+annexPct+'% — الحد 70%)</span></div>'+
+      '<div class="villa-stat"><b>'+height.toFixed(1)+' م</b><span>ارتفاع تقديري مع الملحق (الحد 14م)</span></div>';
     $('villaWarn').innerHTML = warns.length
       ? '<div class="villa-warn bad"><b>تنبيه اشتراطات:</b><br>'+warns.join('<br>')+'</div>'
-      : '<div class="villa-warn ok"><b>ضمن الحدود العامة:</b> نسبة البناء والارتدادات والمواقف والارتفاع داخل الحدود الشائعة لاشتراطات الفلل — التأكيد النهائي من نظام بناء قطعتك والبلدية.</div>';
-    var names=['بديل 1: مجلس أمامي','بديل 2: معيشة أمامية','بديل 3: فراغات كبيرة أولاً'];
+      : '<div class="villa-warn ok"><b>ضمن الحدود العامة:</b> نسبة البناء والارتدادات والمواقف وملحق السطح والارتفاع داخل الحدود الشائعة لاشتراطات الفلل — التأكيد النهائي من نظام بناء قطعتك والبلدية.</div>';
+    var names=['بديل 1: مجلس أمامي','بديل 2: معكوس الاتجاه','بديل 3: مجلس خلفي'];
     $('villaVarSeg').innerHTML=names.map(function(n,i){
       return '<button type="button" data-vv="'+i+'" class="'+(i===variant?'active':'')+'">'+n+'</button>';}).join('');
     document.querySelectorAll('#villaVarSeg button').forEach(function(b){
       b.addEventListener('click',function(){variant=parseInt(b.dataset.vv,10);render();});});
-    // SVG: plot, setbacks, footprint rooms, parking
-    var S=26, pad=34, vw=W*S+pad*2, vh=D*S+pad*2+18;
-    var fx=pad+side*S+((bw-fw)/2)*S, fy=pad+front*S;
-    var placed=layout(list,fw,fd,variant);
-    var svg='<svg viewBox="0 0 '+vw+' '+vh+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مخطط فيلا أولي">';
-    svg+='<rect width="'+vw+'" height="'+vh+'" fill="#fbfdff"/>';
-    svg+='<rect x="'+pad+'" y="'+pad+'" width="'+W*S+'" height="'+D*S+'" fill="#eef6ee" stroke="#7aa87a" stroke-width="2"/>';
-    svg+='<rect x="'+(pad+side*S)+'" y="'+(pad+front*S)+'" width="'+bw*S+'" height="'+bd*S+'" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="6 4"/>';
-    // parking in front setback
-    for(var pi=0;pi<parking;pi++){
-      var pw=Math.min(2.8,W/3), px=pad+W*S-(pi+1)*(pw*S+6);
-      svg+='<rect x="'+px+'" y="'+(pad+4)+'" width="'+pw*S+'" height="'+Math.max(20,(front-0.4)*S)+'" fill="#dbe6ef" stroke="#5b7186"/><text x="'+(px+pw*S/2)+'" y="'+(pad+22)+'" font-size="11" text-anchor="middle" fill="#33506b">موقف</text>';
-    }
-    placed.forEach(function(r){
-      svg+='<rect x="'+(fx+r.x*S)+'" y="'+(fy+r.y*S)+'" width="'+r.w*S+'" height="'+r.h*S+'" fill="'+r.color+'" stroke="#12263a" stroke-width="1.4"/>';
-      if(r.w*S>44&&r.h*S>26){
-        svg+='<text x="'+(fx+(r.x+r.w/2)*S)+'" y="'+(fy+(r.y+r.h/2)*S-2)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#12263a">'+r.name+'</text>';
-        svg+='<text x="'+(fx+(r.x+r.w/2)*S)+'" y="'+(fy+(r.y+r.h/2)*S+14)+'" font-size="10" text-anchor="middle" fill="#5b7186">'+r.area+' م²</text>';
+    var levels=[{key:'ground',title:'الدور الأرضي',rooms:transform(placeGrid(cells('ground',floors,bed,bath),fw,fd),fw,fd)}];
+    if(floors===2) levels.push({key:'first',title:'الدور الأول',rooms:transform(placeGrid(cells('first',floors,bed,bath),fw,fd),fw,fd)});
+    levels.push({key:'roof',title:'السطح / الملحق العلوي',rooms:transform(roofRooms(fw,fd),fw,fd)});
+    var lvlNames=[['all','كل الأدوار'],['ground','الأرضي']];
+    if(floors===2) lvlNames.push(['first','الأول']);
+    lvlNames.push(['roof','السطح']);
+    if(levelView==='first'&&floors!==2) levelView='all';
+    $('villaLevelSeg').innerHTML=lvlNames.map(function(p){
+      return '<button type="button" data-lv="'+p[0]+'" class="'+(p[0]===levelView?'active':'')+'">'+p[1]+'</button>';}).join('');
+    document.querySelectorAll('#villaLevelSeg button').forEach(function(b){
+      b.addEventListener('click',function(){levelView=b.dataset.lv;render();});});
+    levelSvgs={};
+    var html='', sched='';
+    levels.forEach(function(lv){
+      var total=lv.rooms.reduce(function(s,r){return s+r.area;},0);
+      var svg=levelSvg(lv.key,lv.title+' — '+Math.round(total)+' م²',lv.rooms,ctx);
+      levelSvgs[lv.key]=svg;
+      if(levelView==='all'||levelView===lv.key){
+        html+='<div class="level-card"><div class="level-head"><h4>'+lv.title+'</h4><span>'+Math.round(total)+' م²</span>'+
+          '<span class="level-dl"><button type="button" class="btn btn-ghost btn-small" data-dl-svg="'+lv.key+'">SVG</button>'+
+          '<button type="button" class="btn btn-ghost btn-small" data-dl-png="'+lv.key+'">PNG</button></span></div>'+
+          '<div class="plan-svg">'+svg+'</div></div>';
       }
+      sched+='<tr><th>'+lv.title+'</th><td>'+lv.rooms.map(function(r){return esc(r.name)+' '+r.area.toFixed(0)+'م²';}).join(' · ')+'</td><td><b>'+Math.round(total)+' م²</b></td></tr>';
     });
-    svg+='<text x="'+(pad+W*S/2)+'" y="'+(pad-10)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#33506b">الشارع '+street+'م — ارتداد أمامي '+front.toFixed(1)+'م</text>';
-    svg+='<text x="'+(pad+W*S/2)+'" y="'+(vh-6)+'" font-size="11" text-anchor="middle" fill="#5b7186">أرض '+W+'×'+D+'م · نسبة بناء '+coverage.toFixed(0)+'% · تصوّر أولي ليس مخطط ترخيص</text>';
-    svg+='</svg>';
-    lastSvg=svg;
-    $('villaPlan').innerHTML=svg;
-    $('villaRooms').innerHTML=list.map(function(r){
-      return '<li><span class="sw" style="background:'+r[2]+'"></span>'+r[0]+'<span class="ra">'+r[1]+' م²</span></li>';}).join('')
-      +(floors===2?'<li><span class="sw" style="background:#fde8d7"></span>الدور الأول: '+bed+' غرف نوم + '+bath+' حمامات<span class="ra">≈'+Math.round(upperNeed)+' م²</span></li>':'');
-    lastSummary='طلب مخطط فيلا أولي — ORMITA\nالأرض: '+W+'×'+D+'م ('+Math.round(plot)+'م²)، شارع '+street+'م\nالأدوار: '+floors+'، غرف النوم: '+bed+'، الحمامات: '+bath+
+    if(floors===1) html+='<p class="sec-sub">اخترت دوراً واحداً، لذلك يظهر الدور الأرضي والسطح/الملحق فقط — غيّر عدد الأدوار إلى دورين لعرض الدور الأول.</p>';
+    $('villaPlan').innerHTML=html;
+    var grand=levels.reduce(function(s,lv){return s+lv.rooms.reduce(function(a,r){return a+r.area;},0);},0);
+    $('villaSchedule').innerHTML='<table class="area-table"><thead><tr><th>الدور</th><th>الفراغات ومساحاتها</th><th>الإجمالي</th></tr></thead><tbody>'+sched+
+      '<tr><th>إجمالي المبنى</th><td>'+levels.length+' مستويات معروضة</td><td><b>'+Math.round(grand)+' م²</b></td></tr></tbody></table>';
+    document.querySelectorAll('[data-dl-svg]').forEach(function(b){
+      b.addEventListener('click',function(){download(levelSvgs[b.dataset.dlSvg],'ormita-villa-'+b.dataset.dlSvg+'.svg','image/svg+xml');});});
+    document.querySelectorAll('[data-dl-png]').forEach(function(b){
+      b.addEventListener('click',function(){downloadPng(levelSvgs[b.dataset.dlPng],'ormita-villa-'+b.dataset.dlPng+'.png');});});
+    lastSvg=levels.map(function(lv){return levelSvgs[lv.key];}).join('\n');
+    lastSummary='طلب مخطط فيلا أولي — ORMITA\nالأرض: '+W+'×'+D+'م ('+Math.round(plot)+'م²)، شارع '+street+'م\nالأدوار: '+floors+' + ملحق سطح، غرف النوم: '+bed+'، الحمامات: '+bath+
       '\nمجلس: '+(chips.majlis?'نعم':'لا')+'، خادمة: '+(chips.maid?'نعم':'لا')+'، سائق: '+(chips.driver?'نعم':'لا')+'، فناء: '+(chips.courtyard?'نعم':'لا')+
-      '\nنسبة بناء الأرضي: '+coverage.toFixed(0)+'%، الارتداد الأمامي: '+front.toFixed(1)+'م، المواقف: '+parking+
-      '\nالمطلوب: مراجعة التوزيع + حزمة التصميم الكاملة (واجهات/قطاع/3D/BOQ) بعد تأكيد النطاق.';
+      '\nنسبة بناء الأرضي: '+coverage.toFixed(0)+'%، الارتداد الأمامي: '+front.toFixed(1)+'م، المواقف: '+parking+'، ملحق السطح: '+Math.round(annexArea)+'م²'+
+      '\nالمطلوب: مراجعة التوزيع (أرضي/أول/سطح) + باقة تصميم الفلل بعد تأكيد النطاق.';
   }
-  $('villaDlSvg').addEventListener('click',function(){
-    var blob=new Blob([lastSvg],{type:'image/svg+xml'});var a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);a.download='ormita-villa-preliminary.svg';a.click();URL.revokeObjectURL(a.href);});
+  function download(content,name,type){
+    var blob=new Blob([content],{type:type});var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);}
+  function downloadPng(svg,name){
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement('canvas');c.width=img.width*2;c.height=img.height*2;
+      var g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);
+      g.drawImage(img,0,0,c.width,c.height);
+      c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);},500);},'image/png');
+    };
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+  $('villaDlSvg').addEventListener('click',function(){download(lastSvg,'ormita-villa-all-levels.svg','image/svg+xml');});
   $('villaCopy').addEventListener('click',function(){
     if(navigator.clipboard) navigator.clipboard.writeText(lastSummary);
     var t=document.getElementById('toastTxt'); if(t){t.textContent='تم نسخ ملخص طلب الفيلا — الصقه في نموذج تواصل ORMITA';
