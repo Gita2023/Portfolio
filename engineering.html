@@ -367,6 +367,20 @@
   .req-card h3{margin:0 0 6px;font-size:1.02rem}
   .req-card p{margin:0;color:var(--muted);font-size:.93rem}
   @media (max-width:820px){.villa-grid{grid-template-columns:1fr}}
+  /* villa paid packages */
+  .vpkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+  .vpkg{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;position:relative;display:flex;flex-direction:column}
+  .vpkg.pop{border:2px solid var(--accent);background:#fffaf7;box-shadow:var(--shadow)}
+  .vpkg .pop-badge{position:absolute;top:-13px;inset-inline-start:18px;background:var(--accent);color:#fff;font-weight:700;font-size:.8rem;border-radius:999px;padding:3px 14px}
+  .vpkg h3{margin:2px 0 4px;font-size:1.12rem}
+  .vpkg .vpkg-price{font-family:Rubik,sans-serif;font-size:1.9rem;font-weight:700;color:var(--ink);line-height:1.1;margin:8px 0 2px}
+  .vpkg .vpkg-price small{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:.9rem;font-weight:600;color:var(--accent-dark)}
+  .vpkg ul{list-style:none;margin:10px 0 16px;padding:0;flex:1}
+  .vpkg li{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.94rem}
+  .vpkg li:last-child{border-bottom:0}
+  .vpkg .tick{color:var(--green);font-weight:700;flex:0 0 auto}
+  .vpkg .btn{width:100%}
+  @media (max-width:900px){.vpkg-grid{grid-template-columns:1fr}}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="بيوت حاويات وخدمات هندسية في السعودية | ORMITA">
@@ -420,6 +434,7 @@
       <a href="#results">المخططات</a>
       <a href="#package">حزمة التصميم الكاملة</a>
       <a href="#villa">مخطط فيلا</a>
+      <a href="#villa-packages">باقات الفلل</a>
       <a href="#sizes">مقاسات الحاويات</a>
       <a href="#faq">الأسئلة</a>
     </nav>
@@ -884,7 +899,7 @@
             <button type="button" class="btn btn-ghost btn-small" id="villaDlSvg">تنزيل SVG</button>
             <button type="button" class="btn btn-ghost btn-small" id="villaCopy">نسخ ملخص الطلب</button>
           </div>
-          <p class="sec-sub" style="margin-top:12px">البديل المعروض هو الدور الأرضي؛ غرف النوم في الدور الأول عند اختيار دورين. الواجهات والقطاعات وجدول الكميات ضمن <a href="#package">حزمة التصميم الكاملة</a> المدفوعة وتُسلَّم بعد الطلب، ولا تُولَّد داخل الصفحة.</p>
+          <p class="sec-sub" style="margin-top:12px">البديل المعروض هو الدور الأرضي؛ غرف النوم في الدور الأول عند اختيار دورين. الواجهات والقطاعات وجدول الكميات ضمن <a href="#villa-packages">باقات تصميم الفلل</a> المدفوعة بالأسفل وتُسلَّم بعد الطلب، ولا تُولَّد داخل الصفحة.</p>
         </div>
         <div>
           <div class="seg" id="villaVarSeg" role="group" aria-label="بدائل توزيع الفيلا" style="margin-bottom:12px"></div>
@@ -892,6 +907,82 @@
           <ul class="room-list" id="villaRooms" style="margin-top:12px"></ul>
         </div>
       </div>
+    </div>
+
+
+    <div id="villa-packages" style="margin-top:26px">
+      <h3 style="margin:0 0 4px">باقات تصميم الفلل المدفوعة</h3>
+      <p class="sec-sub">المخطط الأولي بالأعلى مجاني للدراسة والمقارنة. عند اختيار التوزيع، حوّله إلى حزمة تصميم أولية متكاملة تُرسم من أبعاد أرضك وبرنامجك وتُسلَّم بعد تأكيد الطلب والدفع — لا تُولَّد اللوحات الكاملة ولا أرقام جدول الكميات داخل هذه الصفحة، ولا دفع ولا بيانات بطاقة هنا.</p>
+      <div class="compare">
+        <div class="col">
+          <h3>المجاني — مخطط الفيلا الأولي</h3>
+          <ul>
+            <li><span class="tick">✓</span> ثلاثة بدائل توزيع للدور الأرضي داخل الارتدادات</li>
+            <li><span class="tick">✓</span> نسبة البناء مقابل حد 75% وتنبيهات الاشتراطات</li>
+            <li><span class="tick">✓</span> مساحات الفراغات وعدد المواقف المطلوبة</li>
+            <li><span class="tick">✓</span> تنزيل البديل المختار SVG ونسخ ملخص الطلب</li>
+          </ul>
+        </div>
+        <div class="col paid">
+          <h3>المدفوع — باقات تصميم الفلل</h3>
+          <ul>
+            <li><span class="lock-ic">🔒</span> مساقط بأبعاد كاملة وواجهات وقطاع وجدول مساحات</li>
+            <li><span class="lock-ic">🔒</span> مراجعة اشتراطات البلدية والكود السعودي لقطعتك</li>
+            <li><span class="lock-ic">🔒</span> منظور 3D وحصر كميات BOQ وتقدير تكلفة في الحزمة الكاملة</li>
+            <li><span class="lock-ic">🔒</span> ملف مرتب جاهز للمراجعة مع مكتب هندسي معتمد للترخيص</li>
+          </ul>
+        </div>
+      </div>
+      <div class="vpkg-grid">
+        <div class="vpkg">
+          <h3>حزمة التصميم الأولي</h3>
+          <div class="vpkg-price">799 <small>ر.س SAR</small></div>
+          <ul>
+            <li><span class="tick">✓</span> مساقط دورين بأبعاد كاملة</li>
+            <li><span class="tick">✓</span> واجهات وقطاع</li>
+            <li><span class="tick">✓</span> جدول مساحات الفراغات</li>
+            <li><span class="tick">✓</span> مراجعة اشتراطات البلدية والكود السعودي للقطعة</li>
+          </ul>
+          <button type="button" class="btn btn-ghost villa-order" data-pkg="حزمة التصميم الأولي للفيلا — 799 ر.س">انسخ ملخص الطلب واطلب عبر ORMITA</button>
+        </div>
+        <div class="vpkg pop">
+          <span class="pop-badge">الأكثر طلباً</span>
+          <h3>حزمة التصميم الكاملة</h3>
+          <div class="vpkg-price">1,499 <small>ر.س SAR</small></div>
+          <ul>
+            <li><span class="tick">✓</span> كل ما في حزمة التصميم الأولي</li>
+            <li><span class="tick">✓</span> منظور 3D خارجي وداخلي</li>
+            <li><span class="tick">✓</span> حصر كميات BOQ وتقدير تكلفة أولي</li>
+            <li><span class="tick">✓</span> ملف جاهز لمكتب هندسي معتمد للترخيص</li>
+          </ul>
+          <button type="button" class="btn btn-accent villa-order" data-pkg="حزمة التصميم الكاملة للفيلا — 1,499 ر.س">انسخ ملخص الطلب واطلب عبر ORMITA</button>
+        </div>
+        <div class="vpkg">
+          <h3>إشراف ومتابعة تنفيذ</h3>
+          <div class="vpkg-price" style="font-family:'IBM Plex Sans Arabic',sans-serif;font-size:1.5rem">بالاتفاق</div>
+          <ul>
+            <li><span class="tick">✓</span> زيارات موقع مجدولة</li>
+            <li><span class="tick">✓</span> فحص تشطيبات وجودة تنفيذ</li>
+            <li><span class="tick">✓</span> تقارير تقدم وملاحظات تصحيحية</li>
+            <li><span class="tick">✓</span> النطاق والسعر حسب الموقع ومرحلة المشروع</li>
+          </ul>
+          <button type="button" class="btn btn-ghost villa-order" data-pkg="إشراف ومتابعة تنفيذ فيلا — بالاتفاق">انسخ ملخص الطلب واطلب عبر ORMITA</button>
+        </div>
+      </div>
+      <div class="order-box">
+        <h3>طريقة الطلب</h3>
+        <ol>
+          <li>اضبط مدخلات الفيلا بالأعلى واختر البديل، ثم اضغط زر الباقة — يُنسخ ملخص طلبك مع الباقة المختارة ومدخلاتك.</li>
+          <li>الصق الملخص في نموذج تواصل ORMITA وأرسله.</li>
+          <li>نؤكد نطاق الباقة والسعر النهائي ونرسل رابط دفع آمناً أو فاتورة — لا دفع داخل هذه الصفحة.</li>
+          <li>بعد تأكيد الدفع تُسلَّم الحزمة كاملة بلا علامة مائية.</li>
+        </ol>
+        <div class="order-actions">
+          <a class="btn btn-accent" href="index.html#contact">اطلب باقة فيلا عبر ORMITA</a>
+        </div>
+        <p style="margin:12px 0 0;font-size:.88rem;color:#7a5a44">الأسعار استرشادية للباقة الواحدة وقد تتغير؛ السعر المؤكد هو ما يصلك في ردنا قبل الدفع.</p>
+      </div>
+      <p class="disclaimer"><b>حدود باقات الفلل بصراحة:</b> المساقط والواجهات والقطاع والمنظور وجدول الكميات تصميم أولي (Concept / Preliminary) لاتخاذ القرار والمراجعة، وليست مخططات ترخيص أو تنفيذ معتمدة. الترخيص والتنفيذ يتطلبان مكتباً هندسياً مرخّصاً يعدّ المخططات المعمارية والإنشائية والكهرباء والسباكة والتكييف (MEP) وفق كود البناء السعودي، واعتماد البلدية/منصة بلدي. الاشتراطات الفعلية تختلف حسب الأمانة/البلدية ونظام البناء الخاص بقطعتك والمخطط المعتمد.</p>
     </div>
 
     <h3 style="margin:22px 0 4px">قائمة التحقق من الاشتراطات السعودية للفلل</h3>
@@ -2112,6 +2203,16 @@ generate(false);
     if(navigator.clipboard) navigator.clipboard.writeText(lastSummary);
     var t=document.getElementById('toastTxt'); if(t){t.textContent='تم نسخ ملخص طلب الفيلا — الصقه في نموذج تواصل ORMITA';
       document.getElementById('toast').classList.add('show');setTimeout(function(){document.getElementById('toast').classList.remove('show');},2600);} });
+  document.querySelectorAll('.villa-order').forEach(function(b){
+    b.addEventListener('click',function(){
+      var text=lastSummary+'\nالباقة المختارة: '+b.dataset.pkg+'\nملاحظة: تصميم أولي، والترخيص والتنفيذ عبر مكتب هندسي مرخّص وفق كود البناء السعودي واشتراطات البلدية/بلدي.';
+      function done(){var t=document.getElementById('toastTxt'); if(t){t.textContent='تم نسخ ملخص طلب الباقة — الصقه في نموذج تواصل ORMITA';
+        document.getElementById('toast').classList.add('show');setTimeout(function(){document.getElementById('toast').classList.remove('show');},2600);}}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){done();});}
+      else{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+    });
+  });
   render();
 })();
 </script>
