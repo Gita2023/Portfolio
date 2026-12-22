@@ -918,9 +918,16 @@
           <div id="villaPlan"></div>
           <h4 style="margin:6px 0 8px">جدول مساحات الأدوار</h4>
           <div id="villaSchedule"></div>
-          <h4 style="margin:16px 0 8px">واجهة أمامية — تصور الطراز الحديث (أولي)</h4>
+          <h4 style="margin:16px 0 8px">واجهة أمامية — اختر الطراز (تصور أولي)</h4>
+          <div class="seg" id="villaStyleSeg" role="group" aria-label="طراز الواجهة" style="margin-bottom:8px">
+            <button type="button" data-style="modern" aria-pressed="true">مودرن</button>
+            <button type="button" data-style="saudi" aria-pressed="false">سعودي معاصر</button>
+            <button type="button" data-style="neoclassic" aria-pressed="false">نيوكلاسيك</button>
+          </div>
+          <p class="sec-sub" id="villaStyleNote" style="margin:0 0 10px"></p>
+          <div id="villaPalette" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" aria-label="لوحة خامات الواجهة"></div>
           <div style="border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#eaf3fb,#f7f2e9)">
-          <svg viewBox="0 0 720 360" width="100%" role="img" aria-label="واجهة فيلا حديثة أولية: كتل مكعبة وحجر وشرائح خشب وزجاج مظلل وبرغولا مواقف" style="display:block">
+          <svg id="villaElev" viewBox="0 0 720 360" width="100%" role="img" aria-label="واجهة فيلا حديثة أولية: كتل مكعبة وحجر وشرائح خشب وزجاج مظلل وبرغولا مواقف" style="display:block">
             <rect x="0" y="300" width="720" height="60" fill="#d9cdb4"/>
             <rect x="0" y="296" width="720" height="6" fill="#b8a888"/>
             <!-- boundary wall + gate -->
@@ -932,10 +939,10 @@
             <g stroke="#8a6a42" stroke-width="5"><line x1="40" y1="192" x2="180" y2="192"/><line x1="40" y1="204" x2="180" y2="204"/></g>
             <rect x="70" y="262" width="80" height="26" rx="9" fill="#33475e"/><rect x="88" y="248" width="44" height="18" rx="7" fill="#4a637f"/>
             <!-- main cubic volume stone -->
-            <rect x="250" y="90" width="230" height="210" fill="#efe7d6" stroke="#8a7a5e" stroke-width="2"/>
+            <rect id="elevMain" x="250" y="90" width="230" height="210" fill="#efe7d6" stroke="#8a7a5e" stroke-width="2"/>
             <g stroke="#d8cbb2"><line x1="250" y1="140" x2="480" y2="140"/><line x1="250" y1="195" x2="480" y2="195"/><line x1="250" y1="250" x2="480" y2="250"/></g>
             <!-- cantilever upper volume -->
-            <rect x="440" y="60" width="190" height="150" fill="#fbf8f1" stroke="#8a7a5e" stroke-width="2"/>
+            <rect id="elevUpper" x="440" y="60" width="190" height="150" fill="#fbf8f1" stroke="#8a7a5e" stroke-width="2"/>
             <rect x="440" y="202" width="190" height="10" fill="#6b5136"/>
             <!-- wood slat screen -->
             <g stroke="#8a5a34" stroke-width="6"><line x1="560" y1="70" x2="560" y2="200"/><line x1="578" y1="70" x2="578" y2="200"/><line x1="596" y1="70" x2="596" y2="200"/><line x1="614" y1="70" x2="614" y2="200"/></g>
@@ -965,7 +972,7 @@
             <g fill="#5d8a5a"><circle cx="238" cy="282" r="16"/><circle cx="660" cy="280" r="19"/><circle cx="520" cy="288" r="13"/></g>
             <g stroke="#6b5136" stroke-width="4"><line x1="660" y1="238" x2="660" y2="296"/></g>
             <g fill="#6f9a68"><ellipse cx="660" cy="222" rx="34" ry="13"/><ellipse cx="640" cy="234" rx="26" ry="10"/><ellipse cx="682" cy="234" rx="26" ry="10"/></g>
-            <text x="360" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#22344a">واجهة حديثة — كتل مكعبة · حجر فاتح · شرائح خشب · زجاج مظلل</text>
+            <text id="elevTitle" x="360" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#22344a">واجهة حديثة — كتل مكعبة · حجر فاتح · شرائح خشب · زجاج مظلل</text>
             <text x="360" y="338" text-anchor="middle" font-size="13" fill="#5a4a36">تصور أولي للطراز فقط — الواجهة التنفيذية ضمن باقات التصميم وباعتماد مكتب هندسي مرخّص</text>
           </svg></div>
           <div class="req-grid" style="margin-top:14px">
@@ -973,6 +980,13 @@
             <div class="req-card"><h3>حجر وخشب ومشربيات</h3><p>حجر فاتح (رياض/جيري) يتحمل الغبار والشمس، شرائح خشب أو WPC ومشربيات حديثة تظلل الفتحات وتحفظ الخصوصية من الشارع والجار دون حجب الضوء.</p></div>
             <div class="req-card"><h3>زجاج كبير… لكن مظلل</h3><p>نوافذ واسعة وصالة بارتفاع مزدوج باتجاه الفناء أو الحديقة الداخلية، وفتحات أصغر جهة الشارع، زجاج Low-E مزدوج وكاسرات شمس وبرغولا مواقف.</p></div>
             <div class="req-card"><h3>فناء وجناح عائلي</h3><p>فناء داخلي للإضاءة والتهوية وجلسة عائلية محجوبة، مدخل ضيوف ومجلس منفصل عن حركة العائلة، مطبخ مفتوح مع تحضيري، وجناح رئيسي مستقل بالدور الأول.</p></div>
+          </div>
+          <h4 style="margin:18px 0 8px">من الواجهة إلى الداخل — لمسات ديكور تنسجم مع الطراز</h4>
+          <div class="req-grid">
+            <div class="req-card"><h3>مجلس يليق بالضيافة</h3><p>جلسات محيطية واسعة، جدار مميز بحجر أو شرائح خشب، ركن قهوة وبخور قرب مدخل الضيوف، وإضاءة دافئة 2700–3000K بطبقات: مخفية وجانبية وثريا أو وحدة معلقة كنقطة تركيز.</p></div>
+            <div class="req-card"><h3>صالة عائلية دافئة لا باردة</h3><p>ألوان محايدة دافئة، بورسلان أو رخام فاتح، خشب جوز/بلوط في التكسية، أقمشة طبيعية وسجاد يلين الخطوط، وفتحات كبيرة نحو الفناء أو الحديقة المحجوبة مع ستائر للخصوصية.</p></div>
+            <div class="req-card"><h3>مدخل يصنع الانطباع</h3><p>بهو بساتر بصري وكونسول وإضاءة مدروسة، وباب رئيسي مميز بخامة مختلفة عن باقي الواجهة — فالمدخل هو ما يميز الواجهة في أغلب الفلل الناجحة، لا كثرة الزخرفة.</p></div>
+            <div class="req-card"><h3>هوية معمارية حسب المنطقة</h3><p>منذ 2025 صارت واجهات كثير من المدن مرتبطة بخريطة العمارة السعودية وطرزها الإقليمية (نجدي، حجازي، ساحل شرقي وغيرها)، ويُراجع الطراز مع الترخيص في بلدي. اختر الطراز الأقرب لمنطقتك هنا كتصور أولي، والتأكيد النهائي من الأمانة والمكتب الهندسي المرخّص قبل أي تنفيذ.</p></div>
           </div>
           <h4 style="margin:18px 0 8px">الخصوصية في الفيلا السعودية — كيف راعيناها في البدائل</h4>
           <p class="sec-sub">الخصوصية في البيت السعودي قرار تخطيط قبل أن تكون تشطيباً: ثلاث حركات منفصلة — ضيوف، عائلة، خدمة — لا تتقاطع ولا تكشف بعضها. طبّقنا القواعد التالية في كل بديل:</p>
@@ -2564,6 +2578,24 @@ generate(false);
     });
   });
   render();
+})();
+</script>
+<script>
+(function(){
+var styles={
+ modern:{title:"واجهة مودرن — كتل مكعبة · حجر فاتح · شرائح خشب · زجاج مظلل",main:"#efe7d6",upper:"#fbf8f1",note:"المودرن: كتل بسيطة لكل منها خامة واحدة، خامتان على الأكثر، فتحات كبيرة لكن محمية من الشمس بكاسرات وبروزات. يناسب الأراضي المتوسطة والصغيرة ويظهر المبنى أوسع.",palette:[["حجر رياض فاتح","#efe7d6"],["بديل خشب دافئ","#8a5a34"],["زجاج Low-E","#9fc6d8"],["إطارات داكنة","#33475e"]]},
+ saudi:{title:"واجهة سعودي معاصر — ألوان رملية · فتحات عميقة · مشربيات GRC",main:"#e8d5b5",upper:"#f3e6cc",note:"السعودي المعاصر/النجدي: بساطة حديثة بهوية محلية — ألوان رملية، فتحات عميقة مظللة، مشربيات وإطارات هندسية من GRC تحفظ الخصوصية وتكسر الشمس.",palette:[["لياسة رملية","#e8d5b5"],["حجر محلي","#cbb894"] ,["مشربية GRC","#b09a7a"],["باب خشب","#5a3d24"]]},
+ neoclassic:{title:"واجهة نيوكلاسيك — تناظر · كرانيش خفيفة · حجر وGRC",main:"#f4efe4",upper:"#fdfaf3",note:"النيوكلاسيك: تناظر وروح كلاسيكية بتفاصيل أخف — أعمدة وكرانيش مبسطة وحجر/GRC. يناسب الواجهات العريضة والأراضي الكبيرة، وتفاصيله تحتاج تنفيذاً دقيقاً.",palette:[["حجر أبيض","#f4efe4"],["GRC كرانيش","#d8cbb2"],["رخام مدخل","#e9e2d2"],["برونزي","#8a6a42"]]}
+};
+styles.saudi.palette[1][1]="#cbb894";
+function apply(k){var s=styles[k];if(!s)return;
+ var m=document.getElementById("elevMain"),u=document.getElementById("elevUpper"),ti=document.getElementById("elevTitle"),n=document.getElementById("villaStyleNote"),pal=document.getElementById("villaPalette");
+ if(m)m.setAttribute("fill",s.main); if(u)u.setAttribute("fill",s.upper); if(ti)ti.textContent=s.title; if(n)n.textContent=s.note;
+ if(pal)pal.innerHTML=s.palette.map(function(c){return '<span style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px"><span style="width:16px;height:16px;border-radius:50%;background:'+c[1]+';border:1px solid #0003;display:inline-block"></span>'+c[0]+'</span>';}).join("");
+ document.querySelectorAll("#villaStyleSeg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.style===k?"true":"false");});
+}
+document.querySelectorAll("#villaStyleSeg button").forEach(function(b){b.addEventListener("click",function(){apply(b.dataset.style);});});
+apply("modern");
 })();
 </script>
 </body>
