@@ -910,6 +910,7 @@
             <button type="button" class="chip" data-v="maid" aria-pressed="false"><span class="dot"></span>غرفة خادمة</button>
             <button type="button" class="chip" data-v="driver" aria-pressed="false"><span class="dot"></span>غرفة سائق</button>
             <button type="button" class="chip" data-v="courtyard" aria-pressed="false"><span class="dot"></span>فناء داخلي</button>
+            <button type="button" class="chip" data-v="elder" aria-pressed="false"><span class="dot"></span>غرفة كبير سن بالأرضي</button>
           </div>
           <div class="villa-stats" id="villaStats"></div>
           <div id="villaWarn"></div>
@@ -999,6 +1000,7 @@
           <h4 style="margin:18px 0 8px">الخصوصية في الفيلا السعودية — كيف راعيناها في البدائل</h4>
           <p class="sec-sub">الخصوصية في البيت السعودي قرار تخطيط قبل أن تكون تشطيباً: ثلاث حركات منفصلة — ضيوف، عائلة، خدمة — لا تتقاطع ولا تكشف بعضها. طبّقنا القواعد التالية في كل بديل:</p>
           <div class="req-grid">
+            <div class="req-card"><h3>طريقة تقسيم المساحة</h3><p>نقسم الأرض كما يبحث العميل بمقاسها (12x20 إلى 25x30): مسطح أرضي حول 55–62% من الأرض داخل الارتدادات، وثلاث مناطق لا تتقاطع (ضيوف أمامي، عائلة وسطي/خلفي، خدمة جانبي/خلفي)، وبمحاور غرف بأبعاد واقعية لا نسب مئوية: مجلس 4–5.6م عرضاً، ممرات 1.2–1.4م، درج بعرض يقارب 2.6–3.6م، وغرف نوم لا تقل عملياً عن 12–16م². أبواب طعام الضيوف في مسار حركة واحد فتصفو ثلاث جهات للجلسة، وكل دور يُعرض بمسطحه وأبعاد فراغاته.</p></div>
             <div class="req-card"><h3>مجلس رجال منفصل تماماً</h3><p>المجلس في الواجهة الأمامية بمدخل ضيوف مستقل من الشارع وبهو صغير بساتر بصري وحمام ضيوف ومغاسل بجانبه، وجدار فاصل بلا باب نحو ممر العائلة — الضيف لا يرى الصالة ولا طعام العائلة ولا المطبخ ولا الدرج.</p></div>
             <div class="req-card"><h3>المقلط — جلسة شاي وقهوة بموقد</h3><p>المقلط غرفة صغيرة ملاصقة للسور الخارجي في الحوش الأمامي قرب مجلس الرجال ومدخل الضيوف: يجلس فيها الرجال لتناول الشاي والقهوة ويتدفّون في الشتاء حول موقد بمدخنة/تهوية تخرج الدخان بأمان، وهي جلسة ضيافة شتوية منفصلة عن صالة العائلة — وليست غرفة طعام؛ طعام الضيوف غرفة مستقلة ملاصقة للمجلس يخدمها المطبخ بباب خدمة. موضع المقلط وحسابه ضمن نسبة البناء أو الملاحق يخضع لنظام بناء القطعة وتأكيد البلدية. ونصيحة توزيع: اجعل أبواب المقلط وطعام الضيوف في مسار حركة واحد، فيصفو لك ثلاث جهات نظيفة للجلسة الأرضية دون تقاطع مع حركة الخدمة.</p></div>
             <div class="req-card"><h3>لا طعام عائلي ولا صالة مقابل المجلس</h3><p>صالة العائلة وغرفة الطعام العائلية خلف ممر فاصل في منطقة العائلة، وأبوابهما مزاحة لا تقابل باب المجلس ولا طعام الضيوف ولا باب الضيوف، فلا تنكشف جلسة الأسرة عند فتح أي باب ضيافة.</p></div>
@@ -2191,7 +2193,7 @@ generate(false);
 (function(){
   "use strict";
   var $=function(id){return document.getElementById(id)};
-  var chips={majlis:true,maid:false,driver:false,courtyard:false};
+  var chips={majlis:true,maid:false,driver:false,courtyard:false,elder:false};
   var variant=0, levelView='all', lastSvg="", lastSummary="", levelSvgs={};
   document.querySelectorAll('#villaChips .chip').forEach(function(c){
     c.addEventListener('click',function(){var k=c.dataset.v;chips[k]=!chips[k];c.setAttribute('aria-pressed',chips[k]);render();});
@@ -2215,101 +2217,120 @@ generate(false);
      service (kitchen/laundry/maid at back, driver at front by parking).
      No family room door faces the majlis or guest door; guest zone has a solid
      wall to the family corridor (visual screen / ساتر بصري). */
+  /* Division method (studied from @AL1000A مخططات فلل patterns, original layouts):
+     plot searched by size (street width first); ground footprint ~55-62% of plot
+     inside setbacks; three non-crossing zones guest front / family middle-back /
+     service side-back; room bays sized in absolute metres (majlis 4-5.6m wide,
+     corridors 1.2-1.4m, stair bay 2.6-3.6m, bedrooms >=~12-16m2) instead of
+     blind percentages, so 12x20 and 25x30 both stay realistic; guest-dining
+     doors in one circulation path leaving three clean seating sides; each floor
+     reported with its own مسطح and room dimensions. */
   function layout(level,floors,bed,bath,fw,fd){
     var C={majlis:'#f6d8b8',live:'#cfe6f5',kitchen:'#d9efd9',dining:'#f3e2f0',bath:'#d7e8e4',
       bed:'#fde8d7',master:'#fbd9b0',stair:'#dbe6ef',entry:'#e8eef4',store:'#ececec',
-      maid:'#eee3f5',court:'#cdeccd',terrace:'#e6f2df',annex:'#f6d8b8',corr:'#fff1cf',women:'#f9e3ee',muqlat:'#eecfa3'};
-    var corrH=Math.min(1.6,Math.max(1.3,fd*0.11));
-    var y1=fd*0.27, y2=y1+corrH, y3=fd*0.68, y4=y3+corrH;
-    function R(name,color,x,y,w,h,door,kind){return {name:name,color:color,x:x*fw,y:y,w:w*fw,h:h,area:w*fw*h,door:door||null,kind:kind||''};}
-    function corr(y,label){return {name:label||'ممر',color:C.corr,x:0,y:y,w:fw,h:corrH,area:fw*corrH,kind:'corridor',corrW:corrH};}
+      maid:'#eee3f5',court:'#cdeccd',terrace:'#e6f2df',annex:'#f6d8b8',corr:'#fff1cf',women:'#f9e3ee',muqlat:'#eecfa3',elder:'#ffe9c9'};
+    function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+    var corrH=fd<14?1.2:1.4;
+    var frontH=clamp(fd*0.32,4.4,5.6), backH=clamp(fd*0.30,4.0,5.2);
+    var midH=fd-frontH-backH-2*corrH;
+    if(midH<3.8){var cut=(3.8-midH)/2;frontH=Math.max(4.0,frontH-cut);backH=Math.max(3.8,backH-cut);midH=fd-frontH-backH-2*corrH;}
+    var y1=frontH,y2=y1+corrH,y3=y2+midH,y4=y3+corrH;
+    function R(name,color,x,y,w,h,door,kind){return {name:name,color:color,x:x,y:y,w:w,h:h,area:w*h,door:door||null,kind:kind||''};}
+    function corr(x,w,y,label){return {name:label||'ممر',color:C.corr,x:x,y:y,w:w,h:corrH,area:w*corrH,kind:'corridor',corrW:corrH};}
     var D=function(edge,pos,w){return {edge:edge,pos:pos,w:w||0.95};};
+    var guestW=clamp(fw*0.34,3.8,5.6);
+    var stairW=clamp(fw*0.20,2.6,3.6);
+    var womenW=clamp(fw*0.22,3.0,4.2);
+    var liveW=fw-guestW-womenW-stairW;
+    if(liveW<3.4){womenW=Math.max(2.7,womenW-(3.4-liveW));liveW=fw-guestW-womenW-stairW;}
+    var narrow=fw<11.5;
+    if(narrow){womenW=0;liveW=fw-guestW-stairW;} /* narrow plot: women's majlis moves to back row, dining merges into living */
     if(level==='ground'){
-      var driverRoom = chips.driver? 'غرفة سائق + حمام' : 'مدخل خدمة / مخزن';
-      var maidRoom = chips.maid? 'غرفة خادمة + حمام' : 'غرفة إضافية / مكتب';
-      /* Guest/service column (x 0-0.32): majlis front, guest dining directly
-         behind it (door from majlis, serving door to kitchen behind it), kitchen,
-         store. Family/service corridors run only beside this column (x 0.32-1),
-         so guest dining has no door to the family zone. المقلط itself is outside
-         the footprint: small tea/coffee room with fireplace attached to the
-         boundary wall in the front yard (drawn in levelSvg). */
-      var ym=y2+(y3-y2)*0.62; /* guest-dining rear wall / kitchen front wall */
-      var guestDining=R('طعام ضيوف',C.muqlat,0,y1,0.32,ym-y1,D('top',0.5,1.1),'guestDining');
-      guestDining.extra=[D('bottom',0.5,0.95)]; /* باب خدمة من المطبخ */
-      guestDining.sub='مدخل من المجلس · باب خدمة من المطبخ';
-      var kitchen=R('مطبخ',C.kitchen,0,ym,0.32,y4-ym,D('right',0.75,0.95),'kitchen');
+      var rest=fw-guestW;
+      var foyerW=clamp(rest*0.24,1.9,2.8), wcW=clamp(rest*0.16,1.4,1.9), entryW=clamp(rest*0.24,1.9,2.6);
+      var driverW=rest-foyerW-wcW-entryW;
+      if(driverW<2.2){var sh=(2.2-driverW)/2;foyerW-=sh;entryW-=sh;driverW=2.2;}
+      var xF=guestW,xW=xF+foyerW,xE=xW+wcW,xDr=xE+entryW;
+      var guestDining=R('طعام ضيوف',C.muqlat,0,y1,guestW,corrH+midH,D('top',0.5,1.1),'guestDining');
+      guestDining.extra=[D('bottom',0.5,0.95)];
+      guestDining.sub='أبواب في مسار واحد · باب خدمة من المطبخ';
+      var kitchenW=guestW*0.68;
+      var kitchen=R('مطبخ',C.kitchen,0,y4,kitchenW,backH,D('top',0.5,0.95),'kitchen');
       kitchen.sub='يخدم طعام الضيوف دون كشف العائلة';
-      function corrP(y,label){return {name:label,color:C.corr,x:0.32*fw,y:y,w:0.68*fw,h:corrH,area:0.68*fw*corrH,kind:'corridor',corrW:corrH};}
-      var mid = (variant===2)
-        ? [ R('صالة عائلية',C.live,0.32,y2,0.24,y3-y2,D('top',0.75,1.1)),
-            R('فناء داخلي خاص',C.court,0.56,y2,0.26,y3-y2,D('top',0.5,1.0),'court'),
-            R('درج (داخل منطقة العائلة)',C.stair,0.82,y2,0.18,y3-y2,D('top',0.5,1.0),'stair') ]
-        : [ R('صالة عائلية',C.live,0.32,y2,0.30,y3-y2,D('top',0.75,1.1)),
-            R('مجلس نساء',C.women,0.62,y2,0.20,y3-y2,D('top',0.5,1.0),'women'),
-            R('درج (داخل منطقة العائلة)',C.stair,0.82,y2,0.18,y3-y2,D('top',0.5,1.0),'stair') ];
-      var diningRoom = chips.courtyard&&variant!==2
-        ? R('فناء داخلي خاص',C.court,0.50,y4,0.28,fd-y4,D('top',0.3,1.0),'court')
-        : R('طعام عائلي',C.dining,0.50,y4,(variant===2)?0.24:0.28,fd-y4,D('top',0.3,1.0));
-      if(diningRoom.name==='طعام عائلي') diningRoom.sub='للعائلة فقط — منفصل عن طعام الضيوف';
-      var backRight = (variant===2)
-        ? R('مجلس نساء',C.women,0.74,y4,0.26,fd-y4,D('top',0.5,1.0),'women')
-        : R('حمام عائلي + مغاسل',C.bath,0.78,y4,0.22,fd-y4,D('top',0.5,0.85),'bath');
+      var maidW=clamp(fw*0.18,2.6,3.4);
+      var diningW=fw-guestW-maidW-stairW;
+      var maidName=chips.maid?'غرفة خادمة + حمام':(chips.elder?'غرفة كبير سن':'غرفة إضافية / مكتب');
+      var maidKind=chips.maid?'maid':(chips.elder?'elder':'store');
+      var diningName=(chips.elder&&chips.maid)?'غرفة كبير سن':(narrow?'مجلس نساء':((chips.courtyard&&variant!==2)?'فناء داخلي خاص':'طعام عائلي'));
+      var diningKind=(chips.elder&&chips.maid)?'elder':(diningName==='مجلس نساء'?'women':(diningName.indexOf('فناء')===0?'court':'dining'));
+      var midWomen=(variant===2)?R('فناء داخلي خاص',C.court,guestW+liveW,y2,womenW,midH,D('top',0.5,1.0),'court')
+        :R('مجلس نساء',C.women,guestW+liveW,y2,womenW,midH,D('top',0.5,1.0),'women');
+      var living=R('صالة عائلية',C.live,guestW,y2,liveW,midH,D('top',0.7,1.1),'live');
+      if(chips.elder&&chips.maid) living.sub='الطعام العائلي مدمج بالصالة';
+      else if(narrow) living.sub='طعام عائلي مدمج بالصالة — أرض ضيقة';
+      var dining=R(diningName,diningKind==='court'?C.court:(diningKind==='elder'?C.elder:C.dining),
+        guestW+maidW,y4,diningW,backH,D('top',0.35,1.0),diningKind);
+      if(diningKind==='dining') dining.sub='للعائلة فقط — منفصل عن طعام الضيوف';
+      if(diningKind==='elder') dining.sub='قرب الحمام العائلي · دون درج';
+      var backRight=(variant===2)?R('مجلس نساء',C.women,fw-stairW,y4,stairW,backH,D('top',0.5,1.0),'women')
+        :R('حمام عائلي + مغاسل',C.bath,fw-stairW,y4,stairW,backH,D('top',0.5,0.85),'bath');
+      var elderRoom=R(maidName,maidKind==='elder'?C.elder:C.maid,guestW,y4,maidW,backH,D('top',0.4,0.95),maidKind);
+      if(maidKind==='elder') elderRoom.sub='قرب الصالة والحمام · دون درج';
       return [
-        /* front band: guest zone left, family entrance centre-right, driver/service far right */
-        R(chips.majlis?'مجلس رجال':'استقبال ضيوف',C.majlis,0,0,0.32,y1,D('right',0.55,1.1),'majlis'),
-        R('بهو ضيوف + ساتر',C.entry,0.32,0,0.15,y1,null,'guestEntry'),
-        R('حمام ضيوف',C.bath,0.47,0,0.13,y1,D('left',0.5,0.8),'bath'),
-        R('مدخل عائلة',C.entry,0.60,0,0.16,y1,D('bottom',0.5,1.1),'familyEntry'),
-        R(driverRoom,C.maid,0.76,0,0.24,y1,D('bottom',0.3,0.9),chips.driver?'driver':'store'),
+        R(chips.majlis?'مجلس رجال':'استقبال ضيوف',C.majlis,0,0,guestW,frontH,D('right',0.55,1.1),'majlis'),
+        R('بهو ضيوف + ساتر',C.entry,xF,0,foyerW,frontH,null,'guestEntry'),
+        R('حمام ضيوف',C.bath,xW,0,wcW,frontH,D('left',0.5,0.8),'bath'),
+        R('مدخل عائلة',C.entry,xE,0,entryW,frontH,D('bottom',0.5,1.1),'familyEntry'),
+        R(chips.driver?'غرفة سائق + حمام':'مدخل خدمة / مخزن',C.maid,xDr,0,driverW,frontH,D('bottom',0.35,0.9),chips.driver?'driver':'store'),
         guestDining,
-        corrP(y1,'ممر عائلي فاصل عن الضيوف')
-      ].concat(mid).concat([
+        corr(guestW,fw-guestW,y1,'ممر عائلي فاصل عن الضيوف'),
+        living].concat(narrow?[]:[midWomen]).concat([
+        R('درج (داخل منطقة العائلة)',C.stair,fw-stairW,y2,stairW,midH,D('top',0.5,1.0),'stair'),
+        R('بوفيه / ممر خدمة',C.store,0,y3,guestW,corrH,D('bottom',0.5,0.85),'store'),
+        corr(guestW,fw-guestW,y3,'ممر خدمة'),
         kitchen,
-        corrP(y3,'ممر خدمة'),
-        /* back band: store under kitchen, maid by service loop, family dining
-           at back in family zone (never facing majlis/guest dining), bath/women right */
-        R('مخزن / غسيل',C.store,0,y4,0.32,fd-y4,D('top',0.5,0.85)),
-        R(maidRoom,C.maid,0.32,y4,0.18,fd-y4,D('top',0.35,0.9),'maid'),
-        diningRoom,
-        backRight
+        R('مخزن / غسيل',C.store,kitchenW,y4,guestW-kitchenW,backH,D('top',0.5,0.85),'store'),
+        elderRoom,dining,backRight
       ]);
     }
     if(level==='first'){
-      var extra=['مكتب / غرفة ألعاب','صالة علوية','غرفة ملابس'];
-      var slot=0;
-      function bn(label){ slot++; return slot<=bed?(label||('غرفة نوم '+slot)):extra[(slot-bed-1)%extra.length]; }
-      /* upper family living above majlis as acoustic buffer; master at quiet back,
-         stair in same family-zone position as ground, bedrooms off private corridor */
+      var extra=['مكتب / غرفة ألعاب','صالة علوية','غرفة ملابس'],slot=0;
+      function bn(label){slot++;return slot<=bed?(label||('غرفة نوم '+slot)):extra[(slot-bed-1)%extra.length];}
+      var bedW=clamp(fw*0.28,3.6,4.8), bathW=clamp(fw*0.16,2.2,3.0);
+      var dressW=fw-guestW-bedW-bathW;
+      if(dressW<1.8){bathW=fw-guestW-bedW;dressW=0;}
+      var midBedW=clamp(fw*0.24,3.0,4.4);
+      if(fw-guestW-midBedW-stairW<2.2) midBedW=fw-guestW-stairW-2.2;
+      var masterW=clamp(fw*0.38,4.8,6.2), mbathW=clamp(fw*0.20,2.6,3.4);
       return [
-        R('صالة عائلية علوية',C.live,0,0,0.36,y1,D('bottom',0.8,1.1)),
-        R(bn(),C.bed,0.36,0,0.28,y1,D('bottom',0.35,0.95)),
-        R('حمام مشترك',C.bath,0.64,0,0.18,y1,D('bottom',0.5,0.8),'bath'),
-        R('غرفة ملابس / مكتب',C.store,0.82,0,0.18,y1,D('bottom',0.5,0.85)),
-        corr(y1,'ممر عائلي خاص'),
-        R(bn(),C.bed,0,y2,0.38,y3-y2,D('top',0.8,0.95)),
-        R(bn(),C.bed,0.38,y2,0.24,y3-y2,D('top',0.3,0.95)),
-        R('مجلس نساء علوي / جلسة',C.women,0.62,y2,0.20,y3-y2,D('top',0.5,1.0),'women'),
-        R('درج',C.stair,0.82,y2,0.18,y3-y2,D('top',0.5,1.0),'stair'),
-        corr(y3,'ممر غرف النوم'),
-        R(bn('غرفة النوم الرئيسية'),C.master,0,y4,0.40,fd-y4,D('top',0.82,1.0)),
-        R(bath>=3?'حمام رئيسي + ملابس':'غرفة ملابس',C.bath,0.40,y4,0.22,fd-y4,D('top',0.5,0.8),'bath'),
-        R(bn(),C.bed,0.62,y4,0.38,fd-y4,D('top',0.3,0.95))
-      ];
+        R('صالة عائلية علوية',C.live,0,0,guestW,frontH,D('bottom',0.8,1.1),'live'),
+        R(bn(),C.bed,guestW,0,bedW,frontH,D('bottom',0.35,0.95),'bed'),
+        R('حمام مشترك',C.bath,guestW+bedW,0,bathW,frontH,D('bottom',0.5,0.8),'bath'),
+      ].concat(dressW>0?[R('غرفة ملابس / مكتب',C.store,guestW+bedW+bathW,0,dressW,frontH,D('bottom',0.5,0.85),'store')]:[]).concat([
+        corr(0,fw,y1,'ممر عائلي خاص'),
+        R(bn(),C.bed,0,y2,guestW,midH,D('top',0.8,0.95),'bed'),
+        R(bn(),C.bed,guestW,y2,midBedW,midH,D('top',0.3,0.95),'bed'),
+        R('مجلس نساء علوي / جلسة',C.women,guestW+midBedW,y2,fw-guestW-midBedW-stairW,midH,D('top',0.5,1.0),'women'),
+        R('درج',C.stair,fw-stairW,y2,stairW,midH,D('top',0.5,1.0),'stair'),
+        corr(0,fw,y3,'ممر غرف النوم'),
+        R(bn('غرفة النوم الرئيسية'),C.master,0,y4,masterW,backH,D('top',0.85,1.0),'master'),
+        R(bath>=3?'حمام رئيسي + ملابس':'غرفة ملابس',C.bath,masterW,y4,mbathW,backH,D('top',0.5,0.8),'bath'),
+        R(bn(),C.bed,masterW+mbathW,y4,fw-masterW-mbathW,backH,D('top',0.3,0.95),'bed')
+      ]);
     }
-    /* roof: annex rooms front with small screened openings, private screened
-       terrace at back (not overlooking street/neighbours), stair same position */
-    var ay=y1, cy=y2; /* stair aligns with floors below */
+    var annexW=clamp(fw*0.40,4.4,6.0), abathW=clamp(fw*0.16,2.0,2.8), akitW=clamp(fw*0.20,2.6,3.6);
     return [
-      R('غرفة ملحق',C.annex,0,0,0.40,ay,D('bottom',0.75,0.95),'annex'),
-      R('حمام ملحق',C.bath,0.40,0,0.16,ay,D('bottom',0.5,0.8),'bath'),
-      R('مطبخ تحضيري',C.kitchen,0.56,0,0.20,ay,D('bottom',0.5,0.85),'kitchen'),
-      R('مخزن سطح',C.store,0.76,0,0.24,ay,D('bottom',0.5,0.85)),
-      corr(ay,'ممر الملحق'),
-      {name:'تراس عائلي خاص محجوب',color:C.terrace,x:0,y:cy,w:0.82*fw,h:fd-cy,area:0.82*fw*(fd-cy),terrace:true,kind:'terrace'},
-      R('درج',C.stair,0.82,cy,0.18,Math.min(fd-cy,(y3-y2)),D('top',0.5,1.0),'stair'),
-      R('جلسة محجوبة بساتر',C.terrace,0.82,cy+Math.min(fd-cy,(y3-y2)),0.18,Math.max(0.1,fd-cy-Math.min(fd-cy,(y3-y2))),D('left',0.5,0.9),'terraceRoom')
+      R('غرفة ملحق',C.annex,0,0,annexW,frontH,D('bottom',0.75,0.95),'annex'),
+      R('حمام ملحق',C.bath,annexW,0,abathW,frontH,D('bottom',0.5,0.8),'bath'),
+      R('مطبخ تحضيري',C.kitchen,annexW+abathW,0,akitW,frontH,D('bottom',0.5,0.85),'kitchen'),
+      R('مخزن سطح',C.store,annexW+abathW+akitW,0,fw-annexW-abathW-akitW,frontH,D('bottom',0.5,0.85),'store'),
+      corr(0,fw,y1,'ممر الملحق'),
+      {name:'تراس عائلي خاص محجوب',color:C.terrace,x:0,y:y2,w:fw-stairW,h:fd-y2,area:(fw-stairW)*(fd-y2),terrace:true,kind:'terrace'},
+      R('درج',C.stair,fw-stairW,y2,stairW,midH,D('top',0.5,1.0),'stair'),
+      R('جلسة محجوبة بساتر',C.terrace,fw-stairW,y3,stairW,corrH+backH,D('left',0.5,0.9),'terraceRoom')
     ];
   }
+
   function transform(rooms,fw,fd){
     /* variant 2 mirrors guest/family sides; privacy zoning is preserved.
        No vertical flip: majlis must stay at the street front in every variant. */
@@ -2448,10 +2469,24 @@ generate(false);
       if(r.kind==='corridor'){
         for(var cx2=x+10;cx2<x+w-4;cx2+=26) s+='<line x1="'+cx2+'" y1="'+(y+h-5)+'" x2="'+(cx2+12)+'" y2="'+(y+5)+'" stroke="#ecd28a" stroke-width="2.4"/>';
       }
-      if(r.name==='درج'){
+      if(r.kind==='stair'){
         var steps=6;
         for(var i=1;i<steps;i++) s+='<line x1="'+x+'" y1="'+(y+h*i/steps)+'" x2="'+(x+w)+'" y2="'+(y+h*i/steps)+'" stroke="#5b7186" stroke-width="1.2"/>';
         s+='<path d="M'+(x+w/2)+','+(y+h-8)+' L'+(x+w/2)+','+(y+14)+' M'+(x+w/2-6)+','+(y+22)+' L'+(x+w/2)+','+(y+12)+' L'+(x+w/2+6)+','+(y+22)+'" stroke="#0a1f3a" stroke-width="2" fill="none"/>';
+      }
+      /* furniture hints: seating sides stay clean, doors in one path */
+      if((r.kind==='majlis'||r.kind==='women')&&w>70&&h>60){
+        s+='<path d="M'+(x+10)+','+(y+h-10)+' L'+(x+10)+','+(y+12)+' L'+(x+w-10)+','+(y+12)+' L'+(x+w-10)+','+(y+h-10)+'" stroke="#b98a4e" stroke-width="8" fill="none" opacity="0.55"/>';
+      }
+      if((r.kind==='bed'||r.kind==='master'||r.kind==='elder')&&w>70&&h>70){
+        s+='<rect x="'+(x+w/2-26)+'" y="'+(y+10)+'" width="52" height="64" fill="#ffffff" opacity="0.65" stroke="#b98a4e" stroke-width="1.6"/>';
+        s+='<rect x="'+(x+w/2-22)+'" y="'+(y+14)+'" width="20" height="14" fill="#f6d8b8"/><rect x="'+(x+w/2+2)+'" y="'+(y+14)+'" width="20" height="14" fill="#f6d8b8"/>';
+      }
+      if(r.kind==='kitchen'&&w>60&&h>60){
+        s+='<path d="M'+(x+8)+','+(y+h-8)+' L'+(x+8)+','+(y+8)+' L'+(x+w-8)+','+(y+8)+'" stroke="#7aa87a" stroke-width="9" fill="none" opacity="0.6"/>';
+      }
+      if((r.kind==='dining'||r.kind==='guestDining')&&w>80&&h>80){
+        s+='<rect x="'+(x+w/2-34)+'" y="'+(y+h/2-20)+'" width="68" height="40" fill="#ffffff" opacity="0.55" stroke="#b98a4e" stroke-width="1.6"/>';
       }
       if(w>52&&h>30){
         s+='<text x="'+(x+w/2)+'" y="'+(y+h/2-2)+'" font-size="'+(r.name.length>16?11.5:(w>120?15:12.5))+'" font-weight="700" text-anchor="middle" fill="#0a1f3a" font-family="sans-serif">'+esc(r.name)+'</text>';
@@ -2486,28 +2521,33 @@ generate(false);
     var side=1.5, rear=1.5;
     var bw=Math.max(6,W-side*2), bd=Math.max(8,D-front-rear);
     var buildable=bw*bd, maxFoot=plot*0.75;
-    var foot=Math.min(buildable,maxFoot,Math.max(plot*0.42,180));
-    var fw=Math.min(bw,Math.sqrt(foot*1.15)), fd=foot/fw;
-    if(fd>bd){fd=bd;fw=foot/fd;}
-    if(fw>bw){fw=bw;fd=foot/fw;}
-    foot=fw*fd;
+    /* division method: ground footprint ~55-62% of plot (smaller plots higher),
+       full buildable width, depth derived; never exceed setback box or 75% */
+    var targetPct=plot<=300?0.62:(plot<=500?0.58:0.55);
+    var foot=Math.min(buildable,maxFoot,plot*targetPct);
+    var fw=bw, fd=foot/fw;
+    if(fd>bd){fd=bd;foot=fw*fd;}
+    if(fd<11){fd=Math.min(bd,11);foot=fw*fd;}
     var coverage=foot/plot*100;
     var parking=plot<=400?1:2;
     var height=floors*3.3+3.0;
-    var annexArea=foot*0.47, annexPct=47;
+    var annexArea=foot*0.47, annexPct=47; /* recomputed from roof rooms below */
     var mqW=Math.min(3.6,W*0.18), mqD=Math.min(3.6,front), mqArea=mqW*mqD;
     var ctx={W:W,D:D,street:street,front:front,side:side,bw:bw,bd:bd,fw:fw,fd:fd,parking:parking,coverage:coverage,mqW:mqW,mqD:mqD,mqArea:mqArea};
     var warns=[];
     if(foot>=maxFoot-1) warns.push('مسطح الدور الأرضي عند حد نسبة البناء 75% ('+Math.round(maxFoot)+'م²) — أي توسعة تحتاج مراجعة نظام بناء القطعة.');
     if(bed>5) warns.push('عدد غرف النوم ('+bed+') كبير على مسطح الدور الأول — بعض الغرف ستكون صغيرة، راجع البرنامج أو كبّر الأرض.');
     if(height>14) warns.push('الارتفاع التقديري يتجاوز 14م.');
+    if(W<13&&chips.driver) warns.push('عرض الأرض ضيق لغرفة سائق داخلية مريحة — فكّر في ملحق خارجي أو الاستغناء عنها.');
+    if(chips.elder&&chips.maid) warns.push('غرفة كبير السن والخادمة معاً: الطعام العائلي دُمج بالصالة في هذا البديل.');
+    if(foot<150) warns.push('مسطح الدور صغير ('+Math.round(foot)+'م²): المجلس والغرف عند حدودها الدنيا العملية.');
     $('villaStats').innerHTML=
       '<div class="villa-stat"><b>'+Math.round(plot)+' م²</b><span>مساحة الأرض</span></div>'+
       '<div class="villa-stat"><b>'+coverage.toFixed(0)+'%</b><span>نسبة بناء الأرضي (الحد 75%)</span></div>'+
       '<div class="villa-stat"><b>'+front.toFixed(1)+' م</b><span>الارتداد الأمامي</span></div>'+
       '<div class="villa-stat"><b>'+parking+'</b><span>مواقف مطلوبة داخل الملكية</span></div>'+
       '<div class="villa-stat"><b>'+Math.round(foot)+' م²</b><span>مسطح كل دور</span></div>'+
-      '<div class="villa-stat"><b>'+Math.round(annexArea)+' م²</b><span>ملحق السطح ('+annexPct+'% — الحد 70%)</span></div>'+
+      '<div class="villa-stat"><b id="villaAnnexStat">'+Math.round(annexArea)+' م²</b><span id="villaAnnexPct">ملحق السطح ('+annexPct+'% — الحد 70%)</span></div>'+
       '<div class="villa-stat"><b>'+height.toFixed(1)+' م</b><span>ارتفاع تقديري مع الملحق (الحد 14م)</span></div>'+
       '<div class="villa-stat"><b>'+mqArea.toFixed(0)+' م²</b><span>مقلط ملاصق للسور بموقد (خارج مسطح الدور)</span></div>';
     $('villaWarn').innerHTML = warns.length
@@ -2529,6 +2569,12 @@ generate(false);
       return '<button type="button" data-lv="'+p[0]+'" class="'+(p[0]===levelView?'active':'')+'">'+p[1]+'</button>';}).join('');
     document.querySelectorAll('#villaLevelSeg button').forEach(function(b){
       b.addEventListener('click',function(){levelView=b.dataset.lv;render();});});
+    var roofLv=levels[levels.length-1];
+    annexArea=roofLv.rooms.filter(function(r){return !r.terrace&&r.kind!=='terraceRoom';}).reduce(function(s,r){return s+r.area;},0);
+    annexPct=Math.round(annexArea/foot*100);
+    var as=$('villaAnnexStat'),ap=$('villaAnnexPct');
+    if(as)as.textContent=Math.round(annexArea)+' م²';
+    if(ap)ap.textContent='ملحق السطح ('+annexPct+'% من الدور أسفله — الحد 70%)';
     levelSvgs={};
     var html='', sched='';
     levels.forEach(function(lv){
@@ -2541,7 +2587,7 @@ generate(false);
           '<button type="button" class="btn btn-ghost btn-small" data-dl-png="'+lv.key+'">PNG</button></span></div>'+
           '<div class="plan-svg">'+svg+'</div></div>';
       }
-      sched+='<tr><th>'+lv.title+'</th><td>'+lv.rooms.map(function(r){return esc(r.name)+' '+r.area.toFixed(0)+'م²';}).join(' · ')+'</td><td><b>'+Math.round(total)+' م²</b></td></tr>';
+      sched+='<tr><th>'+lv.title+'</th><td>'+lv.rooms.map(function(r){return esc(r.name)+' '+r.w.toFixed(1)+'×'+r.h.toFixed(1)+'م ('+r.area.toFixed(0)+'م²)';}).join(' · ')+'</td><td><b>'+Math.round(total)+' م²</b></td></tr>';
       if(lv.key==='ground') sched+='<tr><th>مقلط (ملحق خارجي)</th><td>جلسة شاي وقهوة للرجال ملاصقة للسور الخارجي في الحوش الأمامي، بموقد ومدخنة/تهوية — خارج مسطح الدور الأرضي؛ حسابه ضمن نسبة البناء/الملاحق حسب نظام بناء القطعة وتأكيد البلدية</td><td><b>'+mqArea.toFixed(0)+' م²</b></td></tr>';
     });
     if(floors===1) html+='<p class="sec-sub">اخترت دوراً واحداً، لذلك يظهر الدور الأرضي والسطح/الملحق فقط — غيّر عدد الأدوار إلى دورين لعرض الدور الأول.</p>';
@@ -2555,7 +2601,7 @@ generate(false);
       b.addEventListener('click',function(){downloadPng(levelSvgs[b.dataset.dlPng],'ormita-villa-'+b.dataset.dlPng+'.png');});});
     lastSvg=levels.map(function(lv){return levelSvgs[lv.key];}).join('\n');
     lastSummary='#مخططات_فلل — طلب مخطط فيلا أولي ORMITA\nأطوال الأرض: '+W+'x'+D+' ('+Math.round(plot)+'م²)، شارع '+street+'م\nمسطح البناء: الأرضي '+Math.round(foot)+'م²'+(floors>1?'، الأول '+Math.round(foot)+'م²':'')+'، ملحق السطح '+Math.round(annexArea)+'م²\nالأدوار: '+floors+' + ملحق سطح، غرف النوم: '+bed+'، الحمامات: '+bath+
-      '\nمجلس: '+(chips.majlis?'نعم':'لا')+' + طعام ضيوف ملاصق للمجلس ومقلط صغير ملاصق للسور الخارجي بموقد ومدخنة (جلسة شاي وقهوة)'+'، خادمة: '+(chips.maid?'نعم':'لا')+'، سائق: '+(chips.driver?'نعم':'لا')+'، فناء: '+(chips.courtyard?'نعم':'لا')+
+      '\nمجلس: '+(chips.majlis?'نعم':'لا')+' + طعام ضيوف ملاصق للمجلس ومقلط صغير ملاصق للسور الخارجي بموقد ومدخنة (جلسة شاي وقهوة)'+'، غرفة كبير سن: '+(chips.elder?'نعم':'لا')+'، خادمة: '+(chips.maid?'نعم':'لا')+'، سائق: '+(chips.driver?'نعم':'لا')+'، فناء: '+(chips.courtyard?'نعم':'لا')+
       '\nنسبة بناء الأرضي: '+coverage.toFixed(0)+'%، الارتداد الأمامي: '+front.toFixed(1)+'م، المواقف: '+parking+'، ملحق السطح: '+Math.round(annexArea)+'م²'+
       '\nالمطلوب: مراجعة التوزيع (أرضي/أول/سطح) + باقة تصميم الفلل بعد تأكيد النطاق.';
   }
