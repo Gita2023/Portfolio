@@ -897,6 +897,14 @@
             <label>غرف النوم<input type="number" id="vBed" value="4" min="1" max="8" step="1"></label>
             <label>الحمامات<input type="number" id="vBath" value="3" min="1" max="8" step="1"></label>
           </div>
+          <p class="sec-sub" style="margin:12px 0 0">مقاسات أراضٍ شائعة (العرض على الشارع × العمق):</p>
+          <div class="villa-checks" id="villaPresets">
+            <button type="button" class="chip" data-w="12" data-d="20">12x20</button>
+            <button type="button" class="chip" data-w="15" data-d="25">15x25</button>
+            <button type="button" class="chip" data-w="20" data-d="25">20x25</button>
+            <button type="button" class="chip" data-w="20" data-d="30">20x30</button>
+            <button type="button" class="chip" data-w="25" data-d="30">25x30</button>
+          </div>
           <div class="villa-checks" id="villaChips">
             <button type="button" class="chip" data-v="majlis" aria-pressed="true"><span class="dot"></span>مجلس رجال منفصل</button>
             <button type="button" class="chip" data-v="maid" aria-pressed="false"><span class="dot"></span>غرفة خادمة</button>
@@ -992,7 +1000,7 @@
           <p class="sec-sub">الخصوصية في البيت السعودي قرار تخطيط قبل أن تكون تشطيباً: ثلاث حركات منفصلة — ضيوف، عائلة، خدمة — لا تتقاطع ولا تكشف بعضها. طبّقنا القواعد التالية في كل بديل:</p>
           <div class="req-grid">
             <div class="req-card"><h3>مجلس رجال منفصل تماماً</h3><p>المجلس في الواجهة الأمامية بمدخل ضيوف مستقل من الشارع وبهو صغير بساتر بصري وحمام ضيوف ومغاسل بجانبه، وجدار فاصل بلا باب نحو ممر العائلة — الضيف لا يرى الصالة ولا طعام العائلة ولا المطبخ ولا الدرج.</p></div>
-            <div class="req-card"><h3>المقلط — جلسة شاي وقهوة بموقد</h3><p>المقلط غرفة صغيرة ملاصقة للسور الخارجي في الحوش الأمامي قرب مجلس الرجال ومدخل الضيوف: يجلس فيها الرجال لتناول الشاي والقهوة ويتدفّون في الشتاء حول موقد بمدخنة/تهوية تخرج الدخان بأمان، وهي جلسة ضيافة شتوية منفصلة عن صالة العائلة — وليست غرفة طعام؛ طعام الضيوف غرفة مستقلة ملاصقة للمجلس يخدمها المطبخ بباب خدمة. موضع المقلط وحسابه ضمن نسبة البناء أو الملاحق يخضع لنظام بناء القطعة وتأكيد البلدية.</p></div>
+            <div class="req-card"><h3>المقلط — جلسة شاي وقهوة بموقد</h3><p>المقلط غرفة صغيرة ملاصقة للسور الخارجي في الحوش الأمامي قرب مجلس الرجال ومدخل الضيوف: يجلس فيها الرجال لتناول الشاي والقهوة ويتدفّون في الشتاء حول موقد بمدخنة/تهوية تخرج الدخان بأمان، وهي جلسة ضيافة شتوية منفصلة عن صالة العائلة — وليست غرفة طعام؛ طعام الضيوف غرفة مستقلة ملاصقة للمجلس يخدمها المطبخ بباب خدمة. موضع المقلط وحسابه ضمن نسبة البناء أو الملاحق يخضع لنظام بناء القطعة وتأكيد البلدية. ونصيحة توزيع: اجعل أبواب المقلط وطعام الضيوف في مسار حركة واحد، فيصفو لك ثلاث جهات نظيفة للجلسة الأرضية دون تقاطع مع حركة الخدمة.</p></div>
             <div class="req-card"><h3>لا طعام عائلي ولا صالة مقابل المجلس</h3><p>صالة العائلة وغرفة الطعام العائلية خلف ممر فاصل في منطقة العائلة، وأبوابهما مزاحة لا تقابل باب المجلس ولا طعام الضيوف ولا باب الضيوف، فلا تنكشف جلسة الأسرة عند فتح أي باب ضيافة.</p></div>
             <div class="req-card"><h3>مدخل عائلة ونساء مستقل</h3><p>مدخل عائلة منفصل بساتر عند الباب يقود لمجلس النساء والصالة والدرج، فيمكن استقبال ضيوف الرجال والنساء في الوقت نفسه دون التقاء المسارين، ومدخل البيت لا يفتح مباشرة على الصالة.</p></div>
             <div class="req-card"><h3>درج وغرف نوم محجوبة</h3><p>الدرج داخل منطقة العائلة بعيداً عن رؤية المجلس، والصالة العلوية فوق المجلس تعمل عازلاً صوتياً، وغرفة النوم الرئيسية في الجهة الخلفية الأهدأ لا فوق مجلس السهر.</p></div>
@@ -2189,6 +2197,9 @@ generate(false);
     c.addEventListener('click',function(){var k=c.dataset.v;chips[k]=!chips[k];c.setAttribute('aria-pressed',chips[k]);render();});
   });
   ['vW','vD','vStreet','vFloors','vBed','vBath'].forEach(function(id){$(id).addEventListener('input',render);});
+  document.querySelectorAll('#villaPresets .chip').forEach(function(c){
+    c.addEventListener('click',function(){$('vW').value=c.dataset.w;$('vD').value=c.dataset.d;render();});
+  });
   $('villaGenBtn').addEventListener('click',function(){render();document.getElementById('villaPlan').scrollIntoView({behavior:'smooth',block:'start'});});
   var mb=$('villaModelBtn'); if(mb) mb.addEventListener('click',function(){document.getElementById('villa').scrollIntoView({behavior:'smooth'});});
   function num(id,d){var v=parseFloat($(id).value);return isNaN(v)?d:v;}
@@ -2543,7 +2554,7 @@ generate(false);
     document.querySelectorAll('[data-dl-png]').forEach(function(b){
       b.addEventListener('click',function(){downloadPng(levelSvgs[b.dataset.dlPng],'ormita-villa-'+b.dataset.dlPng+'.png');});});
     lastSvg=levels.map(function(lv){return levelSvgs[lv.key];}).join('\n');
-    lastSummary='طلب مخطط فيلا أولي — ORMITA\nالأرض: '+W+'×'+D+'م ('+Math.round(plot)+'م²)، شارع '+street+'م\nالأدوار: '+floors+' + ملحق سطح، غرف النوم: '+bed+'، الحمامات: '+bath+
+    lastSummary='#مخططات_فلل — طلب مخطط فيلا أولي ORMITA\nأطوال الأرض: '+W+'x'+D+' ('+Math.round(plot)+'م²)، شارع '+street+'م\nمسطح البناء: الأرضي '+Math.round(foot)+'م²'+(floors>1?'، الأول '+Math.round(foot)+'م²':'')+'، ملحق السطح '+Math.round(annexArea)+'م²\nالأدوار: '+floors+' + ملحق سطح، غرف النوم: '+bed+'، الحمامات: '+bath+
       '\nمجلس: '+(chips.majlis?'نعم':'لا')+' + طعام ضيوف ملاصق للمجلس ومقلط صغير ملاصق للسور الخارجي بموقد ومدخنة (جلسة شاي وقهوة)'+'، خادمة: '+(chips.maid?'نعم':'لا')+'، سائق: '+(chips.driver?'نعم':'لا')+'، فناء: '+(chips.courtyard?'نعم':'لا')+
       '\nنسبة بناء الأرضي: '+coverage.toFixed(0)+'%، الارتداد الأمامي: '+front.toFixed(1)+'م، المواقف: '+parking+'، ملحق السطح: '+Math.round(annexArea)+'م²'+
       '\nالمطلوب: مراجعة التوزيع (أرضي/أول/سطح) + باقة تصميم الفلل بعد تأكيد النطاق.';
