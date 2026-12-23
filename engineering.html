@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <title>بيوت حاويات وخدمات هندسية في السعودية | مخططات وواجهات و3D — ORMITA</title>
-<meta name="description" content="مولّد مخططات بيوت حاويات مجاني وخدمات هندسية في السعودية: إشراف وفحص موقع، جودة تشطيبات، تقارير تقدم وكميات، وحزمة تصميم كاملة بواجهات وقطاعات و3D وجدول كميات بسعر إطلاق 499 ريال.">
+<meta name="description" content="مولّد مخططات أولية للفلل وبيوت الحاويات وخدمات هندسية في السعودية: إشراف وفحص موقع، جودة تشطيبات، تقارير تقدم وكميات، وحزمة تصميم كاملة بواجهات وقطاعات و3D وجدول كميات بسعر إطلاق 499 ريال.">
 <link rel="canonical" href="https://ormita.netlify.app/engineering.html">
 <meta property="og:title" content="بيوت حاويات وخدمات هندسية في السعودية | مخططات وواجهات و3D — ORMITA">
-<meta property="og:description" content="مولّد مخططات بيوت حاويات مجاني وخدمات هندسية في السعودية: إشراف وفحص موقع، جودة تشطيبات، تقارير تقدم وكميات، وحزمة تصميم كاملة بواجهات وقطاعات و3D وجدول كميات بسعر إطلاق 499 ريال.">
+<meta property="og:description" content="مولّد مخططات أولية للفلل وبيوت الحاويات وخدمات هندسية في السعودية: إشراف وفحص موقع، جودة تشطيبات، تقارير تقدم وكميات، وحزمة تصميم كاملة بواجهات وقطاعات و3D وجدول كميات بسعر إطلاق 499 ريال.">
 <meta property="og:image" content="https://ormita.netlify.app/og-orbit.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -395,7 +395,7 @@
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="بيوت حاويات وخدمات هندسية في السعودية | ORMITA">
-<meta name="twitter:description" content="مخططات بيوت حاويات مجانية وحزمة تصميم كاملة: واجهات، قطاعات، 3D، تصميم داخلي وجدول كميات.">
+<meta name="twitter:description" content="مخططات أولية مجانية للفلل وبيوت الحاويات وحزم تصميم هندسية مفصلة: واجهات، قطاعات، 3D، تصميم داخلي وجدول كميات.">
 <meta name="twitter:image" content="https://ormita.netlify.app/og-orbit.png">
 <script type="application/ld+json">
 {
@@ -896,7 +896,7 @@
 
   <section class="block info-sec" id="villa" aria-label="مخطط فيلا أولي وفق الاشتراطات السعودية">
     <div class="sec-head"><h2>مخطط فيلا أولي — بمراعاة الاشتراطات السعودية</h2></div>
-    <p class="sec-sub">أدخل أبعاد أرضك وبرنامجك، وسنرسم بدائل توزيع أولية داخل حدود الارتدادات ونسبة البناء الشائعة في اشتراطات إنشاء المباني السكنية، مع تنبيه فوري عند تجاوز أي حد. تصوّر أولي للدراسة فقط — وليس مخططاً معتمداً للترخيص أو التنفيذ.</p>
+    <p class="sec-sub">أدخل بيانات الأرض والاشتراطات التنظيمية الخاصة بها إن توفرت. يستخدم المولّد القيم التي تدخلها كحدود للمسقط، ويعرض القيم الافتراضية كتقديرات تصميمية لا كاشتراطات بلدية. المرجع النهائي هو نظام البناء للموقع والمخطط المعتمد ونتيجة الاستعلام من بلدي.</p>
     <div class="gen-card" style="margin-top:0">
       <div class="villa-grid">
         <div>
@@ -904,10 +904,24 @@
             <label>عرض الأرض (م)<input type="number" id="vW" value="20" min="10" max="60" step="0.5"></label>
             <label>عمق الأرض (م)<input type="number" id="vD" value="25" min="12" max="60" step="0.5"></label>
             <label>عرض الشارع الأمامي (م)<input type="number" id="vStreet" value="15" min="6" max="60" step="1"></label>
-            <label>عدد الأدوار<select id="vFloors"><option value="1">دور واحد</option><option value="2" selected>دوران (+ ملحق علوي لاحقاً)</option></select></label>
-            <label>غرف النوم<input type="number" id="vBed" value="4" min="1" max="8" step="1"></label>
-            <label>الحمامات<input type="number" id="vBath" value="3" min="1" max="8" step="1"></label>
+            <label>المدينة / الأمانة / البلدية<input type="text" id="vMunicipality" placeholder="مثال: الدمام — أمانة المنطقة الشرقية"></label>
+            <label>نوع الفيلا<select id="vPlotType"><option value="detached">فيلا منفصلة</option><option value="semi">فيلا شبه متصلة</option><option value="attached">فيلا متصلة</option></select></label>
+            <label>عدد واجهات الشوارع<select id="vStreetSides"><option value="1">شارع واحد</option><option value="2">شارعان (زاوية)</option><option value="3">ثلاثة شوارع</option></select></label>
+            <label>عدد الأدوار<select id="vFloors"><option value="1">دور واحد</option><option value="2">دوران</option><option value="3" selected>ثلاثة أدوار</option></select><small style="display:block;color:var(--muted);font-weight:500">الافتراضي 3 أدوار — قابل للتغيير</small></label>
+            <label>عدد أفراد الأسرة<input type="number" id="vFamilySize" value="6" min="1" max="20" step="1"><small style="display:block;color:var(--muted);font-weight:500">القيمة الافتراضية 6 أفراد — قابلة للتغيير</small></label>
+            <label>غرف النوم<input type="number" id="vBed" value="4" min="1" max="10" step="1"></label>
+            <label>الحمامات<input type="number" id="vBath" value="4" min="1" max="10" step="1"></label>
+            <label>نمط المطبخ<select id="vKitchenMode"><option value="both" selected>رئيسي مغلق + تحضيري مفتوح</option><option value="closed">مغلق فقط</option><option value="open">مفتوح فقط</option></select></label>
+            <label>مستوى الخصوصية<select id="vPrivacy"><option value="high">عالٍ جداً</option><option value="medium" selected>متوسط</option><option value="flexible">مرن</option></select></label>
+            <label>الارتداد الأمامي حسب وثيقة الأرض (م)<input type="number" id="vFrontSetback" min="0" max="20" step="0.1" placeholder="اتركه فارغاً إن لم تعرفه"></label>
+            <label>الارتداد الجانبي حسب وثيقة الأرض (م)<input type="number" id="vSideSetback" min="0" max="20" step="0.1" placeholder="اتركه فارغاً إن لم تعرفه"></label>
+            <label>الارتداد الخلفي حسب وثيقة الأرض (م)<input type="number" id="vRearSetback" min="0" max="20" step="0.1" placeholder="اتركه فارغاً إن لم تعرفه"></label>
+            <label>أقصى نسبة بناء للأرضي (%)<input type="number" id="vGroundCoverage" min="1" max="100" step="1" placeholder="حسب نظام بناء القطعة"></label>
+            <label>أقصى نسبة بناء للدور الأول (%)<input type="number" id="vUpperCoverage" min="1" max="100" step="1" placeholder="حسب نظام بناء القطعة"></label>
+            <label>أقصى ارتفاع مسموح (م)<input type="number" id="vMaxHeight" min="3" max="50" step="0.1" placeholder="حسب نظام بناء القطعة"></label>
+            <label>عدد المواقف المطلوب حسب الاشتراط<input type="number" id="vParkingReq" min="0" max="10" step="1" placeholder="حسب البلدية / القطعة"></label>
           </div>
+          <p class="sec-sub" style="margin:10px 0 0">للحصول على فحص أقرب للواقع، أدخل القيم من رخصة/وثيقة البناء أو استعلام الاشتراطات في بلدي. إذا تركت الحقول فارغة فسيعرض المولّد تصوراً هندسياً أولياً فقط، ولن يعتبره مطابقاً أو مؤهلاً للترخيص.</p>
           <p class="sec-sub" style="margin:12px 0 0">مقاسات أراضٍ شائعة (العرض على الشارع × العمق):</p>
           <div class="villa-checks" id="villaPresets">
             <button type="button" class="chip" data-w="12" data-d="20">12x20</button>
@@ -917,14 +931,18 @@
             <button type="button" class="chip" data-w="25" data-d="30">25x30</button>
           </div>
           <div class="villa-checks" id="villaChips">
-            <button type="button" class="chip" data-v="majlis" aria-pressed="true"><span class="dot"></span>مجلس رجال منفصل</button>
-            <button type="button" class="chip" data-v="maid" aria-pressed="false"><span class="dot"></span>غرفة خادمة</button>
-            <button type="button" class="chip" data-v="driver" aria-pressed="false"><span class="dot"></span>غرفة سائق</button>
+            <button type="button" class="chip" data-v="majlis" aria-pressed="false"><span class="dot"></span>مجلس رجال منفصل</button>
+            <button type="button" class="chip" data-v="women" aria-pressed="false"><span class="dot"></span>مجلس نساء مستقل</button>
+            <button type="button" class="chip" data-v="maid" aria-pressed="true"><span class="dot"></span>غرفة خادمة</button>
+            <button type="button" class="chip" data-v="driver" aria-pressed="true"><span class="dot"></span>غرفة سائق</button>
+            <button type="button" class="chip" data-v="laundry" aria-pressed="true"><span class="dot"></span>غرفة غسيل</button>
+            <button type="button" class="chip" data-v="storage" aria-pressed="true"><span class="dot"></span>مخزن</button>
             <button type="button" class="chip" data-v="courtyard" aria-pressed="false"><span class="dot"></span>فناء داخلي</button>
             <button type="button" class="chip" data-v="elder" aria-pressed="false"><span class="dot"></span>غرفة كبير سن بالأرضي</button>
           </div>
           <div class="villa-stats" id="villaStats"></div>
           <div id="villaWarn"></div>
+          <div id="villaFamilyAudit" class="villa-warn" style="background:#eef4f8;border:1px solid #cbdbe6"></div>
           <button type="button" class="btn btn-accent" id="villaGenBtn" style="width:100%">إنشاء بدائل الفيلا</button>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
             <button type="button" class="btn btn-ghost btn-small" id="villaDlSvg">تنزيل كل الأدوار SVG</button>
@@ -1035,7 +1053,7 @@
           <ul>
             <li><span class="tick">✓</span> ثلاثة بدائل توزيع بمساقط الأرضي والأول والسطح داخل الارتدادات</li>
             <li><span class="tick">✓</span> توزيع خصوصية سعودية: مجلس رجال وطعام ضيوف ملاصق ومقلط بموقد ملاصق للسور ومداخل ضيوف/عائلة منفصلة</li>
-            <li><span class="tick">✓</span> نسبة البناء مقابل حد 75% وتنبيهات الاشتراطات</li>
+            <li><span class="tick">✓</span> حساب نسبة البناء وفق الحد الذي تحدده وثيقة القطعة وتنبيهات أولية</li>
             <li><span class="tick">✓</span> جدول مساحات لكل دور وعدد المواقف المطلوبة</li>
             <li><span class="tick">✓</span> تنزيل كل دور SVG/PNG ونسخ ملخص الطلب</li>
           </ul>
@@ -1120,16 +1138,16 @@
     <h3 style="margin:22px 0 4px">قائمة التحقق من الاشتراطات السعودية للفلل</h3>
     <p class="sec-sub">ملخص عام من اشتراطات إنشاء المباني السكنية الصادرة عن وزارة البلديات والإسكان (سارية على الرخص الجديدة منذ يوليو 2024) وكود البناء السعودي. تختلف التفاصيل حسب الأمانة/البلدية ونظام البناء الخاص بقطعتك والمخطط المعتمد — التأكيد النهائي من البلدية أو منصة بلدي ومكتب هندسي مرخّص قبل أي تقديم.</p>
     <div class="req-grid">
-      <div class="req-card"><h3>نسبة البناء</h3><p>الدور الأرضي شاملاً الملاحق الأرضية لا يتجاوز 75% من مساحة الأرض، والدور الأول 75%، والملحق العلوي 70% من مساحة الدور الذي أسفله شاملاً السلالم والمصاعد.</p></div>
-      <div class="req-card"><h3>الارتدادات</h3><p>في الشوارع أقل من 30م: الأمامي خُمس عرض الشارع بحد أدنى 3م، والجانبي/الخلفي على شارع خُمس العرض بحد أدنى 2م، وجهة الجيران وممرات المشاة 1.5م على الأقل، وجهة الساحات 3م. في الشوارع 30م فأكثر: الأمامي 6م على الأقل. يُحسب الارتداد من حد الملكية إلى بداية البناء بالدور الأرضي.</p></div>
-      <div class="req-card"><h3>الأدوار والارتفاع</h3><p>الفيلا دورين بحد أقصى مع ملحق علوي وملاحق خارجية وقبو، والارتفاع الكلي 14م بحد أقصى حتى سطح الملحق العلوي (عدا غرف المصاعد والخزانات بحدود مقررة).</p></div>
-      <div class="req-card"><h3>المواقف والمداخل</h3><p>مواقف داخل حدود الملكية: موقف واحد للأرض 400م² فأقل، وموقفان لما يزيد عنها، وموقف إضافي إذا كان الملحق العلوي وحدة مستقلة. مدخل السيارات لا يقل عرضه عن 3م، والمواقف المزدوجة بعرض 2.8م وطول 11م على الأقل.</p></div>
-      <div class="req-card"><h3>الأسوار والخصوصية</h3><p>السور جهة الجيران لا يزيد ارتفاعه عن 4.5م ولا تُضاف سواتر فوقه. يجب مراعاة الخصوصية وعدم كشف الجوار عند فتح نوافذ أو شرفات جهة المجاورين، ومعالجة الواجهات وفق الكود العمراني للمنطقة.</p></div>
-      <div class="req-card"><h3>الإنارة والتهوية والمساحات</h3><p>كود البناء السعودي للمباني السكنية (SBC 1101/1102) ينظم الإضاءة والتهوية الطبيعية والمساحات الدنيا للغرف والسلالم ومخارج الطوارئ؛ كل غرفة سكنية تحتاج مصدر إنارة وتهوية طبيعية أو بديلاً معتمداً بالكود.</p></div>
-      <div class="req-card"><h3>العزل وكفاءة الطاقة</h3><p>كود ترشيد الطاقة للمباني السكنية (SBC 602) يحدد أقصى معامل انتقال حراري U للجدران والأسطح والنوافذ حسب المنطقة المناخية، مع عزل مستمر وإحكام تسرب الهواء وألوان خارجية فاتحة — العزل الحراري والمائي ليس اختيارياً في مناخ السعودية.</p></div>
-      <div class="req-card"><h3>الترخيص والاعتماد</h3><p>رخصة البناء تُقدَّم عبر منصة بلدي (أو بوابة الأمانة في بعض المدن) بواسطة مكتب هندسي مرخّص يعدّ المخططات المعمارية والإنشائية والكهرباء والسباكة والتكييف ويطابقها مع كود البناء السعودي واشتراطات البلدية ونظام بناء القطعة.</p></div>
+      <div class="req-card"><h3>التنظيم المكاني للقطعة</h3><p>يجب الرجوع إلى وثائق وأنظمة البناء والمخطط المعتمد للمنطقة؛ فهي التي تحدد الاستعمال ونسب البناء والارتدادات وعدد الأدوار والارتفاع والأسوار ومواقف السيارات. لا تُعمّم قيمة واحدة على جميع المدن أو الأحياء.</p></div>
+      <div class="req-card"><h3>الارتدادات ونسبة البناء</h3><p>يحسب المولّد المسقط وفق القيم التي تدخلها من وثيقة البناء أو الاستعلام الرسمي. القيم الافتراضية تستخدم للرسم المبدئي فقط، ولا تعني أن الأرضي أو الأول أو الملحق مستوفٍ للاشتراطات.</p></div>
+      <div class="req-card"><h3>تصنيف الفيلا والأدوار</h3><p>الكود السعودي للمباني السكنية SBC 1101–1102 يغطي المساكن لعائلة واحدة أو عائلتين حتى ثلاثة طوابق وفق نطاقه. يجب التأكد من تصنيف الإشغال ونظام البناء المحلي والحد المسموح للأدوار والارتفاع قبل اعتماد التصميم.</p></div>
+      <div class="req-card"><h3>المواقف والمداخل</h3><p>يجب التحقق من عدد المواقف وأبعادها ومداخل المركبات وفق دليل تصميم مواقف السيارات ونظام بناء القطعة واشتراطات الأمانة. سيتيح المولّد إدخال العدد المطلوب بدلاً من افتراضه لجميع الحالات.</p></div>
+      <div class="req-card"><h3>الخصوصية والواجهات</h3><p>يراعي التوزيع فصل مدخل الضيوف عن العائلة وتقليل كشف الجيران من النوافذ والشرفات، مع مراجعة ضوابط الواجهات والأسوار والكود العمراني المحلي عند انطباقه.</p></div>
+      <div class="req-card"><h3>السلامة والحركة</h3><p>تراجع أبعاد السلالم والممرات والأبواب ووسائل الخروج والحماية من الحريق وإمكانية الوصول وفق أجزاء الكود السعودي ذات الصلة وتصنيف المبنى.</p></div>
+      <div class="req-card"><h3>التهوية والعزل والطاقة</h3><p>تراعى الإضاءة والتهوية وجودة البيئة الداخلية، ومتطلبات كفاءة الطاقة للمباني السكنية SBC 602 بما يشمل الغلاف الخارجي والتكييف والتهوية والإضاءة حسب المنطقة المناخية.</p></div>
+      <div class="req-card"><h3>الترخيص والاعتماد</h3><p>المخططات النهائية والتصميم الإنشائي والكهربائي والميكانيكي والإشراف تقدم عبر مكتب هندسي معتمد، وتخضع للمراجعة والاعتماد من الجهة المختصة وفق الأنظمة السارية.</p></div>
     </div>
-    <p class="disclaimer"><b>حدود هذا المخطط:</b> بدائل الفيلا هنا تصوّرات أولية (Concept / Preliminary) لدراسة التوزيع والمساحات ونسبة البناء والارتدادات بصورة تقريبية، وليست مخططات ترخيص أو تنفيذ معتمدة. الاشتراطات الفعلية لقطعتك يحددها نظام البناء الصادر من الأمانة/البلدية والمخطط المعتمد، والتصميم النهائي والاعتماد مسؤولية مكتب هندسي مرخّص وفق كود البناء السعودي.</p>
+    <p class="disclaimer"><b>حدود هذا المخطط:</b> المخرجات تصوّر معماري أولي وليست مخططات ترخيص أو تنفيذ، ولا تمثل استعلاماً آلياً من قواعد بيانات بلدي. لا تظهر نتيجة «مطابقة» إلا بوصفها فحصاً حسابياً للقيم التي أدخلها المستخدم، ويجب مطابقة تلك القيم مع وثيقة البناء/الاستعلام الرسمي والمخطط المعتمد. الاعتماد النهائي من مكتب هندسي مرخّص والجهة المختصة وفق إصدار الكود والاشتراطات السارية وقت التقديم.</p>
   </section>
 
   <section class="block info-sec" id="faq" aria-label="الأسئلة الشائعة">
@@ -1158,6 +1176,36 @@
       <a href="index.html#contact" style="display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 26px;border-radius:999px">اطلب الخدمة من ORMITA</a>
     </div>
   </section>
+<section class="block info-sec" id="ormita-delivery-standard" aria-label="محتويات التسليم المجاني والمدفوع" style="margin-top:28px">
+  <div class="sec-head"><h2>ماذا تستلم من ORMITA؟</h2></div>
+  <p class="sec-sub">نفس مبدأ التسليم ينطبق على الفلل وبيوت الحاويات: المجاني يساعدك على تكوين الفكرة ومقارنة البدائل، والمدفوع يحوّل الاختيار إلى ملف تصميم أكثر تفصيلاً يُعدّ حسب بيانات مشروعك.</p>
+  <div class="compare" style="margin-top:14px">
+    <div class="col">
+      <h3>المخرجات المجانية — داخل الموقع</h3>
+      <ul>
+        <li><span class="tick">✓</span> ثلاثة بدائل تصميمية وفق المدخلات المتاحة.</li>
+        <li><span class="tick">✓</span> مساقط أولية مع أسماء الفراغات وتوزيع الأثاث حيث يدعمه المولّد.</li>
+        <li><span class="tick">✓</span> ملخص المساحات وملاحظات التصميم والخصوصية.</li>
+        <li><span class="tick">✓</span> تنزيل الرسومات المتاحة بصيغ SVG و/أو PNG ونسخ ملخص الطلب.</li>
+        <li><span class="tick">✓</span> تعديل المدخلات وإعادة إنشاء البدائل.</li>
+      </ul>
+    </div>
+    <div class="col paid">
+      <h3>المخرجات المدفوعة — حسب نطاق الطلب</h3>
+      <ul>
+        <li><span class="lock-ic">🔒</span> مساقط معمارية مفصلة ومقاسة ومخطط موقع وفق البيانات المقدمة.</li>
+        <li><span class="lock-ic">🔒</span> واجهات وقطاعات وجداول الأبواب والنوافذ والمساحات.</li>
+        <li><span class="lock-ic">🔒</span> تصورات ثلاثية الأبعاد وتصميم داخلي وخارجي بحسب الباقة.</li>
+        <li><span class="lock-ic">🔒</span> جدول كميات BOQ وتقدير تكلفة أولي عند تضمينهما في الباقة.</li>
+        <li><span class="lock-ic">🔒</span> ملف منظم للمراجعة والتطوير مع مكتب هندسي مرخص.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="villa-warn" style="background:#fff8e9;border:1px solid #ead6a7;margin-top:14px">
+    <b>تنبيه هندسي وتنظيمي:</b> الرسومات التي ينشئها الموقع تصورية/أولية وليست مخططات تنفيذ أو ترخيص. أي فحص للارتدادات أو نسبة البناء أو الارتفاع يعتمد على البيانات التي تدخلها، ولا يثبت المطابقة الرسمية. يلزم التحقق من اشتراطات القطعة والمدينة والكود السعودي عبر الجهات المختصة، ومراجعة واعتماد مكتب هندسي مرخص قبل الترخيص أو التنفيذ.
+  </div>
+</section>
+
 <p style="text-align:center;margin:24px 0"><a href="container-homes-saudi-guide.html">اقرأ الدليل العملي: بيوت الحاويات في السعودية قبل ما تبدأ ←</a></p></main>
 
 <footer>
@@ -2219,12 +2267,12 @@ generate(false);
 (function(){
   "use strict";
   var $=function(id){return document.getElementById(id)};
-  var chips={majlis:true,maid:false,driver:false,courtyard:false,elder:false};
+  var chips={majlis:false,women:false,maid:true,driver:true,laundry:true,storage:true,courtyard:false,elder:false};
   var variant=0, levelView='all', lastSvg="", lastSummary="", levelSvgs={};
   document.querySelectorAll('#villaChips .chip').forEach(function(c){
     c.addEventListener('click',function(){var k=c.dataset.v;chips[k]=!chips[k];c.setAttribute('aria-pressed',chips[k]);render();});
   });
-  ['vW','vD','vStreet','vFloors','vBed','vBath'].forEach(function(id){$(id).addEventListener('input',render);});
+  ['vW','vD','vStreet','vFloors','vFamilySize','vBed','vBath','vKitchenMode','vPrivacy','vMunicipality','vPlotType','vStreetSides','vFrontSetback','vSideSetback','vRearSetback','vGroundCoverage','vUpperCoverage','vMaxHeight','vParkingReq'].forEach(function(id){$(id).addEventListener('input',render);$(id).addEventListener('change',render);});
   document.querySelectorAll('#villaPresets .chip').forEach(function(c){
     c.addEventListener('click',function(){$('vW').value=c.dataset.w;$('vD').value=c.dataset.d;render();});
   });
@@ -2251,7 +2299,7 @@ generate(false);
      blind percentages, so 12x20 and 25x30 both stay realistic; guest-dining
      doors in one circulation path leaving three clean seating sides; each floor
      reported with its own مسطح and room dimensions. */
-  function layout(level,floors,bed,bath,fw,fd){
+  function layout(level,floors,bed,bath,fw,fd,kitchenMode){
     var C={majlis:'#f6d8b8',live:'#cfe6f5',kitchen:'#d9efd9',dining:'#f3e2f0',bath:'#d7e8e4',
       bed:'#fde8d7',master:'#fbd9b0',stair:'#dbe6ef',entry:'#e8eef4',store:'#ececec',
       maid:'#eee3f5',court:'#cdeccd',terrace:'#e6f2df',annex:'#f6d8b8',corr:'#fff1cf',women:'#f9e3ee',muqlat:'#eecfa3',elder:'#ffe9c9'};
@@ -2310,16 +2358,16 @@ generate(false);
         R(chips.driver?'غرفة سائق + حمام':'مدخل خدمة / مخزن',C.maid,xDr,0,driverW,frontH,D('bottom',0.35,0.9),chips.driver?'driver':'store'),
         guestDining,
         corr(guestW,fw-guestW,y1,'ممر عائلي فاصل عن الضيوف'),
-        living].concat(narrow?[]:[midWomen]).concat([
+        living].concat((!narrow&&chips.women)?[midWomen]:[]).concat([
         R('درج (داخل منطقة العائلة)',C.stair,fw-stairW,y2,stairW,midH,D('top',0.5,1.0),'stair'),
         R('بوفيه / ممر خدمة',C.store,0,y3,guestW,corrH,D('bottom',0.5,0.85),'store'),
         corr(guestW,fw-guestW,y3,'ممر خدمة'),
         kitchen,
-        R('مخزن / غسيل',C.store,kitchenW,y4,guestW-kitchenW,backH,D('top',0.5,0.85),'store'),
+        R(kitchenMode==='both'?'مطبخ تحضيري / مخزن خدمات':(chips.laundry&&chips.storage?'مخزن + غسيل':(chips.laundry?'غرفة غسيل':'مخزن')),C.store,kitchenW,y4,guestW-kitchenW,backH,D('top',0.5,0.85),kitchenMode==='both'?'kitchen':'store'),
         elderRoom,dining,backRight
       ]);
     }
-    if(level==='first'){
+    if(level==='first'||level==='second'){
       var extra=['مكتب / غرفة ألعاب','صالة علوية','غرفة ملابس'],slot=0;
       function bn(label){slot++;return slot<=bed?(label||('غرفة نوم '+slot)):extra[(slot-bed-1)%extra.length];}
       var bedW=clamp(fw*0.28,3.6,4.8), bathW=clamp(fw*0.16,2.2,3.0);
@@ -2329,20 +2377,19 @@ generate(false);
       if(fw-guestW-midBedW-stairW<2.2) midBedW=fw-guestW-stairW-2.2;
       var masterW=clamp(fw*0.38,4.8,6.2), mbathW=clamp(fw*0.20,2.6,3.4);
       return [
-        R('صالة عائلية علوية',C.live,0,0,guestW,frontH,D('bottom',0.8,1.1),'live'),
+        R((level==='second'?'صالة عائلية بالدور الثاني':'صالة عائلية علوية'),C.live,0,0,guestW,frontH,D('bottom',0.8,1.1),'live'),
         R(bn(),C.bed,guestW,0,bedW,frontH,D('bottom',0.35,0.95),'bed'),
-        R('حمام مشترك',C.bath,guestW+bedW,0,bathW,frontH,D('bottom',0.5,0.8),'bath'),
-      ].concat(dressW>0?[R('غرفة ملابس / مكتب',C.store,guestW+bedW+bathW,0,dressW,frontH,D('bottom',0.5,0.85),'store')]:[]).concat([
-        corr(0,fw,y1,'ممر عائلي خاص'),
+        R('حمام مشترك',C.bath,guestW+bedW,0,bathW,frontH,D('bottom',0.5,0.8),'bath')
+      ].concat(dressW>0?[R('غرفة ملابس / مكتب',C.store,guestW+bedW+bathW,0,dressW,frontH,D('bottom',0.5,0.85),'store')]:[])
+       .concat([corr(0,fw,y1,'ممر عائلي خاص'),
         R(bn(),C.bed,0,y2,guestW,midH,D('top',0.8,0.95),'bed'),
-        R(bn(),C.bed,guestW,y2,midBedW,midH,D('top',0.3,0.95),'bed'),
-        R('مجلس نساء علوي / جلسة',C.women,guestW+midBedW,y2,fw-guestW-midBedW-stairW,midH,D('top',0.5,1.0),'women'),
-        R('درج',C.stair,fw-stairW,y2,stairW,midH,D('top',0.5,1.0),'stair'),
+        R(bn(),C.bed,guestW,y2,midBedW,midH,D('top',0.3,0.95),'bed')])
+       .concat(chips.women?[R('مجلس نساء علوي / جلسة',C.women,guestW+midBedW,y2,fw-guestW-midBedW-stairW,midH,D('top',0.5,1.0),'women')]:[R('صالة متعددة الاستخدام',C.live,guestW+midBedW,y2,fw-guestW-midBedW-stairW,midH,D('top',0.5,1.0),'live')])
+       .concat([R('درج',C.stair,fw-stairW,y2,stairW,midH,D('top',0.5,1.0),'stair'),
         corr(0,fw,y3,'ممر غرف النوم'),
         R(bn('غرفة النوم الرئيسية'),C.master,0,y4,masterW,backH,D('top',0.85,1.0),'master'),
         R(bath>=3?'حمام رئيسي + ملابس':'غرفة ملابس',C.bath,masterW,y4,mbathW,backH,D('top',0.5,0.8),'bath'),
-        R(bn(),C.bed,masterW+mbathW,y4,fw-masterW-mbathW,backH,D('top',0.3,0.95),'bed')
-      ]);
+        R(bn(),C.bed,masterW+mbathW,y4,fw-masterW-mbathW,backH,D('top',0.3,0.95),'bed')]);
     }
     var annexW=clamp(fw*0.40,4.4,6.0), abathW=clamp(fw*0.16,2.0,2.8), akitW=clamp(fw*0.20,2.6,3.6);
     return [
@@ -2541,56 +2588,80 @@ generate(false);
 
   function render(){
     var W=Math.max(10,num('vW',20)), D=Math.max(12,num('vD',25)), street=num('vStreet',15);
-    var floors=parseInt($('vFloors').value,10), bed=Math.max(1,Math.round(num('vBed',4))), bath=Math.max(1,Math.round(num('vBath',3)));
-    var plot=W*D;
-    var front = street>=30?6:Math.max(3,street/5);
-    var side=1.5, rear=1.5;
-    var bw=Math.max(6,W-side*2), bd=Math.max(8,D-front-rear);
-    var buildable=bw*bd, maxFoot=plot*0.75;
+    var floors=parseInt($('vFloors').value,10), bed=Math.max(1,Math.round(num('vBed',4))), bath=Math.max(1,Math.round(num('vBath',4))), familySize=Math.max(1,Math.round(num('vFamilySize',6))), privacy=$('vPrivacy').value, kitchenMode=$('vKitchenMode').value;
+    var plot=W*D, municipality=$('vMunicipality').value.trim(), plotType=$('vPlotType').value, streetSides=parseInt($('vStreetSides').value,10);
+    function optionalNum(id){var raw=$(id).value; if(raw===''||raw===null)return null;var n=parseFloat(raw);return isFinite(n)?n:null;}
+    var enteredFront=optionalNum('vFrontSetback'), enteredSide=optionalNum('vSideSetback'), enteredRear=optionalNum('vRearSetback');
+    var enteredGround=optionalNum('vGroundCoverage'), enteredUpper=optionalNum('vUpperCoverage'), enteredMaxHeight=optionalNum('vMaxHeight'), enteredParking=optionalNum('vParkingReq');
+    var hasPlotRules=enteredFront!==null&&enteredSide!==null&&enteredRear!==null&&enteredGround!==null;
+    /* Fallback dimensions are only drafting assumptions; they are not a municipal compliance result. */
+    var front = enteredFront!==null?enteredFront:(street>=30?6:Math.max(3,street/5));
+    var side=enteredSide!==null?enteredSide:1.5;
+    var rear=enteredRear!==null?enteredRear:1.5;
+    var bw=Math.max(4,W-side*(streetSides===2?1:2)), bd=Math.max(6,D-front-rear);
+    var buildable=bw*bd, maxFoot=plot*(enteredGround!==null?enteredGround/100:0.75);
     /* division method: ground footprint ~55-62% of plot (smaller plots higher),
-       full buildable width, depth derived; never exceed setback box or 75% */
+       full buildable width, depth derived; never exceed setback box or the entered/default drafting cap */
     var targetPct=plot<=300?0.62:(plot<=500?0.58:0.55);
     var foot=Math.min(buildable,maxFoot,plot*targetPct);
     var fw=bw, fd=foot/fw;
     if(fd>bd){fd=bd;foot=fw*fd;}
     if(fd<11){fd=Math.min(bd,11);foot=fw*fd;}
     var coverage=foot/plot*100;
-    var parking=plot<=400?1:2;
+    var parking=enteredParking!==null?enteredParking:(plot<=400?1:2);
     var height=floors*3.3+3.0;
     var annexArea=foot*0.47, annexPct=47; /* recomputed from roof rooms below */
+    var upperLimit=enteredUpper;
     var mqW=Math.min(3.6,W*0.18), mqD=Math.min(3.6,front), mqArea=mqW*mqD;
     var ctx={W:W,D:D,street:street,front:front,side:side,bw:bw,bd:bd,fw:fw,fd:fd,parking:parking,coverage:coverage,mqW:mqW,mqD:mqD,mqArea:mqArea};
     var warns=[];
-    if(foot>=maxFoot-1) warns.push('مسطح الدور الأرضي عند حد نسبة البناء 75% ('+Math.round(maxFoot)+'م²) — أي توسعة تحتاج مراجعة نظام بناء القطعة.');
+    if(foot>=maxFoot-1) warns.push('مسطح الدور الأرضي عند حد نسبة البناء المدخل/الافتراضي ('+Math.round(maxFoot)+'م²) — راجع وثيقة البناء الخاصة بالقطعة.');
     if(bed>5) warns.push('عدد غرف النوم ('+bed+') كبير على مسطح الدور الأول — بعض الغرف ستكون صغيرة، راجع البرنامج أو كبّر الأرض.');
-    if(height>14) warns.push('الارتفاع التقديري يتجاوز 14م.');
+    if(enteredMaxHeight!==null&&height>enteredMaxHeight) warns.push('الارتفاع التقديري ('+height.toFixed(1)+'م) يتجاوز الحد الذي أدخلته ('+enteredMaxHeight+'م).');
+    if(floors>2) warns.push('اخترت ثلاثة أدوار فوق الأرض. يلزم التحقق من السماح التنظيمي وتصنيف المبنى؛ لا يفترض المولّد أن SBC 1101/1102 ينطبق تلقائياً على هذا العدد من الأدوار.');
+    if(bed<Math.ceil(familySize/2)) warns.push('عدد غرف النوم قد لا يناسب حجم الأسرة المدخل ('+familySize+' أفراد). راجع توزيع غرف الأبناء والضيوف.');
+    if(privacy==='high'&&!chips.majlis&&!chips.women) warns.push('مستوى الخصوصية عالٍ لكن المجالس المنفصلة غير مفعّلة؛ اختر مجلساً منفصلاً أو غيّر مستوى الخصوصية.');
+    if(enteredUpper!==null&&annexArea/foot*100>enteredUpper) warns.push('مساحة الملحق العلوي تتجاوز النسبة التي أدخلتها ('+enteredUpper+'%).');
+    if(!hasPlotRules) warns.push('بيانات الاشتراطات التنظيمية للقطعة غير مكتملة؛ قيم الارتدادات/نسبة البناء المعروضة افتراضية ولا تثبت المطابقة البلدية.');
     if(W<13&&chips.driver) warns.push('عرض الأرض ضيق لغرفة سائق داخلية مريحة — فكّر في ملحق خارجي أو الاستغناء عنها.');
     if(chips.elder&&chips.maid) warns.push('غرفة كبير السن والخادمة معاً: الطعام العائلي دُمج بالصالة في هذا البديل.');
     if(foot<150) warns.push('مسطح الدور صغير ('+Math.round(foot)+'م²): المجلس والغرف عند حدودها الدنيا العملية.');
     $('villaStats').innerHTML=
-      '<div class="villa-stat"><b>'+Math.round(plot)+' م²</b><span>مساحة الأرض</span></div>'+
-      '<div class="villa-stat"><b>'+coverage.toFixed(0)+'%</b><span>نسبة بناء الأرضي (الحد 75%)</span></div>'+
+      '<div class="villa-stat"><b>'+familySize+'</b><span>أفراد الأسرة</span></div>'+
+      '<div class="villa-stat"><b>'+Math.round(plot)+' م²</b><span>مساحة الأرض</span></div>'+ 
+      '<div class="villa-stat"><b>'+coverage.toFixed(0)+'%</b><span>نسبة بناء الأرضي '+(enteredGround!==null?'(الحد المدخل '+enteredGround+'%)':'(تقدير — أدخل الحد النظامي)')+'</span></div>'+ 
       '<div class="villa-stat"><b>'+front.toFixed(1)+' م</b><span>الارتداد الأمامي</span></div>'+
       '<div class="villa-stat"><b>'+parking+'</b><span>مواقف مطلوبة داخل الملكية</span></div>'+
       '<div class="villa-stat"><b>'+Math.round(foot)+' م²</b><span>مسطح كل دور</span></div>'+
-      '<div class="villa-stat"><b id="villaAnnexStat">'+Math.round(annexArea)+' م²</b><span id="villaAnnexPct">ملحق السطح ('+annexPct+'% — الحد 70%)</span></div>'+
-      '<div class="villa-stat"><b>'+height.toFixed(1)+' م</b><span>ارتفاع تقديري مع الملحق (الحد 14م)</span></div>'+
+      '<div class="villa-stat"><b id="villaAnnexStat">'+Math.round(annexArea)+' م²</b><span id="villaAnnexPct">ملحق السطح ('+annexPct+'% — '+(upperLimit!==null?'الحد المدخل '+upperLimit+'%':'الحد غير مدخل')+')</span></div>'+ 
+      '<div class="villa-stat"><b>'+height.toFixed(1)+' م</b><span>ارتفاع تقديري مع الملحق '+(enteredMaxHeight!==null?'(الحد المدخل '+enteredMaxHeight+'م)':'(أدخل الحد النظامي)')+'</span></div>'+ 
       '<div class="villa-stat"><b>'+mqArea.toFixed(0)+' م²</b><span>مقلط ملاصق للسور بموقد (خارج مسطح الدور)</span></div>';
     $('villaWarn').innerHTML = warns.length
       ? '<div class="villa-warn bad"><b>تنبيه اشتراطات:</b><br>'+warns.join('<br>')+'</div>'
-      : '<div class="villa-warn ok"><b>ضمن الحدود العامة:</b> نسبة البناء والارتدادات والمواقف وملحق السطح والارتفاع داخل الحدود الشائعة لاشتراطات الفلل — التأكيد النهائي من نظام بناء قطعتك والبلدية.</div>';
+      : '<div class="villa-warn ok"><b>فحص مبدئي وفق المدخلات:</b> لم يظهر تجاوز للقيم التي أدخلتها. هذه نتيجة حسابية أولية وليست شهادة مطابقة أو موافقة بلدية.</div>';
+    var audit=[];
+    audit.push('الأسرة: '+familySize+' أفراد · '+bed+' غرف نوم · '+bath+' حمامات.');
+    audit.push('الضيافة: '+(chips.majlis?'مجلس رجال منفصل':'مجلس الرجال اختياري وغير مفعل')+'، '+(chips.women?'مجلس نساء منفصل':'استقبال النساء اختياري وغير مفعل')+'.');
+    audit.push('المطبخ: '+(kitchenMode==='both'?'رئيسي مغلق وتحضيري مفتوح':(kitchenMode==='closed'?'مغلق فقط':'مفتوح فقط'))+'.');
+    audit.push('الخدمات: '+[chips.maid?'خادمة':null,chips.driver?'سائق':null,chips.laundry?'غسيل':null,chips.storage?'مخزن':null].filter(Boolean).join('، ')+'.');
+    audit.push('الخصوصية: '+(privacy==='medium'?'متوسطة':(privacy==='high'?'عالية جداً':'مرنة'))+'؛ يجب ألا يكشف المدخل الرئيسي الصالة العائلية، ويجب فصل مسار الضيوف عن غرف النوم والخدمات قدر الإمكان.');
+    audit.push('فحص بصري/وظيفي أولي فقط: لا يحل محل مراجعة الأبعاد الفعلية والأبواب وخطوط النظر على المخطط النهائي.');
+    $('villaFamilyAudit').innerHTML='<b>برنامج الأسرة وفحص الخصوصية:</b><br>'+audit.join('<br>'); 
     var names=['بديل 1: مجلس أمامي منفصل','بديل 2: معكوس الاتجاه','بديل 3: فناء داخلي خاص'];
     $('villaVarSeg').innerHTML=names.map(function(n,i){
       return '<button type="button" data-vv="'+i+'" class="'+(i===variant?'active':'')+'">'+n+'</button>';}).join('');
     document.querySelectorAll('#villaVarSeg button').forEach(function(b){
       b.addEventListener('click',function(){variant=parseInt(b.dataset.vv,10);render();});});
-    var levels=[{key:'ground',title:'الدور الأرضي',rooms:transform(layout('ground',floors,bed,bath,fw,fd),fw,fd)}];
-    if(floors===2) levels.push({key:'first',title:'الدور الأول',rooms:transform(layout('first',floors,bed,bath,fw,fd),fw,fd)});
-    levels.push({key:'roof',title:'السطح / الملحق العلوي',rooms:transform(layout('roof',floors,bed,bath,fw,fd),fw,fd)});
+    var levels=[{key:'ground',title:'الدور الأرضي',rooms:transform(layout('ground',floors,bed,bath,fw,fd,kitchenMode),fw,fd)}];
+    if(floors>=2) levels.push({key:'first',title:'الدور الأول',rooms:transform(layout('first',floors,bed,bath,fw,fd,kitchenMode),fw,fd)});
+    if(floors>=3) levels.push({key:'second',title:'الدور الثاني',rooms:transform(layout('second',floors,bed,bath,fw,fd,kitchenMode),fw,fd)});
+    levels.push({key:'roof',title:'السطح / الملحق العلوي',rooms:transform(layout('roof',floors,bed,bath,fw,fd,kitchenMode),fw,fd)});
     var lvlNames=[['all','كل الأدوار'],['ground','الأرضي']];
-    if(floors===2) lvlNames.push(['first','الأول']);
+    if(floors>=2) lvlNames.push(['first','الأول']);
+    if(floors>=3) lvlNames.push(['second','الثاني']);
     lvlNames.push(['roof','السطح']);
-    if(levelView==='first'&&floors!==2) levelView='all';
+    if(levelView==='first'&&floors<2) levelView='all';
+    if(levelView==='second'&&floors<3) levelView='all';
     $('villaLevelSeg').innerHTML=lvlNames.map(function(p){
       return '<button type="button" data-lv="'+p[0]+'" class="'+(p[0]===levelView?'active':'')+'">'+p[1]+'</button>';}).join('');
     document.querySelectorAll('#villaLevelSeg button').forEach(function(b){
@@ -2600,7 +2671,7 @@ generate(false);
     annexPct=Math.round(annexArea/foot*100);
     var as=$('villaAnnexStat'),ap=$('villaAnnexPct');
     if(as)as.textContent=Math.round(annexArea)+' م²';
-    if(ap)ap.textContent='ملحق السطح ('+annexPct+'% من الدور أسفله — الحد 70%)';
+    if(ap)ap.textContent='ملحق السطح ('+annexPct+'% من الدور أسفله — '+(upperLimit!==null?'الحد المدخل '+upperLimit+'%':'الحد غير مدخل')+')';
     levelSvgs={};
     var html='', sched='';
     levels.forEach(function(lv){
@@ -2626,10 +2697,11 @@ generate(false);
     document.querySelectorAll('[data-dl-png]').forEach(function(b){
       b.addEventListener('click',function(){downloadPng(levelSvgs[b.dataset.dlPng],'ormita-villa-'+b.dataset.dlPng+'.png');});});
     lastSvg=levels.map(function(lv){return levelSvgs[lv.key];}).join('\n');
-    lastSummary='#مخططات_فلل — طلب مخطط فيلا أولي ORMITA\nأطوال الأرض: '+W+'x'+D+' ('+Math.round(plot)+'م²)، شارع '+street+'م\nمسطح البناء: الأرضي '+Math.round(foot)+'م²'+(floors>1?'، الأول '+Math.round(foot)+'م²':'')+'، ملحق السطح '+Math.round(annexArea)+'م²\nالأدوار: '+floors+' + ملحق سطح، غرف النوم: '+bed+'، الحمامات: '+bath+
-      '\nمجلس: '+(chips.majlis?'نعم':'لا')+' + طعام ضيوف ملاصق للمجلس ومقلط صغير ملاصق للسور الخارجي بموقد ومدخنة (جلسة شاي وقهوة)'+'، غرفة كبير سن: '+(chips.elder?'نعم':'لا')+'، خادمة: '+(chips.maid?'نعم':'لا')+'، سائق: '+(chips.driver?'نعم':'لا')+'، فناء: '+(chips.courtyard?'نعم':'لا')+
-      '\nنسبة بناء الأرضي: '+coverage.toFixed(0)+'%، الارتداد الأمامي: '+front.toFixed(1)+'م، المواقف: '+parking+'، ملحق السطح: '+Math.round(annexArea)+'م²'+
-      '\nالمطلوب: مراجعة التوزيع (أرضي/أول/سطح) + باقة تصميم الفلل بعد تأكيد النطاق.';
+    lastSummary='#مخططات_فلل — طلب مخطط فيلا أولي ORMITA\nعدد أفراد الأسرة: '+familySize+'، مستوى الخصوصية: '+privacy+'، نمط المطبخ: '+kitchenMode+'\nأطوال الأرض: '+W+'x'+D+' ('+Math.round(plot)+'م²)، شارع '+street+'م\nمسطح البناء: الأرضي '+Math.round(foot)+'م²'+(floors>1?'، الأول '+Math.round(foot)+'م²':'')+(floors>2?'، الثاني '+Math.round(foot)+'م²':'')+'، ملحق السطح '+Math.round(annexArea)+'م²\nالأدوار: '+floors+' + ملحق سطح، غرف النوم: '+bed+'، الحمامات: '+bath+
+      '\nمجلس رجال: '+(chips.majlis?'منفصل':'اختياري غير مفعل')+' + طعام ضيوف ملاصق للمجلس ومقلط صغير ملاصق للسور الخارجي بموقد ومدخنة (جلسة شاي وقهوة)'+'، استقبال نساء: '+(chips.women?'نعم':'اختياري غير مفعل')+'، غرفة كبير سن: '+(chips.elder?'نعم':'لا')+'، خادمة: '+(chips.maid?'نعم':'لا')+'، سائق: '+(chips.driver?'نعم':'لا')+'، غسيل: '+(chips.laundry?'نعم':'لا')+'، مخزن: '+(chips.storage?'نعم':'لا')+'، فناء: '+(chips.courtyard?'نعم':'لا')+
+      '\nالمدينة/الأمانة: '+(municipality||'غير محددة')+'، نوع الفيلا: '+plotType+'، واجهات الشوارع: '+streetSides+'\nنسبة بناء الأرضي: '+coverage.toFixed(0)+'%، الارتدادات (أمامي/جانبي/خلفي): '+front.toFixed(1)+'/'+side.toFixed(1)+'/'+rear.toFixed(1)+'م، المواقف: '+parking+'، ملحق السطح: '+Math.round(annexArea)+'م²'+
+      '\nبيانات النظام الخاص بالقطعة: '+(hasPlotRules?'مدخلة جزئياً من المستخدم — يلزم التحقق من المصدر الرسمي':'غير مكتملة — الأرقام المعروضة افتراضية وليست دليلاً على المطابقة')+
+      '\nالمطلوب: مراجعة التوزيع (أرضي/أول/ثاني/سطح) + باقة تصميم الفلل بعد تأكيد النطاق.';
   }
   function download(content,name,type){
     var blob=new Blob([content],{type:type});var a=document.createElement('a');
