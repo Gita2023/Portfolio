@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#07131f"/>
+<rect x="36" y="36" width="1128" height="603" rx="28" fill="#0b1c2c" stroke="#d4af37" stroke-opacity=".45"/>
+<text x="72" y="102" font-family="Arial" font-size="46" font-weight="800" fill="#ffffff">GEAP — Well &amp; Asset Monitoring</text>
+<rect x="72" y="124" width="210" height="42" rx="21" fill="#f59e0b"/><text x="96" y="152" font-family="Arial" font-size="19" font-weight="800" fill="#1a1200">DEMO · Synthetic</text>
+<rect x="298" y="124" width="270" height="42" rx="21" fill="#065f46"/><text x="322" y="152" font-family="Arial" font-size="19" font-weight="800" fill="#a7f3d0">REAL · VOLVE (Sodir)</text>
+<g font-family="Arial">
+<rect x="72" y="196" width="250" height="120" rx="20" fill="#10283d" stroke="#274b66"/>
+<text x="96" y="232" font-size="17" fill="#93a4bd">Production</text>
+<text x="96" y="282" font-size="42" font-weight="800" fill="#22d3ee">51,850</text>
+<text x="96" y="304" font-size="15" fill="#93a4bd">bopd · 48 wells · 4 fields</text>
+<rect x="342" y="196" width="250" height="120" rx="20" fill="#10283d" stroke="#274b66"/>
+<text x="366" y="232" font-size="17" fill="#93a4bd">Artificial Lift MTBF</text>
+<text x="366" y="282" font-size="42" font-weight="800" fill="#f5d67b">92.6%</text>
+<text x="366" y="304" font-size="15" fill="#93a4bd">availability · MTTR tracked</text>
+<rect x="612" y="196" width="250" height="120" rx="20" fill="#10283d" stroke="#274b66"/>
+<text x="636" y="232" font-size="17" fill="#93a4bd">Well Integrity</text>
+<text x="636" y="282" font-size="42" font-weight="800" fill="#fb4d6d">2 wells</text>
+<text x="636" y="304" font-size="15" fill="#93a4bd">barrier status 2 · action now</text>
+<rect x="882" y="196" width="246" height="120" rx="20" fill="#10283d" stroke="#274b66"/>
+<text x="906" y="232" font-size="17" fill="#93a4bd">Early Warning</text>
+<text x="906" y="282" font-size="42" font-weight="800" fill="#34d399">48 KPIs</text>
+<text x="906" y="304" font-size="15" fill="#93a4bd">12 management levels</text>
+</g>
+<rect x="72" y="344" width="660" height="252" rx="20" fill="#081826" stroke="#274b66"/>
+<text x="96" y="382" font-family="Arial" font-size="18" font-weight="700" fill="#c7d3e6">Field map — wells by risk</text>
+<g>
+<circle cx="160" cy="450" r="13" fill="#34d399"/><circle cx="230" cy="500" r="11" fill="#fbbf24"/><circle cx="300" cy="430" r="15" fill="#22d3ee"/><circle cx="370" cy="520" r="10" fill="#34d399"/><circle cx="440" cy="455" r="14" fill="#fb4d6d"/><circle cx="520" cy="505" r="11" fill="#fbbf24"/><circle cx="590" cy="435" r="13" fill="#34d399"/><circle cx="650" cy="515" r="10" fill="#22d3ee"/>
+<path d="M160 450 L300 430 L440 455 L590 435" stroke="#3b82f6" stroke-opacity=".5" fill="none" stroke-width="3"/>
+<path d="M230 500 L370 520 L520 505 L650 515" stroke="#d4af37" stroke-opacity=".5" fill="none" stroke-width="3"/>
+</g>
+<rect x="756" y="344" width="372" height="252" rx="20" fill="#081826" stroke="#274b66"/>
+<text x="780" y="382" font-family="Arial" font-size="18" font-weight="700" fill="#c7d3e6">Every KPI: problem → decision</text>
+<g font-family="Arial" font-size="17" fill="#e8eef7">
+<text x="780" y="428">OTIF · threshold · owner</text>
+<text x="780" y="466">NCR ageing · 48h decision</text>
+<text x="780" y="504">DSO · margin per tonne</text>
+<text x="780" y="542">VOLVE decline · real curve</text>
+</g>
+</svg>
