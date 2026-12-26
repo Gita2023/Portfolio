@@ -40,3 +40,10 @@
   from = "/cv"
   to = "/CV.html"
   status = 200
+
+# ORMITA BI Studio: AI question box -> Netlify Function proxy (key in env AI_API_KEY only)
+[[redirects]]
+  from = "/api/intent"
+  to = "/.netlify/functions/intent"
+  status = 200
+  force = true
