@@ -273,6 +273,12 @@ details.advanced{margin-top:14px;border-top:1px solid var(--line);padding-top:10
 .netlify-cols b{display:block;margin-bottom:6px}
 .netlify-cols p{margin:0;color:#33475b;font-size:14px}
 .privacy-banner{margin:16px auto 0;max-width:880px;background:rgba(20,184,166,.16);border:1px solid rgba(45,212,191,.55);color:#e6fff9;border-radius:14px;padding:13px 18px;font-size:15.5px;line-height:1.9;text-align:center}
+header{text-align:center;padding:46px 20px 38px}
+header .badge{font-size:13px;padding:5px 14px;font-weight:700}
+header h1{margin:16px 0 0;font-size:38px;letter-spacing:.3px}
+header .tagline{margin:12px auto 0;font-size:22px;font-weight:800;color:#ffd98a;line-height:1.6}
+header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-height:1.9;color:rgba(255,255,255,.88)}
+@media(max-width:820px){header{padding:34px 18px 28px}header h1{font-size:30px}header .tagline{font-size:19px}}
 .netlify-box .warn{margin:14px 0 0;background:#fff7e8;border:1px solid #f0d9a8;color:#6b4a00;border-radius:13px;padding:11px 15px;font-size:14px}
 @media(max-width:900px){.netlify-cols{grid-template-columns:1fr}}
 
@@ -332,9 +338,10 @@ details.advanced{margin-top:14px;border-top:1px solid var(--line);padding-top:10
 </head>
 <body>
 <header>
-<h1>ORMITA BI Studio <span class="badge">🔒 بياناتك لا تُرفع — محفوظة عندك فقط</span></h1>
-<p>من البيانات المبعثرة إلى اتخاذ القرار</p>
-<div class="privacy-banner">🔒 <b>سرية بياناتك أولاً:</b> التنظيف والتحليل والحفظ تتم على جهازك داخل متصفحك، ولا تُرفع بياناتك التحليلية إلى ORMITA.</div>
+<span class="badge">🔒 بياناتك لا تُرفع — محفوظة عندك فقط</span>
+<h1>ORMITA BI Studio</h1>
+<p class="tagline">من البيانات المبعثرة إلى اتخاذ القرار</p>
+<p class="privacy-line">سرية بياناتك أولاً: التنظيف والتحليل والحفظ تتم على جهازك داخل متصفحك، ولا تُرفع بياناتك التحليلية إلى ORMITA.</p>
 </header>
 <nav class="stage-nav" aria-label="رحلتك في BI Studio"><div class="inner">
 <a href="#account"><span class="step-ic">👤</span><span><b>حسابك</b><span>ابدأ من هنا: دخولك ومشاريعك</span></span></a>
