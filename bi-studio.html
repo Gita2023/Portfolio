@@ -2320,7 +2320,7 @@ async function activateLicense(){
   if(!/^[A-Z0-9]{4,}(-[A-Z0-9]{4,}){2,}$/.test(key))
     return licMsg("صيغة المفتاح غير صحيحة. انسخه كما وصلك من Gumroad تماماً.","err");
   if(!GUMROAD.products[plan].productId)
-    return licMsg("تفعيل المفاتيح يفتح فور نشر منتجات Gumroad. راسلنا على 2861988ed@gmail.com وسنفعّل باقتك.","err");
+    return licMsg("تفعيل المفاتيح يفتح فور نشر منتجات Gumroad. راسلنا من زر «راسلنا الآن» وسنفعّل باقتك.","err");
   btn.disabled=true;btn.textContent="جارٍ التحقق…";
   try{
     const r=await gumroadVerify(plan,key,true);
