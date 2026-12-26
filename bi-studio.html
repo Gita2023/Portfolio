@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ORMITA BI Studio — من البيانات إلى Dashboard</title>
 <meta name="description" content="ORMITA BI Studio: نظّف بياناتك من مصادر متعددة، اربط جداولك، واحصل على Dashboard وتوصيات دون برمجة — بياناتك في متصفحك. تجربة مجانية 14 يوماً دون بطاقة."><link rel="canonical" href="https://ormita.netlify.app/bi-studio.html"><link rel="icon" href="/logo.svg"><meta property="og:title" content="ORMITA BI Studio — من البيانات إلى Dashboard"><meta property="og:description" content="نظّف بياناتك، اربط جداولك، واحصل على Dashboard وتوصيات دون برمجة. تجربة مجانية 14 يوماً دون بطاقة."><meta property="og:url" content="https://ormita.netlify.app/bi-studio.html"><meta property="og:image" content="https://ormita.netlify.app/og.png">
+<title>ORMITA BI Studio — من البيانات إلى Dashboard</title>
 <style>
 :root{--ink:#0f2439;--mut:#5b7186;--acc:#0e7c86;--acc2:#f2a541;--bg:#f4f7f9;--card:#fff;--line:#dbe5ec;--bad:#c0392b;--ok:#137547}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
@@ -272,6 +272,56 @@ details.advanced{margin-top:14px;border-top:1px solid var(--line);padding-top:10
 .netlify-box .warn{margin:14px 0 0;background:#fff7e8;border:1px solid #f0d9a8;color:#6b4a00;border-radius:13px;padding:11px 15px;font-size:14px}
 @media(max-width:900px){.netlify-cols{grid-template-columns:1fr}}
 
+
+/* ===== تسجيل الدخول — تصميم احترافي ===== */
+.auth-shell{display:grid;grid-template-columns:400px 1fr;border-radius:26px;overflow:hidden;border:1px solid #cfe0e8;box-shadow:0 30px 70px rgba(8,31,53,.18);background:#fff}
+.auth-side{position:relative;background:linear-gradient(160deg,#071a2e 0%,#0b2a44 45%,#0e7c86 115%);color:#fff;padding:38px 34px;overflow:hidden}
+.auth-side:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.35),transparent 65%);top:-120px;inset-inline-end:-110px}
+.auth-side:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(242,165,65,.28),transparent 65%);bottom:-110px;inset-inline-start:-90px}
+.auth-side>*{position:relative;z-index:1}
+.auth-logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:19px;letter-spacing:.2px}
+.auth-logo .mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#f2a541,#ffd98a);color:#0b2a44;box-shadow:0 10px 24px rgba(242,165,65,.4)}
+.auth-side h3{font-size:29px;line-height:1.45;margin:30px 0 10px;font-weight:900}
+.auth-side h3 em{font-style:normal;color:#ffd98a}
+.auth-side .lead{color:rgba(255,255,255,.86);line-height:1.95;margin:0 0 24px;font-size:15px}
+.auth-points{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.auth-points li{display:flex;gap:12px;align-items:flex-start;line-height:1.75;font-size:14.5px;color:rgba(255,255,255,.94)}
+.auth-points .ic{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:#7ef0dd}
+.auth-points b{display:block;font-size:15px}
+.auth-points span{color:rgba(255,255,255,.75);font-size:13px}
+.auth-trial{margin-top:28px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:16px;padding:15px 17px;line-height:1.8;font-size:14px;backdrop-filter:blur(4px)}
+.auth-trial b{color:#ffd98a}
+.auth-main{padding:36px 40px 30px;background:linear-gradient(180deg,#fff,#f7fbfc)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#e8f1f4;border:1px solid var(--line);border-radius:999px;padding:5px;gap:5px;margin-bottom:26px}
+.auth-tabs button{background:transparent;color:var(--mut);border-radius:999px;padding:12px;font-weight:900;font-size:15.5px;transition:.18s}
+.auth-tabs button.on{background:linear-gradient(135deg,#0b2a44,#0e7c86);color:#fff;box-shadow:0 8px 20px rgba(11,42,68,.28)}
+.auth-panel h3{margin:0 0 6px;font-size:24px;font-weight:900}
+.auth-panel .sub{color:var(--mut);line-height:1.85;margin:0 0 20px;font-size:14.5px}
+.auth-field{margin-bottom:15px}
+.auth-field label{display:block;font-weight:800;font-size:14px;margin-bottom:7px}
+.auth-input{position:relative}
+.auth-input .fic{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:14px;color:#8aa3b5;display:grid;place-items:center;pointer-events:none}
+.auth-input input{width:100%;padding:14px 46px 14px 46px;border:1.5px solid #d5e2ea;border-radius:14px;font:inherit;font-size:15.5px;background:#fff;transition:border-color .16s,box-shadow .16s}
+.auth-input input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(14,124,134,.14)}
+.auth-input input::placeholder{color:#a7bccb}
+.auth-eye{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:8px;width:36px;height:36px;border-radius:10px;background:transparent;color:#8aa3b5;display:grid;place-items:center;padding:0}
+.auth-eye:hover{background:#eef4f6;color:var(--acc);filter:none}
+.auth-submit{width:100%;border:0;cursor:pointer;border-radius:15px;padding:16px;font:inherit;font-weight:900;font-size:17px;color:#fff;background:linear-gradient(135deg,#0b2a44,#0e7c86 70%,#15919b);box-shadow:0 16px 34px rgba(11,42,68,.3);transition:transform .16s,filter .16s;margin-top:6px}
+.auth-submit:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.auth-submit.gold{background:linear-gradient(135deg,#d98a1f,#f2a541 60%,#ffc65c);color:#231300;box-shadow:0 16px 34px rgba(217,138,31,.35)}
+.auth-note{color:var(--mut);font-size:13px;line-height:1.85;margin:14px 0 0}
+.auth-note b{color:var(--ink)}
+.auth-trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.auth-trust span{flex:1;min-width:150px;text-align:center;background:#eef7f8;border:1px solid #cfe6e8;color:#0b5560;border-radius:12px;padding:9px 10px;font-size:13px;font-weight:800;line-height:1.6}
+#acctOut .acct-msg{margin-top:16px;text-align:center;font-size:15px}
+#acctOut .acct-msg:empty{margin:0}
+.acct-box{box-shadow:0 10px 28px rgba(15,36,57,.07);background:linear-gradient(180deg,#fff,#f7fbfc)}
+.acct-box input:focus,.acct-box select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(14,124,134,.13)}
+.acct-row{border-radius:18px;padding:16px 20px;box-shadow:0 10px 28px rgba(15,36,57,.07);background:linear-gradient(135deg,#0b2a44,#0e7c86);color:#fff;border:0}
+.acct-row small{color:rgba(255,255,255,.82)}
+@media(max-width:900px){.auth-shell{grid-template-columns:1fr}.auth-side{padding:28px 24px}.auth-side h3{font-size:24px;margin-top:20px}.auth-points{grid-template-columns:1fr}.auth-main{padding:26px 20px 22px}}
+@media(prefers-reduced-motion:reduce){.auth-submit,.auth-tabs button{transition:none}.auth-submit:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -293,21 +343,50 @@ details.advanced{margin-top:14px;border-top:1px solid var(--line);padding-top:10
 <div class="stage-head"><div class="stage-num">👤</div><div><h2>حسابك ومشاريعك وفريقك</h2><p>سجّل دخولك لحفظ مشاريعك على جهازك والاحتفاظ بسرية بياناتك — مشفّرة برمزك، مع معرفة باقتك وحدودها ومقاعد فريقك. الخروج يقفل كل شيء فوراً.</p></div></div>
 <section class="card">
 <div id="acctOut">
-<div class="acct-grid">
-<div class="acct-box"><h3>إنشاء حساب على هذا الجهاز</h3>
-<p class="hint">حساب واحد للمنشأة: مالكه هو من يدفع الاشتراك، وبقية الفريق يدخلون بمقاعد من باقته.</p>
-<label>اسمك</label><input id="acName" autocomplete="name" placeholder="مثال: أحمد محمد">
-<label>بريدك الإلكتروني</label><input id="acEmail" type="email" autocomplete="email" dir="ltr" placeholder="name@company.com">
-<label>اسم المنشأة (اختياري)</label><input id="acOrg" placeholder="مثال: متجر النور">
-<label>رمز دخول من 6 أرقام أو أكثر</label><input id="acPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••••">
-<button class="acct-btn" onclick="acctCreate()">إنشاء الحساب وبدء التجربة</button>
-<p class="hint">رمزك لا يُحفظ ولا يُرسل لأي مكان؛ به تُشفَّر مشاريعك على جهازك. إن نسيته لا يمكن فتح المشاريع المحفوظة، فاحفظه جيداً واحتفظ أيضاً بملف مشروعك.</p></div>
-<div class="acct-box"><h3>تسجيل الدخول</h3>
-<label>بريدك الإلكتروني</label><input id="liEmail" type="email" autocomplete="email" dir="ltr" placeholder="name@company.com">
-<label>رمز الدخول</label><input id="liPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
-<button class="acct-btn" onclick="acctLogin()">دخول</button>
-<p class="hint">بعد 30 دقيقة دون استخدام تُقفل الجلسة تلقائياً، وعند الضغط على «خروج» تُمسح البيانات المعروضة من الشاشة فوراً.</p>
-<p class="hint"><b>بصدق:</b> هذا الحساب يعمل على هذا الجهاز والمتصفح فقط. الدخول من أجهزة متعددة، واستعادة الرمز بالبريد، والدعوات الحقيقية للفريق — كلها تحتاج خادم ORMITA. الدفع والاشتراك عبر Gumroad ومفتاح التفعيل يعملان دون خادم، وهي الخطوة التالية عند الإطلاق المدفوع. بياناتك التحليلية تبقى في متصفحك في الحالتين.</p></div>
+<div class="auth-shell">
+<div class="auth-side">
+<div class="auth-logo"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>ORMITA BI Studio</div>
+<h3>بياناتك تبقى <em>سرية على جهازك</em>، وقراراتك أوضح.</h3>
+<p class="lead">حساب منشأتك يحفظ مشاريعك مشفّرة برمزك داخل متصفحك، ويعرف باقتك ومقاعد فريقك — دون رفع بياناتك التحليلية إلى أي خادم.</p>
+<ul class="auth-points">
+<li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>تشفير برمزك أنت</b><span>الرمز لا يُحفظ ولا يُرسل لأي مكان، والخروج يقفل كل شيء فوراً.</span></div></li>
+<li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span><div><b>مشاريعك محفوظة</b><span>افتح مشروعك وأكمل من حيث توقفت، وحدّث بياناته متى شئت.</span></div></li>
+<li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5 6.5-5s5.9 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.7 2.7 2.2 3 4.6"/></svg></span><div><b>حساب واحد للمنشأة</b><span>المالك يدفع مرة واحدة، والفريق يدخل بمقاعد من باقته.</span></div></li>
+</ul>
+<div class="auth-trial"><b>تجربة مجانية 14 يوماً</b> — دون بطاقة ائتمان، ودون التزام. بياناتك تبقى قابلة للتصدير دائماً.</div>
+</div>
+<div class="auth-main">
+<div class="auth-tabs" role="tablist" aria-label="الدخول أو إنشاء حساب">
+<button type="button" id="tabLogin" class="on" role="tab" aria-selected="true" onclick="authTab('login')">تسجيل الدخول</button>
+<button type="button" id="tabCreate" role="tab" aria-selected="false" onclick="authTab('create')">إنشاء حساب جديد</button>
+</div>
+<div class="auth-panel" id="panelLogin">
+<h3>مرحباً بعودتك</h3>
+<p class="sub">سجّل دخولك لفتح مشاريعك المحفوظة على هذا الجهاز ومتابعة عملك.</p>
+<div class="auth-field"><label for="liEmail">بريدك الإلكتروني</label>
+<div class="auth-input"><span class="fic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span><input id="liEmail" type="email" autocomplete="email" dir="ltr" placeholder="name@company.com" onkeydown="if(event.key==='Enter')acctLogin()"></div></div>
+<div class="auth-field"><label for="liPin">رمز الدخول</label>
+<div class="auth-input"><span class="fic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><input id="liPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••" onkeydown="if(event.key==='Enter')acctLogin()"><button type="button" class="auth-eye" aria-label="إظهار أو إخفاء الرمز" onclick="authEye('liPin')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<button class="auth-submit" onclick="acctLogin()">دخول إلى حسابي</button>
+<p class="auth-note">بعد 30 دقيقة دون استخدام تُقفل الجلسة تلقائياً، وعند الضغط على «خروج» تُمسح البيانات المعروضة من الشاشة فوراً.</p>
+<p class="auth-note"><b>بصدق:</b> هذا الحساب يعمل على هذا الجهاز والمتصفح فقط. الدخول من أجهزة متعددة واستعادة الرمز بالبريد تحتاج خادم ORMITA لاحقاً، بينما الدفع والاشتراك عبر Gumroad ومفتاح التفعيل يعملان الآن دون خادم.</p>
+</div>
+<div class="auth-panel" id="panelCreate" hidden>
+<h3>ابدأ تجربتك المجانية</h3>
+<p class="sub">أنشئ حساب منشأتك على هذا الجهاز في أقل من دقيقة، وجرّب 14 يوماً دون بطاقة.</p>
+<div class="auth-field"><label for="acName">اسمك</label>
+<div class="auth-input"><span class="fic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><input id="acName" autocomplete="name" placeholder="مثال: أحمد محمد"></div></div>
+<div class="auth-field"><label for="acEmail">بريدك الإلكتروني</label>
+<div class="auth-input"><span class="fic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span><input id="acEmail" type="email" autocomplete="email" dir="ltr" placeholder="name@company.com"></div></div>
+<div class="auth-field"><label for="acOrg">اسم المنشأة (اختياري)</label>
+<div class="auth-input"><span class="fic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2"/></svg></span><input id="acOrg" placeholder="مثال: متجر النور"></div></div>
+<div class="auth-field"><label for="acPin">رمز دخول من 6 أرقام أو أكثر</label>
+<div class="auth-input"><span class="fic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><input id="acPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••••" onkeydown="if(event.key==='Enter')acctCreate()"><button type="button" class="auth-eye" aria-label="إظهار أو إخفاء الرمز" onclick="authEye('acPin')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<button class="auth-submit gold" onclick="acctCreate()">إنشاء الحساب وبدء التجربة المجانية</button>
+<p class="auth-note">رمزك لا يُحفظ ولا يُرسل لأي مكان؛ به تُشفَّر مشاريعك على جهازك. إن نسيته لا يمكن فتح المشاريع المحفوظة، فاحفظه جيداً واحتفظ أيضاً بملف مشروعك.</p>
+</div>
+<div class="auth-trust"><span>🔒 بياناتك لا تُرفع</span><span>تشفير على جهازك</span><span>إلغاء في أي وقت</span></div>
+</div>
 </div>
 <div class="acct-msg" id="acctMsgOut" role="status"></div>
 </div>
@@ -2019,6 +2098,14 @@ const PLANS={trial:{name:"التجربة المجانية",seats:1,sources:2,row
 basic:{name:"الأساسية",seats:1,sources:5,rows:50000,projects:5,ai:100},
 pro:{name:"الاحترافية",seats:3,sources:99,rows:250000,projects:999,ai:500},
 business:{name:"الأعمال",seats:10,sources:99,rows:1000000,projects:999,ai:2000}};
+
+function authTab(w){var login=w==="login";
+document.getElementById("panelLogin").hidden=!login;
+document.getElementById("panelCreate").hidden=login;
+var tl=document.getElementById("tabLogin"),tc=document.getElementById("tabCreate");
+tl.classList.toggle("on",login);tc.classList.toggle("on",!login);
+tl.setAttribute("aria-selected",login);tc.setAttribute("aria-selected",!login);}
+function authEye(id){var i=document.getElementById(id);i.type=i.type==="password"?"text":"password";i.focus();}
 const ACCT_KEY="ormita-bi-accounts-v1";
 let acct=null,acctKey=null,acctVault=null,idleTimer=null;
 const acctStore=()=>{try{return JSON.parse(localStorage.getItem(ACCT_KEY)||"{}")}catch(e){return{}}};
