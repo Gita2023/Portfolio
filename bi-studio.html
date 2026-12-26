@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORMITA BI Studio — من البيانات إلى Dashboard</title>
+<meta name="description" content="ORMITA BI Studio: نظّف بياناتك من مصادر متعددة، اربط جداولك، واحصل على Dashboard وتوصيات دون برمجة — بياناتك في متصفحك. تجربة مجانية 14 يوماً دون بطاقة."><link rel="canonical" href="https://ormita.netlify.app/bi-studio.html"><link rel="icon" href="/logo.svg"><meta property="og:title" content="ORMITA BI Studio — من البيانات إلى Dashboard"><meta property="og:description" content="نظّف بياناتك، اربط جداولك، واحصل على Dashboard وتوصيات دون برمجة. تجربة مجانية 14 يوماً دون بطاقة."><meta property="og:url" content="https://ormita.netlify.app/bi-studio.html"><meta property="og:image" content="https://ormita.netlify.app/og.png">
+<style>
+:root{--ink:#0f2439;--mut:#5b7186;--acc:#0e7c86;--acc2:#f2a541;--bg:#f4f7f9;--card:#fff;--line:#dbe5ec;--bad:#c0392b;--ok:#137547}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#0b2a44,#0e7c86);color:#fff;padding:28px 20px}
+header h1{margin:0 0 6px;font-size:28px}header p{margin:0;opacity:.92;max-width:820px;line-height:1.8}
+main{max-width:1180px;margin:auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(15,36,57,.05)}
+.card h2{margin:0 0 4px;font-size:20px}.hint{color:var(--mut);margin:0 0 12px;line-height:1.8}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;font-size:14px}
+button.alt{background:#e8f1f4;color:var(--ink)}button.warn{background:#fdecea;color:var(--bad)}
+button:hover{filter:brightness(1.07)}
+textarea,input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:80px;direction:ltr;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row button{flex:0 0 auto}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}
+th{background:#eef4f7}.scroll{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:10px}
+.src{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f2f8f9;border:1px solid var(--line);border-radius:9px;padding:8px 12px;margin:6px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:linear-gradient(135deg,#0b2a44,#0e7c86);color:#fff;border-radius:12px;padding:16px}
+.kpi b{font-size:26px;display:block}.kpi span{opacity:.85}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0}.bar label{width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .track{flex:1;background:#e8f1f4;border-radius:6px;height:22px}.bar .fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:6px}
+pre{background:#0b2a44;color:#d7f3f5;padding:14px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;font-size:13px}
+.badge{display:inline-block;background:#fff3df;color:#8a5a00;border-radius:20px;padding:2px 10px;font-size:12px}
+.note{background:#fff8ec;border:1px solid #f0dcb8;border-radius:10px;padding:12px;line-height:1.9}
+.ok{color:var(--ok);font-weight:600}.err{color:var(--bad);font-weight:600}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+
+.rel{display:flex;gap:10px;align-items:center;background:#f2f8f9;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:6px 0;flex-wrap:wrap}
+.rel input{width:auto}
+.ana{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ana .box{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfdfd}
+.ana h3{margin:0 0 8px}.ana ul{margin:0;padding-inline-start:18px;line-height:2}
+.rec{background:#eef8f1;border:1px solid #bfe3cd;border-radius:10px;padding:12px;line-height:2}
+.schema{font-family:monospace;direction:ltr;text-align:left;background:#0b2a44;color:#d7f3f5;border-radius:10px;padding:14px;white-space:pre;overflow:auto}
+footer{color:var(--mut);text-align:center;padding:20px;line-height:1.8}
+
+/* ===== ترتيب المراحل والتنقل ===== */
+.stage-nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.stage-nav .inner{max-width:1180px;margin:auto;display:flex;gap:8px;padding:10px 18px;overflow-x:auto}
+.stage-nav a{flex:1;min-width:180px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.stage-nav a b{display:block}.stage-nav a span{color:var(--mut);font-size:13px}
+.stage-nav a:hover{border-color:var(--acc);box-shadow:0 4px 14px rgba(14,124,134,.12)}
+.stage{scroll-margin-top:92px;margin:28px 0 8px}
+.stage-head{display:flex;gap:14px;align-items:flex-start;margin:0 2px 14px}
+.stage-num{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0b2a44,#0e7c86);color:#fff;font-size:22px;font-weight:800}
+.stage-head h2{margin:0;font-size:25px}.stage-head p{margin:4px 0 0;color:var(--mut);line-height:1.8}
+.subhead{font-size:18px;margin:4px 0 10px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.flow span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px}
+/* ===== Dashboard ===== */
+.db-shell{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#f7fafc}
+.db-hero{background:linear-gradient(135deg,#081f35,#0e7c86 68%,#15919b);color:#fff;padding:24px}
+.db-hero h3{margin:0;font-size:27px}.db-hero p{margin:7px 0 0;opacity:.9;line-height:1.8}
+.db-body{padding:18px}.db-controls{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.db-controls h4,.db-panel h4{margin:0 0 12px;font-size:17px}
+.db-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.db-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:12px}
+.db-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.db-actions button{flex:0 0 auto}
+.db-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.db-kpi{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;padding:16px;box-shadow:0 3px 12px rgba(15,36,57,.05)}
+.db-kpi span{color:var(--mut);font-size:13px}.db-kpi b{display:block;font-size:27px;margin:5px 0}.db-kpi small{color:var(--mut);line-height:1.6}
+.db-kpi .up{color:var(--ok);font-weight:700}.db-kpi .down{color:var(--bad);font-weight:700}
+.db-panels{display:grid;grid-template-columns:2fr 1fr;gap:14px}.db-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.db-panel.wide{grid-column:span 1}.db-note{color:var(--mut);line-height:1.8;font-size:13px}
+.db-rec{margin:0;padding-inline-start:19px;line-height:2}.db-empty{padding:28px;text-align:center;color:var(--mut)}
+.db-shell.dark{background:#0b1d2d;color:#e8f2f6}.db-shell.dark .db-controls,.db-shell.dark .db-panel,.db-shell.dark .db-kpi{background:#102a40;color:#e8f2f6;border-color:#24465f}
+.db-shell.dark .db-note,.db-shell.dark .db-kpi span,.db-shell.dark .db-kpi small{color:#b7cbd8}
+.db-shell.dark input,.db-shell.dark select{background:#0b1d2d;color:#fff;border-color:#31566f}
+.db-shell.dark th{background:#173653}.db-shell.dark td,.db-shell.dark th{border-color:#24465f}
+svg.db-chart{width:100%;height:auto;display:block;direction:ltr}.db-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+
+.wizard{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.wiz{border:2px solid var(--line);background:#fff;border-radius:14px;padding:16px;text-align:right;color:var(--ink);cursor:pointer}
+.wiz b{display:block;font-size:17px;margin-bottom:6px}.wiz span{color:var(--mut);line-height:1.7;font-size:13px}
+.wiz.on{border-color:var(--acc);background:#eef8f9;box-shadow:0 4px 14px rgba(14,124,134,.14)}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fbfdfd}
+.steps{margin:0 0 14px;padding:0;list-style:none;counter-reset:st}
+.steps li{counter-increment:st;display:flex;gap:10px;margin:10px 0;line-height:1.9}
+.steps li::before{content:counter(st,arabic-indic);flex:0 0 30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800}
+.example{background:#fff8ec;border:1px dashed #e5c07b;border-radius:10px;padding:10px 12px;line-height:1.9;margin:12px 0}
+.bigbtn{font-size:16px;padding:12px 20px}
+details.advanced{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:820px){.db-panels{grid-template-columns:1fr}.db-kpis{grid-template-columns:repeat(2,1fr)}.db-kpi b{font-size:21px}.db-body{padding:12px}.stage-head h2{font-size:22px}.db-hero h3{font-size:23px}main{padding:12px}.card{padding:14px}header{padding:22px 16px}.stage-nav a{min-width:0;padding:9px 8px}.stage-nav a span{display:none}.stage-nav .inner{padding:8px 10px;gap:6px}}
+
+/* ===== Dashboard احترافي: تنبيهات وحفظ ومظاهر ===== */
+.db-hero{position:relative;overflow:hidden}
+.db-hero:after{content:"";position:absolute;inset:auto -80px -120px auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(242,165,65,.45),transparent 68%)}
+.db-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}
+.db-badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 11px;font-size:13px}
+.db-insight{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.db-insight>div{border-radius:14px;padding:16px;background:linear-gradient(135deg,#fff8ec,#fff);border:1px solid #f0dcb8}
+.db-insight b{font-size:19px;display:block;margin-bottom:5px}.db-insight p{margin:0;color:var(--mut);line-height:1.8}
+.db-alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:14px}
+.db-alert{border-radius:14px;padding:15px;border:1px solid var(--line);background:#fff;border-inline-start:6px solid var(--acc)}
+.db-alert.high{border-inline-start-color:#c0392b;background:#fff5f3}.db-alert.med{border-inline-start-color:#f2a541;background:#fffaf0}.db-alert.good{border-inline-start-color:#137547;background:#f2fbf5}
+.db-alert b{display:block;margin-bottom:6px}.db-alert p{margin:0;line-height:1.85;color:#33475b}.db-alert small{display:block;margin-top:8px;color:var(--mut);line-height:1.7}
+.db-kpi{transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
+.db-kpi:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,36,57,.12)}
+.db-kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--kpi,#0e7c86)}
+.db-save{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.db-save h4{margin:0 0 6px}.db-save .db-note{margin:0 0 10px}
+.db-save-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px}
+.db-save-grid button{width:100%;padding:11px 9px}
+.db-focus{border:2px solid var(--acc);background:#eef8f9;border-radius:14px;padding:15px;margin-bottom:14px;line-height:1.9}
+.db-shell.sunset{background:#fff7ef}.db-shell.sunset .db-hero{background:linear-gradient(135deg,#5b2333,#c75146 55%,#f2a541)}
+.db-shell.forest{background:#f2f8f3}.db-shell.forest .db-hero{background:linear-gradient(135deg,#123524,#137547 60%,#5aa469)}
+.db-shell.midnight{background:#070d18;color:#e8f2f6}.db-shell.midnight .db-hero{background:linear-gradient(135deg,#050914,#172554 60%,#0e7490)}
+.db-shell.midnight .db-controls,.db-shell.midnight .db-panel,.db-shell.midnight .db-kpi,.db-shell.midnight .db-alert{background:#0f1c2e;color:#e8f2f6;border-color:#263d55}
+.db-shell.midnight .db-note,.db-shell.midnight .db-kpi span,.db-shell.midnight .db-kpi small,.db-shell.midnight .db-alert p{color:#b7cbd8}
+.db-shell.midnight input,.db-shell.midnight select{background:#0b1626;color:#fff;border-color:#31566f}
+.db-shell:fullscreen{overflow:auto;background:var(--bg)}
+.clickable{cursor:pointer}.clickable:hover{opacity:.82}
+@media(max-width:820px){.db-insight{grid-template-columns:1fr}}
+@media print{.db-save{display:none!important}.db-alert,.db-kpi,.db-insight>div{break-inside:avoid}}
+@media print{body{background:#fff}header,.stage-nav,#stage1,#stage2,#subscribe,footer,.db-controls,.db-actions{display:none!important}main{max-width:none;padding:0}.stage-head{display:none}.card{border:0;box-shadow:none;padding:0}.db-shell{border:0}}
+
+/* ===== حفظ وتصدير — تصميم أنيق ===== */
+.db-save{margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(180deg,#fbfdfd,#f2f8f9)}
+.db-save-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.db-save-head .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#0b2a44,#0e7c86);color:#fff;flex:0 0 auto}
+.db-save-head h4{margin:0;font-size:18px}
+.db-save-head .priv{margin-inline-start:auto;background:#eef8f1;border:1px solid #bfe3cd;color:#0d5c36;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.db-save .db-note{margin:2px 0 14px}
+.save-group{margin-top:14px}
+.save-group>span{display:block;font-size:12.5px;font-weight:800;letter-spacing:.4px;color:var(--mut);margin-bottom:8px}
+.db-save-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:right;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);cursor:pointer;transition:transform .16s,box-shadow .16s,border-color .16s;font:inherit;width:100%}
+.tile:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 12px 24px rgba(15,36,57,.12);filter:none}
+.tile:focus-visible{outline:3px solid rgba(14,124,134,.4);outline-offset:2px}
+.tile .tic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:7px;background:var(--tbg,#e8f1f4);color:var(--tc,#0e7c86)}
+.tile b{font-size:15px}.tile small{color:var(--mut);font-size:12.5px;line-height:1.6}
+.tile.primary{background:linear-gradient(135deg,#0b2a44,#0e7c86);border-color:transparent;color:#fff}
+.tile.primary small{color:rgba(255,255,255,.82)}.tile.primary .tic{background:rgba(255,255,255,.18);color:#ffd98a}
+.tile.danger .tic{background:#fdecea;color:#c0392b}.tile.danger:hover{border-color:#e5a49c}
+.db-shell.dark .db-save,.db-shell.midnight .db-save{background:rgba(255,255,255,.04)}
+.db-shell.dark .tile,.db-shell.midnight .tile{background:#102a40;color:#e8f2f6;border-color:#24465f}
+.db-shell.dark .tile small,.db-shell.midnight .tile small{color:#b7cbd8}
+.db-shell.dark .tile.primary,.db-shell.midnight .tile.primary{background:linear-gradient(135deg,#0e7c86,#15919b)}
+@media(max-width:900px){.db-save-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.db-save{padding:14px}.tile{padding:12px}}
+
+/* ===== الاشتراك والدفع — تصميم عالمي ===== */
+.pricing-hero{position:relative;overflow:hidden;border-radius:22px;padding:30px 28px;color:#fff;background:linear-gradient(135deg,#081f35,#0b2a44 45%,#0e7c86);margin-bottom:18px}
+.pricing-hero:after{content:"";position:absolute;inset:auto -90px -140px auto;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(242,165,65,.5),transparent 68%)}
+.pricing-hero h3{margin:0 0 8px;font-size:27px;position:relative;z-index:1}
+.pricing-hero p{margin:0;opacity:.92;line-height:1.9;max-width:720px;position:relative;z-index:1}
+.trial-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.trial-chips span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700}
+.billing-toggle{display:flex;justify-content:center;margin:6px 0 20px}
+.billing-toggle .seg{display:inline-flex;background:#e8f1f4;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.billing-toggle button{background:transparent;color:var(--mut);border-radius:999px;padding:9px 22px;font-weight:800;font-size:15px}
+.billing-toggle button.on{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(15,36,57,.14)}
+.billing-toggle .save{color:var(--ok);font-size:12.5px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 20px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:22px;padding:26px 24px;background:#fff;position:relative;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.plan:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(15,36,57,.13)}
+.plan .pic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:#e8f1f4;color:var(--acc);margin-bottom:12px}
+.plan h3{margin:0 0 4px;font-size:21px}.plan .who{color:var(--mut);font-size:13.5px;margin:0 0 16px;line-height:1.7}
+.plan .price{font-size:44px;font-weight:900;line-height:1;color:var(--ink)}
+.plan .price small{font-size:14px;color:var(--mut);font-weight:700}
+.plan .annual{color:var(--mut);margin:8px 0 18px;font-size:13.5px}
+.plan ul{list-style:none;margin:0 0 22px;padding:0;line-height:1.55;flex:1}
+.plan li{display:flex;gap:9px;align-items:flex-start;margin:10px 0;font-size:14.5px}
+.plan li::before{content:"✓";flex:0 0 21px;height:21px;border-radius:50%;background:#eef8f1;color:#137547;display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:1px}
+.plan a.cta{display:block;text-align:center;text-decoration:none;border:2px solid var(--acc);color:var(--acc);background:#fff;border-radius:13px;padding:13px;font-weight:900;font-size:15.5px;transition:.16s}
+.plan a.cta:hover{background:var(--acc);color:#fff}
+.plan.featured{border:0;color:#fff;background:linear-gradient(160deg,#0b2a44,#0e7c86 78%);box-shadow:0 24px 44px rgba(11,42,68,.3)}
+.plan.featured .pic{background:rgba(255,255,255,.16);color:#ffd98a}
+.plan.featured .who,.plan.featured .annual,.plan.featured .price small{color:rgba(255,255,255,.82)}
+.plan.featured .price{color:#fff}
+.plan.featured li::before{background:rgba(255,255,255,.18);color:#ffd98a}
+.plan.featured a.cta{background:linear-gradient(135deg,#f2a541,#e8890c);border-color:transparent;color:#2a1800}
+.plan.featured a.cta:hover{filter:brightness(1.07)}
+.plan .tag{position:absolute;top:-13px;inset-inline-start:22px;background:linear-gradient(135deg,#f2a541,#e8890c);color:#2a1800;font-weight:900;border-radius:999px;padding:4px 14px;font-size:13px;box-shadow:0 6px 14px rgba(232,137,12,.35)}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+.pay-box{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff;line-height:1.9;display:flex;gap:16px;align-items:flex-start}
+.pay-box .pic{width:56px;height:56px;flex:0 0 auto;border-radius:17px;display:grid;place-items:center;background:#e8f1f4;color:var(--acc)}
+.pay-box.pp .pic{background:#eaf1fb}
+.pay-box h3{margin:0 0 6px;font-size:18px}.pay-box p{margin:0;color:#33475b}
+.pay-box .mail{direction:ltr;unicode-bidi:embed;font-weight:900;color:var(--ink)}
+.pay-box a.btn{display:inline-block;margin-top:12px;text-decoration:none;background:linear-gradient(135deg,#0b2a44,#0e7c86);color:#fff;border-radius:12px;padding:11px 20px;font-weight:900}
+.pay-box a.btn:hover{filter:brightness(1.1)}
+.pp-mark{font-style:italic;font-weight:900;font-size:21px;letter-spacing:-.5px}
+.pp-mark .p1{color:#003087}.pp-mark .p2{color:#0079c1}
+.sub-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 6px}
+.sub-step{position:relative;background:#fbfdfd;border:1px solid var(--line);border-radius:18px;padding:20px 16px 16px;line-height:1.85;font-size:14.5px}
+.sub-step .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0b2a44,#0e7c86);color:#fff;font-weight:900;font-size:17px;margin-bottom:10px}
+.sub-step b{display:block;margin-bottom:4px;font-size:15.5px}
+.trust-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.trust-row span{flex:1;min-width:210px;background:#f2f8f9;border:1px solid var(--line);border-radius:14px;padding:12px 15px;line-height:1.8;font-size:14px}
+
+/* Gumroad checkout + license activation */
+.plan .usd{color:var(--mut);font-size:13px;margin:-10px 0 14px;font-weight:700}
+.plan.featured .usd{color:rgba(255,255,255,.85)}
+.plan a.cta{position:relative;overflow:hidden}
+.plan a.cta .lock{margin-inline-end:7px}
+.plan a.cta:focus-visible,.activate-btn:focus-visible,.billing-toggle button:focus-visible{outline:3px solid #f2a541;outline-offset:2px}
+.plan .cta-note{font-size:12.5px;color:var(--mut);text-align:center;margin:10px 0 0;line-height:1.7}
+.plan.featured .cta-note{color:rgba(255,255,255,.85)}
+.checkout-note{display:none;background:#fff7e8;border:1px solid #f0d9a8;color:#6b4a00;border-radius:14px;padding:13px 16px;line-height:1.85;font-size:14px;margin:0 0 18px}
+.checkout-note.show{display:block}
+.activate{position:relative;overflow:hidden;border-radius:24px;padding:30px 28px;margin:22px 0 4px;color:#fff;background:linear-gradient(135deg,#071a2e,#0b2a44 48%,#0e7c86);box-shadow:0 24px 48px rgba(11,42,68,.28)}
+.activate:after{content:"";position:absolute;inset:auto auto -150px -90px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(242,165,65,.45),transparent 68%)}
+.activate h3{margin:0 0 6px;font-size:24px;position:relative;z-index:1}
+.activate p{margin:0 0 18px;opacity:.93;line-height:1.9;max-width:760px;position:relative;z-index:1}
+.activate-grid{display:grid;grid-template-columns:220px 1fr auto;gap:12px;position:relative;z-index:1;align-items:end}
+.activate label{display:block;font-weight:800;font-size:13.5px;margin-bottom:6px;color:#ffd98a}
+.activate select,.activate input{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:13px;padding:14px;font:inherit}
+.activate select option{color:#10283c}
+.activate input::placeholder{color:rgba(255,255,255,.6)}
+.activate input{letter-spacing:1px;text-transform:uppercase}
+.activate-btn{border:0;cursor:pointer;border-radius:13px;padding:15px 26px;font:inherit;font-weight:900;font-size:16px;color:#2a1800;background:linear-gradient(135deg,#f6bc5e,#e8890c);box-shadow:0 12px 26px rgba(232,137,12,.4);transition:.16s;white-space:nowrap}
+.activate-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.activate-btn[disabled]{opacity:.65;cursor:wait;transform:none}
+.activate-msg{position:relative;z-index:1;margin-top:14px;font-weight:800;line-height:1.85;min-height:1.4em}
+.activate-msg.ok{color:#9ff0c3}.activate-msg.err{color:#ffc4c4}
+.activate .where{position:relative;z-index:1;margin-top:6px;font-size:13.5px;opacity:.88;line-height:1.85}
+.plan-status{display:inline-block;background:#eef8f1;border:1px solid #bfe3cd;color:#0d5c36;border-radius:999px;padding:4px 13px;font-weight:900;font-size:13px;margin-top:8px}
+@media(max-width:900px){.activate-grid{grid-template-columns:1fr}.activate{padding:24px 20px}.activate-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.plan,.activate-btn{transition:none}.plan:hover{transform:none}}
+@media(max-width:900px){.plans{grid-template-columns:1fr}.plan.featured{order:-1}.pay-grid{grid-template-columns:1fr}.sub-steps{grid-template-columns:1fr 1fr}.pricing-hero{padding:24px 20px}.pricing-hero h3{font-size:23px}}
+@media(max-width:520px){.sub-steps{grid-template-columns:1fr}}
+/* ===== الحساب والمشاريع والمقاعد ===== */
+.acct-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.acct-box{border:1px solid var(--line);border-radius:20px;padding:22px;background:#fbfdfd;line-height:1.9}
+.acct-box h3{margin:0 0 8px;font-size:18px}
+.acct-box label{display:block;font-weight:800;margin:12px 0 4px;font-size:14px}
+.acct-box input,.acct-box select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;background:#fff}
+.acct-btn{display:inline-block;border:0;cursor:pointer;border-radius:12px;padding:11px 20px;font:inherit;font-weight:900;background:linear-gradient(135deg,#0b2a44,#0e7c86);color:#fff;margin-top:14px}
+.acct-btn.ghost{background:#eef4f6;color:var(--ink);border:1px solid var(--line)}
+.acct-btn.danger{background:#fdf0f0;color:#9b2226;border:1px solid #f0c9c9}
+.acct-btn.small{padding:7px 14px;margin-top:0;font-size:13.5px}
+.acct-msg{margin-top:12px;font-weight:800;color:var(--acc)}
+.acct-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin-top:10px;background:#fff}
+.acct-row small{color:#5a7186;display:block}
+.meter{height:10px;border-radius:99px;background:#e6eef2;overflow:hidden;margin:4px 0 10px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#0e7c86,#f2a541);border-radius:99px}
+.usage{font-size:14px}.usage b{float:left}
+.role-tag{background:#e8f1f4;color:var(--acc);border-radius:99px;padding:2px 12px;font-size:12.5px;font-weight:900}
+@media(max-width:900px){.acct-grid{grid-template-columns:1fr}}
+/* ===== حفظ وتصدير — زر بسهم وقائمة منسدلة ===== */
+.save-menu-wrap{position:relative;margin-top:6px}
+.save-menu-btn{width:100%;display:flex;align-items:center;gap:12px;cursor:pointer;border:0;border-radius:16px;padding:16px 18px;font:inherit;font-weight:900;font-size:16.5px;color:#fff;background:linear-gradient(135deg,#0b2a44,#0e7c86);box-shadow:0 14px 30px rgba(11,42,68,.25);transition:filter .16s,transform .16s;text-align:right}
+.save-menu-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.save-menu-btn:focus-visible{outline:3px solid #f2a541;outline-offset:2px}
+.save-menu-btn .sm-ic{width:40px;height:40px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#ffd98a}
+.save-menu-btn .sm-txt{flex:1;line-height:1.5}
+.save-menu-btn .sm-txt small{display:block;font-weight:700;font-size:12.5px;color:rgba(255,255,255,.82)}
+.save-menu-btn .chev{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);transition:transform .25s}
+.save-menu-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.save-menu{position:absolute;top:calc(100% + 10px);inset-inline:0;z-index:60;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 28px 56px rgba(11,42,68,.28);padding:16px;max-height:min(72vh,640px);overflow:auto;opacity:0;transform:translateY(-8px) scale(.99);pointer-events:none;transition:opacity .2s,transform .2s}
+.save-menu.open{opacity:1;transform:none;pointer-events:auto}
+.save-menu .db-note{margin:0 0 4px}
+.db-shell.dark .save-menu,.db-shell.midnight .save-menu{background:#0f1c2e;border-color:#263d55}
+@media(prefers-reduced-motion:reduce){.save-menu,.save-menu-btn,.save-menu-btn .chev{transition:none}}
+/* ===== ترتيب الحساب على Netlify ===== */
+.netlify-box{margin-top:16px;border:1px solid #bfe3cd;background:linear-gradient(180deg,#f4fbf6,#eef8f9);border-radius:20px;padding:22px;line-height:1.9}
+.netlify-box h3{margin:0 0 6px;font-size:18px}
+.netlify-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.netlify-cols>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.netlify-cols b{display:block;margin-bottom:6px}
+.netlify-cols p{margin:0;color:#33475b;font-size:14px}
+.netlify-box .warn{margin:14px 0 0;background:#fff7e8;border:1px solid #f0d9a8;color:#6b4a00;border-radius:13px;padding:11px 15px;font-size:14px}
+@media(max-width:900px){.netlify-cols{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header>
+<h1>ORMITA BI Studio <span class="badge">من البيانات إلى القرار</span></h1>
+<p>وفّر بياناتك أو مصادرها فقط، وسر في ثلاث مراحل واضحة: جلب وتنظيف، ثم نمذجة وتحليل، ثم Dashboard جاهز للعرض والتصدير. تتدخل في الاختيارات المهمة فقط، وكل الحساب داخل متصفحك.</p>
+<div class="flow"><span>١ جلب وتنظيف</span><span>←</span><span>٢ نمذجة وتحليل</span><span>←</span><span>٣ Dashboard وتوصيات</span></div>
+</header>
+<nav class="stage-nav" aria-label="مراحل العمل"><div class="inner">
+<a href="#account"><b>حسابك</b><span>الدخول والمشاريع والفريق</span></a>
+<a href="#stage1"><b>١) جلب وتنظيف</b><span>المصادر والبيانات النظيفة</span></a>
+<a href="#stage2"><b>٢) نمذجة وتحليل</b><span>العلاقات والمقاييس والتوصيات</span></a>
+<a href="#stage3"><b>٣) Dashboard</b><span>الفلاتر والرسوم والتصدير</span></a>
+<a href="#subscribe"><b>الاشتراك</b><span>الباقات والدفع والتفعيل</span></a>
+</div></nav>
+<main>
+<section class="stage" id="account">
+<div class="stage-head"><div class="stage-num">👤</div><div><h2>حسابك ومشاريعك وفريقك</h2><p>سجّل دخولك لحفظ مشاريعك على هذا الجهاز مشفّرة برمزك، ومعرفة باقتك وحدودها ومقاعد فريقك. الخروج يقفل كل شيء فوراً.</p></div></div>
+<section class="card">
+<div id="acctOut">
+<div class="acct-grid">
+<div class="acct-box"><h3>إنشاء حساب على هذا الجهاز</h3>
+<p class="hint">حساب واحد للمنشأة: مالكه هو من يدفع الاشتراك، وبقية الفريق يدخلون بمقاعد من باقته.</p>
+<label>اسمك</label><input id="acName" autocomplete="name" placeholder="مثال: أحمد محمد">
+<label>بريدك الإلكتروني</label><input id="acEmail" type="email" autocomplete="email" dir="ltr" placeholder="name@company.com">
+<label>اسم المنشأة (اختياري)</label><input id="acOrg" placeholder="مثال: متجر النور">
+<label>رمز دخول من 6 أرقام أو أكثر</label><input id="acPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••••">
+<button class="acct-btn" onclick="acctCreate()">إنشاء الحساب وبدء التجربة</button>
+<p class="hint">رمزك لا يُحفظ ولا يُرسل لأي مكان؛ به تُشفَّر مشاريعك على جهازك. إن نسيته لا يمكن فتح المشاريع المحفوظة، فاحفظه جيداً واحتفظ أيضاً بملف مشروعك.</p></div>
+<div class="acct-box"><h3>تسجيل الدخول</h3>
+<label>بريدك الإلكتروني</label><input id="liEmail" type="email" autocomplete="email" dir="ltr" placeholder="name@company.com">
+<label>رمز الدخول</label><input id="liPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
+<button class="acct-btn" onclick="acctLogin()">دخول</button>
+<p class="hint">بعد 30 دقيقة دون استخدام تُقفل الجلسة تلقائياً، وعند الضغط على «خروج» تُمسح البيانات المعروضة من الشاشة فوراً.</p>
+<p class="hint"><b>بصدق:</b> هذا الحساب يعمل على هذا الجهاز والمتصفح فقط. الدخول من أجهزة متعددة، واستعادة الرمز بالبريد، والدعوات الحقيقية للفريق — كلها تحتاج خادم ORMITA. الدفع والاشتراك عبر Gumroad ومفتاح التفعيل يعملان دون خادم، وهي الخطوة التالية عند الإطلاق المدفوع. بياناتك التحليلية تبقى في متصفحك في الحالتين.</p></div>
+</div>
+<div class="acct-msg" id="acctMsgOut" role="status"></div>
+</div>
+<div id="acctIn" hidden>
+<div class="acct-row"><div><b id="acctWho"></b><small id="acctPlanLine"></small></div>
+<div><button class="acct-btn ghost small" onclick="acctLock()">🔒 قفل</button> <button class="acct-btn danger small" onclick="acctLogout()">خروج</button></div></div>
+<div class="acct-grid" style="margin-top:16px">
+<div class="acct-box"><h3>مشاريعي المحفوظة</h3>
+<label>اسم المشروع الحالي</label><input id="projName" placeholder="مثال: مبيعات الربع الأول">
+<button class="acct-btn" onclick="acctSaveProject()">حفظ المشروع الحالي في حسابي</button>
+<div id="projList"></div>
+<p class="hint">الحفظ هنا داخل حسابك المشفّر على هذا الجهاز. وملف المشروع القابل للتنزيل من قسم الحفظ والتصدير يبقى نسختك الاحتياطية التي تنقلها لأي جهاز.</p></div>
+<div class="acct-box"><h3>باقتي وحدودها</h3><div class="usage" id="usageBox"></div>
+<div id="licStatus"></div>
+<button class="acct-btn" onclick="document.getElementById('activate').scrollIntoView({behavior:'smooth'})">🔑 تفعيل باقة بمفتاح</button>
+<button class="acct-btn ghost" onclick="reverifyLicense(true)">التحقق من اشتراكي</button>
+<p class="hint">الباقة تُفتح بمفتاح التفعيل الذي يصلك من Gumroad بعد الدفع، وتُحفظ في حسابك المشفّر على هذا الجهاز. عند كل دخول تتحقق الأداة من الاشتراك: إن انتهى أو أُلغي وانقضت فترته، تعود الأداة لوضع التجربة وتبقى بياناتك قابلة للتصدير.</p></div>
+<div class="acct-box"><h3>فريقي والمقاعد</h3>
+<p class="hint" id="seatLine"></p>
+<label>بريد عضو الفريق</label><input id="seatEmail" type="email" dir="ltr" placeholder="teammate@company.com">
+<label>دوره</label><select id="seatRole"><option value="admin">مسؤول — يدير الفريق والمشاريع</option>
+<option value="member" selected>عضو — يبني ويعدّل المشاريع</option><option value="viewer">مشاهد — يرى اللوحات فقط</option></select>
+<button class="acct-btn" onclick="acctAddSeat()">إضافة مقعد</button>
+<div id="seatList"></div>
+<p class="hint">كل شخص مقعد واحد من باقتك: الأساسية شخص واحد، الاحترافية 3، الأعمال 10. الدعوة بالبريد وصلاحيات الدخول الفعلية تعمل عند إطلاق خادم الحسابات؛ هنا تُسجَّل المقاعد والأدوار وتُحسب ضد حد باقتك.</p></div>
+<div class="acct-box"><h3>كيف يترتب الاشتراك؟</h3>
+<p>١) مالك الحساب يختار الباقة ويدفع. ٢) تُفعَّل الباقة على حساب منشأته، لا على كل شخص. ٣) يضيف فريقه بالمقاعد: في الأعمال حتى 10 أشخاص بمن فيهم المالك. ٤) كل عضو يرى مشاريع المنشأة حسب دوره. ٥) التجديد شهري أو سنوي، والإلغاء يوقف التجديد ويبقي الوصول حتى نهاية الفترة المدفوعة. ٦) إن انتهى الاشتراك تتحول الأداة لوضع التجربة، وتبقى بياناتك ومشاريعك قابلة للتصدير دائماً — لا احتجاز.</p></div>
+</div>
+<div class="acct-msg" id="acctMsg" role="status"></div>
+</div>
+<div class="netlify-box">
+<h3>كيف يترتب حسابك على Netlify؟</h3>
+<p class="hint" style="margin:0">Netlify يستضيف صفحة الأداة فقط ويعرضها للعميل؛ لا يحفظ حسابه ولا مشاريعه ولا بياناته. الترتيب الحالي بصدق:</p>
+<div class="netlify-cols">
+<div><b>✅ الآن — دون خادم</b><p>حساب المنشأة ومشاريعها وباقتها محفوظة <b>مشفّرة داخل متصفح العميل على جهازه</b> برمز دخوله، والرمز لا يُحفظ ولا يُرسل. الدخول والخروج والقفل التلقائي بعد 30 دقيقة تعمل هنا. الاشتراك والدفع عبر Gumroad، ومفتاح التفعيل يُتحقق منه ويفتح الباقة دون خادم.</p></div>
+<div><b>🔁 جهاز أو متصفح آخر</b><p>الحساب لا ينتقل وحده. العميل ينزّل <b>ملف المشروع</b> من قائمة «حفظ وتصدير»، ثم على الجهاز الجديد ينشئ حساباً، ويفتح ملف المشروع، ويلصق مفتاح Gumroad نفسه فتعود باقته. لذلك ملف المشروع هو النسخة الاحتياطية الأساسية.</p></div>
+<div><b>🖥️ لاحقاً — يحتاج خادماً</b><p>الدخول من أجهزة متعددة بحساب واحد، واستعادة الرمز بالبريد، ودعوات الفريق وصلاحيات مفروضة فعلياً، والمزامنة السحابية، والتحديث التلقائي والتنبيهات المجدولة. عندها يدير الخادم الحساب والاشتراك والمقاعد فقط، وتبقى البيانات التحليلية في متصفح العميل.</p></div>
+</div>
+<p class="warn">⚠️ تنبيه للعميل: مسح بيانات الموقع من المتصفح أو تغيير الجهاز دون تنزيل ملف المشروع يفقد الحساب المحلي ومشاريعه؛ احتفظ دائماً بملف مشروعك ورمزك ومفتاح التفعيل في مكان آمن.</p>
+</div>
+</section>
+</section>
+<section class="stage" id="stage1">
+<div class="stage-head"><div class="stage-num">١</div><div><h2>جلب البيانات وتنظيفها</h2><p>أضف مصدراً أو أكثر، وستنظّف الأداة البيانات تلقائياً وتعرض ما أصلحته قبل أي تحليل.</p></div></div>
+<section class="card">
+<h3 class="subhead">من أين ستأتي ببياناتك؟</h3>
+<p class="hint">اختر الطريقة التي تناسبك. لا تحتاج أي خبرة تقنية، ويمكنك إضافة أكثر من مصدر واحداً بعد الآخر، وستجمع الأداة كل شيء وتنظّفه وحدها.</p>
+<div class="wizard" role="tablist">
+<button class="wiz on" onclick="showPanel('file',this)"><b>📁 عندي ملف</b><span>Excel أو CSV على جهازي أو جوالي</span></button>
+<button class="wiz" onclick="showPanel('paste',this)"><b>📋 سأنسخ وألصق</b><span>جدول مفتوح أمامي الآن</span></button>
+<button class="wiz" onclick="showPanel('sheet',this)"><b>🟢 جدول Google</b><span>بياناتي في Google Sheets</span></button>
+<button class="wiz" onclick="showPanel('link',this)"><b>🔗 رابط من الإنترنت</b><span>أعطاني أحدهم رابطاً للبيانات</span></button>
+<button class="wiz" onclick="showPanel('system',this)"><b>🏢 نظام شركتي</b><span>المبيعات أو المخزون داخل برنامج</span></button>
+<button class="wiz" onclick="showPanel('sample',this)"><b>👀 جرّب أولاً</b><span>أريد أن أرى كيف تعمل</span></button>
+</div>
+
+<div class="panel" id="panel-file">
+<ol class="steps">
+<li>اضغط الزر الكبير بالأسفل.</li>
+<li>اختر ملفك من جهازك. يمكنك اختيار أكثر من ملف مرة واحدة، مثل ملف المبيعات وملف العملاء معاً.</li>
+<li>انتظر ثواني، وستظهر بياناتك نظيفة بالأسفل.</li>
+</ol>
+<div class="example">مثال: عندك ملف «مبيعات يناير.xlsx» وملف «العملاء.xlsx»؟ اخترهما معاً، وستربط الأداة بينهما وحدها.</div>
+<label>اختر ملفاتك</label>
+<input type="file" id="files" multiple accept=".csv,.tsv,.txt,.xlsx,.json">
+</div>
+
+<div class="panel" id="panel-paste" hidden>
+<ol class="steps">
+<li>افتح جدولك في Excel.</li>
+<li>حدّد الجدول كله بالماوس، ثم اضغط Ctrl + C للنسخ.</li>
+<li>ارجع هنا، اضغط داخل المربع، ثم اضغط Ctrl + V للصق.</li>
+<li>اضغط زر «أضف الجدول».</li>
+</ol>
+<textarea id="paste" placeholder="الصق جدولك هنا..."></textarea>
+<button class="bigbtn" style="margin-top:10px" onclick="addPaste()">أضف الجدول</button>
+</div>
+
+<div class="panel" id="panel-sheet" hidden>
+<ol class="steps">
+<li>افتح جدولك في Google Sheets.</li>
+<li>من الأعلى اضغط «مشاركة»، واختر «أي شخص لديه الرابط يمكنه العرض».</li>
+<li>انسخ الرابط والصقه في المربع بالأسفل.</li>
+<li>اضغط زر «اجلب البيانات».</li>
+</ol>
+<div class="example">لا تقلق: الأداة تقرأ الجدول فقط، ولا تغيّر فيه شيئاً. وبعد الانتهاء يمكنك إلغاء المشاركة.</div>
+<input id="sheeturl" dir="ltr" placeholder="الصق رابط جدول Google هنا">
+<button class="bigbtn" style="margin-top:10px" onclick="addSheet()">اجلب البيانات</button>
+</div>
+
+<div class="panel" id="panel-link" hidden>
+<ol class="steps">
+<li>انسخ الرابط الذي أعطاك إياه مسؤول النظام أو الشركة المزوّدة.</li>
+<li>الصقه في المربع بالأسفل.</li>
+<li>إن أعطوك أيضاً «كلمة سر للقراءة»، الصقها في المربع الثاني. إن لم يعطوك، اتركه فارغاً.</li>
+<li>اضغط زر «اجلب البيانات».</li>
+</ol>
+<input id="url" dir="ltr" placeholder="الصق الرابط هنا">
+<label style="display:block;margin-top:10px">كلمة سر القراءة (فقط إن أعطوك واحدة)</label>
+<input id="apikey" dir="ltr" type="password" placeholder="اتركها فارغة إن لم توجد">
+<button class="bigbtn" style="margin-top:10px" onclick="addUrl()">اجلب البيانات</button>
+</div>
+
+<div class="panel" id="panel-system" hidden>
+<p class="hint">بيانات نظام شركتك محمية، ولا تستطيع أي صفحة إنترنت الدخول إليها مباشرة، وهذا لحمايتك. أمامك ثلاث طرق سهلة، اختر أبسطها:</p>
+<ol class="steps">
+<li><b>الأسهل:</b> من داخل نظامك، ابحث عن زر «تصدير» أو «تنزيل Excel»، نزّل الملف، ثم ارجع واختر «عندي ملف» بالأعلى.</li>
+<li><b>إن كان عندك مسؤول تقنية:</b> اطلب منه رابط قراءة للبيانات، ثم الصقه في «رابط من الإنترنت» بالأعلى.</li>
+<li><b>إن أردت تحديثاً تلقائياً كل يوم:</b> هذه خدمة نجهّزها لك في ORMITA، لأنها تحتاج إعداداً آمناً مرة واحدة.</li>
+</ol>
+<div class="example">⚠️ تنبيه مهم: لا تكتب كلمة مرور نظام شركتك في أي صفحة إنترنت أبداً، ولا حتى هنا.</div>
+</div>
+
+<div class="panel" id="panel-sample" hidden>
+<p class="hint">سنضيف لك بيانات تجريبية جاهزة: طلبات وعملاء ومنتجات، لترى التنظيف والربط والتحليل واللوحة تعمل أمامك. بعدها احذفها وأضف بياناتك الحقيقية.</p>
+<button class="bigbtn" onclick="addSample()">جرّب بالبيانات التجريبية</button>
+</div>
+
+<p id="status" class="hint" style="margin-top:12px" role="status"></p>
+<div id="sources"></div>
+</section>
+
+<section class="card">
+<h3 class="subhead">التنظيف التلقائي</h3>
+<p class="hint">يعمل وحده عند إضافة أي مصدر، دون أن تختار شيئاً: تشذيب المسافات، إزالة الصفوف والأعمدة الفارغة، إزالة المكرر، توحيد الأرقام العربية، تحويل الأرقام والعملات والنسب والتواريخ إلى أنواع صحيحة، توحيد الجوال والمدينة السعودية عند التعرف على العمود، وتسمية الأعمدة المكررة أو الفارغة.</p>
+<div id="report"></div>
+<div class="row" style="margin-top:12px">
+<button onclick="downloadCSV()">تنزيل الجدول النظيف CSV</button>
+<button class="alt" onclick="showM()">عرض كود Power Query (M)</button>
+</div>
+<pre id="mcode" hidden></pre>
+</section>
+
+<section class="card">
+<h3 class="subhead">المعاينة وملف الأعمدة</h3>
+<div class="scroll"><table id="preview"></table></div>
+<div class="scroll" style="margin-top:12px"><table id="profile"></table></div>
+</section>
+
+
+
+</section>
+<section class="stage" id="stage2">
+<div class="stage-head"><div class="stage-num">٢</div><div><h2>النمذجة والتحليل</h2><p>تربط الأداة الجداول وتبني المقاييس وتجري التحليلات الأربعة، وأنت تعتمد العلاقات وتعدّل الاختيارات.</p></div></div>
+<section class="card">
+<h3 class="subhead">النمذجة والربط بين الجداول</h3>
+<p class="hint">الأداة تقترح العلاقات تلقائياً من أسماء الأعمدة وتطابق القيم، وتحدد جدول الحقائق والأبعاد وبناء Star Schema. دورك: اعتماد كل علاقة أو إلغاؤها، أو إضافة علاقة يدوياً. العلاقات المعتمدة تدمج الأبعاد في جدول التحليل فوراً.</p>
+<div id="modelTables"></div>
+<h3>العلاقات المقترحة</h3>
+<div id="relations"></div>
+<details><summary>إضافة علاقة يدوياً</summary>
+<div class="grid" style="margin-top:10px">
+<div><label>من جدول</label><select id="relFromT"></select></div>
+<div><label>عمود الربط</label><select id="relFromC"></select></div>
+<div><label>إلى جدول</label><select id="relToT"></select></div>
+<div><label>عمود الربط</label><select id="relToC"></select></div>
+</div>
+<button style="margin-top:10px" onclick="addManualRelation()">أضف العلاقة واعتمدها</button>
+</details>
+<h3>النموذج النجمي Star Schema</h3>
+<div class="schema" id="schema"></div>
+<h3>ماذا تريد أن تعرف من بياناتك؟</h3>
+<p class="hint">المقاييس والمعادلات تعمل تلقائياً، لا تحتاج أن تعرفها. اكتب طلبك بلغة عادية، وستعرض الأداة فهمها والمعادلة والنتيجة التجريبية أولاً، ولن تطبق شيئاً في التحليل وDashboard إلا بعد تأكيدك. لأن الرقم قد يبني قراراً ومالاً، لا تطبيق صامتاً.</p>
+<label>اكتب طلبك هنا</label>
+<textarea id="intentText" rows="3" oninput="invalidateAiPreview()" placeholder="مثال: أريد معرفة هامش الربح حسب المدينة، وأي مدينة مبيعاتها الأعلى"></textarea>
+<div class="row" style="margin-top:10px">
+<button onclick="applyIntent()">افهم طلبي واعرضه للتأكيد</button>
+<button class="alt" onclick="intentExample(this)">مثال: متوسط المبيعات حسب المنتج</button>
+<button class="alt" onclick="intentExample(this)">مثال: عدد العملاء المميزين حسب المدينة</button>
+<button class="alt" onclick="intentExample(this)">مثال: نسبة التكلفة إلى المبيعات</button>
+</div>
+<div id="intentOut" style="margin-top:12px"></div>
+<div style="margin-top:14px">
+<p class="hint">لم تفهم الأداة طلبك محلياً؟ يمكنك سؤال الذكاء الاصطناعي بخصوصية عالية جداً: يُرسل <b>سؤالك وأسماء الأعمدة وأنواعها فقط</b> — لا صفوف بياناتك ولا قيمها ولا عددها. قبل كل إرسال سترى معاينة حرفية لما سيُرسل، ولن يُرسل شيء إلا بموافقتك الصريحة في كل مرة.</p>
+<button class="alt" onclick="askAiPreview()">اسأل الذكاء الاصطناعي (بموافقتي ومعاينة أولاً)</button>
+<div id="aiOut" style="margin-top:12px"></div>
+</div>
+<details style="margin-top:14px"><summary>للمتقدمين فقط: إضافة مقياس يدوياً</summary>
+<div class="grid" style="margin-top:10px">
+<div><label>اسم المقياس</label><input id="mName" placeholder="مثال: هامش الربح"></div>
+<div><label>النوع</label><select id="mType"><option value="sum">SUM مجموع</option><option value="avg">AVERAGE متوسط</option><option value="count">COUNTROWS عدد الصفوف</option><option value="distinct">DISTINCTCOUNT قيم مميزة</option><option value="ratio">DIVIDE نسبة عمود/عمود</option><option value="margin">هامش (أ-ب)/أ</option></select></div>
+<div><label>العمود الأول</label><select id="mCol1"></select></div>
+<div><label>العمود الثاني (للنسبة/الهامش)</label><select id="mCol2"></select></div>
+</div>
+<button style="margin-top:10px" onclick="addMeasure()">أضف المقياس واحسبه</button>
+</details>
+<h4>المقاييس التلقائية والمولّدة من طلبك</h4>
+<div id="measures" style="margin-top:12px"></div>
+<pre id="measureDax" hidden></pre>
+</section>
+
+<section class="card">
+<h3 class="subhead">التحليل الرباعي والتوصيات — تلقائياً</h3>
+<p class="hint">اختر البُعد والمقياس وعمود التاريخ إن وجد، أو اترك اختيار الأداة. تحصل على: وصفي (ماذا حدث؟)، تشخيصي (لماذا؟)، تنبؤي (ماذا سيحدث؟)، توصيفي (ماذا نفعل؟) مع إحصاء كامل.</p>
+<div class="grid">
+<div><label>البُعد</label><select id="aDim"></select></div>
+<div><label>المقياس</label><select id="aMeasure"></select></div>
+<div><label>عمود التاريخ</label><select id="aDate"></select></div>
+</div>
+<div class="row" style="margin-top:12px">
+<button onclick="runAnalysis()">حلّل الآن وأعطني التوصيات</button>
+<button class="alt" onclick="downloadReport()">تنزيل التقرير</button>
+</div>
+<div id="statsOut" style="margin-top:14px"></div>
+<div class="ana" id="analysisOut" style="margin-top:14px"></div>
+<div id="recOut" style="margin-top:14px"></div>
+</section>
+
+</section>
+<section class="stage" id="stage3">
+<div class="stage-head"><div class="stage-num">٣</div><div><h2>Dashboard جاهز للقرار</h2><p>يُبنى تلقائياً من النموذج والتحليل في المرحلة الثانية. غيّر العنوان والبُعد والمقياس والفلاتر ونوع الرسم، وستتحدث المؤشرات والرسوم والتوصيات فوراً.</p></div></div>
+<section class="card">
+<div class="db-shell" id="dbShell">
+  <div class="db-hero"><h3 id="dbTitleOut">لوحة مؤشرات الأداء</h3><p id="dbSubtitle">تُبنى تلقائياً من بياناتك المنظفة ونموذجك المعتمد.</p><div class="db-badges"><span>● تحديث فوري</span><span>🔒 الحساب داخل متصفحك</span><span id="dbUpdated">جاهزة</span><span>تنبيهات ذكية من أرقامك</span></div></div>
+  <div class="db-body">
+    <div class="db-controls">
+      <h4>اختياراتك</h4>
+      <div class="db-grid">
+        <div><label>عنوان اللوحة</label><input id="dbTitle" value="لوحة مؤشرات الأداء"></div>
+        <div><label>البُعد الرئيسي</label><select id="dbDim"></select></div>
+        <div><label>المقياس</label><select id="dbMeasure"></select></div>
+        <div><label>عمود التاريخ</label><select id="dbDate"></select></div>
+        <div><label>التجميع</label><select id="dbAgg"><option value="sum">المجموع</option><option value="avg">المتوسط</option><option value="count">عدد الصفوف</option></select></div>
+        <div><label>نوع الرسم الرئيسي</label><select id="dbChartType"><option value="auto">تلقائي حسب البيانات</option><option value="bar">أعمدة</option><option value="line">اتجاه زمني</option><option value="donut">حصص دائرية</option><option value="table">جدول مرتب</option></select></div>
+        <div><label>أعلى الفئات المعروضة</label><select id="dbTop"><option>5</option><option selected>8</option><option>12</option><option>20</option></select></div>
+        <div><label>المظهر</label><select id="dbTheme"><option value="light">ORMITA فاتح</option><option value="dark">داكن</option><option value="midnight">Midnight تنفيذي</option><option value="sunset">Sunset دافئ</option><option value="forest">Forest أخضر</option></select></div><div><label>أسلوب العرض</label><select id="dbLayout"><option value="executive">تنفيذي مختصر</option><option value="detailed" selected>تفصيلي كامل</option></select></div>
+      </div>
+      <h4 style="margin-top:18px">الفلاتر</h4>
+      <div class="db-filters" id="dbFilters"></div>
+      <div class="db-actions">
+        <button onclick="buildDashboard()">تحديث اللوحة</button>
+        <button class="alt" onclick="resetDashboardFilters()">إلغاء الفلاتر</button>
+        <button class="alt" onclick="presentDashboard()">⛶ وضع العرض</button>
+      </div>
+      <div class="db-save">
+        <div class="save-menu-wrap">
+        <button type="button" class="save-menu-btn" id="saveMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="saveMenu" onclick="toggleSaveMenu(event)">
+          <span class="sm-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span>
+          <span class="sm-txt">حفظ وتصدير<small>HTML وPDF وExcel وصورة وملف مشروع — 🔒 على جهازك فقط</small></span>
+          <span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="save-menu" id="saveMenu" role="menu" aria-label="خيارات الحفظ والتصدير">
+        <p class="db-note">اختر الصيغة التي تناسب من ستصله اللوحة. ملف المشروع يحمل بياناتك وإعداداتك لتكمل لاحقاً، فاحفظه في مكان آمن. لا ملف Power BI ‎.pbix‎.</p>
+        <div class="save-group"><span>مشاركة وعرض</span><div class="db-save-grid">
+          <button type="button" role="menuitem" class="tile primary" style="" onclick="exportDashboardHTML()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><b>صفحة HTML</b><small>تفتح في أي متصفح، جاهزة للإرسال</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#fdecea;--tc:#c0392b" onclick="window.print()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span><b>PDF / طباعة</b><small>نسخة رسمية للاجتماعات</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#fdf3e0;--tc:#b97a0c" onclick="exportDashboardPNG()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span><b>صورة PNG</b><small>للعرض السريع والمشاركة</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#eef0fb;--tc:#4a55a5" onclick="copyDashboardSummary()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><b>نسخ الملخص</b><small>أهم الأرقام كنص جاهز</small></button>
+        </div></div>
+        <div class="save-group"><span>بيانات ورسوم</span><div class="db-save-grid">
+          <button type="button" role="menuitem" class="tile " style="--tbg:#eef8f1;--tc:#137547" onclick="exportDashboardExcel()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><b>Excel</b><small>ملخص + البيانات المفلترة</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#e8f1f4;--tc:#0e7c86" onclick="exportDashboardCSV()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg></span><b>CSV مفلتر</b><small>الصفوف المعروضة حالياً</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#f3eafd;--tc:#6d3fc0" onclick="exportDashboardSVG()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/></svg></span><b>رسم SVG</b><small>رسم حاد للتقارير والعروض</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#fff3df;--tc:#8a5a00" onclick="exportDashboardDAX()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span><b>كود DAX</b><small>لنقله إلى Power BI</small></button>
+        </div></div>
+        <div class="save-group"><span>مشروعك — أكمل لاحقاً من حيث توقفت</span><div class="db-save-grid">
+          <button type="button" role="menuitem" class="tile primary" style="" onclick="saveProjectFile()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></span><b>حفظ المشروع</b><small>ملف واحد ببياناتك وإعداداتك</small></button>
+          <button type="button" role="menuitem" class="tile " style="" onclick="document.getElementById('projectFile').click()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><b>فتح مشروع</b><small>استعد عملك السابق</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#eef0fb;--tc:#4a55a5" onclick="saveProjectBrowser()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><b>حفظ في المتصفح</b><small>يبقى على هذا الجهاز</small></button>
+          <button type="button" role="menuitem" class="tile danger" style="" onclick="clearProjectBrowser()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span><b>حذف حفظ المتصفح</b><small>إزالة النسخة المحلية</small></button>
+        </div></div>
+        </div>
+        </div>
+        <input type="file" id="projectFile" accept=".json,application/json" hidden onchange="loadProjectFile(this)">
+        <p class="db-note" id="dbSaveStatus" role="status"></p>
+      </div>
+    </div>
+    <div id="dbContent"><div class="db-empty">أضف بيانات في المرحلة الأولى لبناء اللوحة تلقائياً.</div></div>
+  </div>
+</div>
+</section>
+</section>
+
+<section class="stage" id="subscribe">
+<div class="stage-head"><div class="stage-num">★</div><div><h2>الاشتراك في ORMITA BI Studio</h2><p>جرّب أولاً، ثم اختر باقتك واضغط زرها: يفتح دفع Gumroad الآمن لإدخال بطاقتك، ويصلك مفتاح التفعيل بالبريد فوراً لتفتح باقتك هنا.</p></div></div>
+<section class="card">
+<div class="pricing-hero">
+  <h3>ابدأ مجاناً 14 يوماً — دون بطاقة</h3>
+  <p>جرّب الأداة على بياناتك الحقيقية: مصدران، حتى 5,000 صف، مشروع واحد في متصفحك، و10 أسئلة ذكية. وبعد انتهاء التجربة تبقى بياناتك قابلة للتصدير، فلا احتجاز لبياناتك أبداً.</p>
+  <div class="trial-chips"><span>✓ دون بطاقة ائتمانية</span><span>🔒 بياناتك في متصفحك</span><span>↩ إلغاء في أي وقت</span></div>
+</div>
+<div class="billing-toggle" role="group" aria-label="دورة الدفع"><div class="seg">
+  <button type="button" class="on" onclick="setBilling('m',this)">شهري</button>
+  <button type="button" onclick="setBilling('y',this)">سنوي <span class="save">وفّر شهرين</span></button>
+</div></div>
+<p class="checkout-note" id="checkoutNote">الدفع المباشر بالبطاقة يُفعَّل فور نشر منتجات Gumroad؛ حتى ذلك الحين زر كل باقة يراسلنا لطلب الاشتراك، وسنرد بخطوات الدفع. لا تدفع لأي رابط لم يصلك منا.</p>
+<div class="plans">
+  <div class="plan "><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2M14 4c3-2 7-2 7-2s0 4-2 7l-8 8H5v-6z"/><circle cx="15" cy="9" r="2"/></svg></span><h3>الأساسية</h3><p class="who">لمنشأة صغيرة أو محلل واحد يبدأ رحلة البيانات.</p>
+  <div class="price"><span class="price-num" data-m="49" data-y="490">49</span> <small>ريالاً <span class="price-per">/ شهراً</span></small></div>
+  <p class="annual annual-note">أو 490 ريالاً سنوياً — شهران مجاناً</p>
+  <p class="usd">يُدفع عبر Gumroad بما يقارب <span dir="ltr">$13</span> شهرياً أو <span dir="ltr">$130</span> سنوياً</p>
+  <ul><li>مستخدم واحد</li><li>5 مصادر و50,000 صف</li><li>5 مشاريع محفوظة</li><li>100 سؤال ذكي شهرياً</li><li>كل صيغ التصدير دون علامة</li><li>تنبيهات داخل اللوحة</li></ul>
+  <a class="cta gumroad-buy" data-plan="basic" data-fallback="mailto:2861988ed@gmail.com?subject=%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ORMITA%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20%2849%20%D8%B1%D9%8A%D8%A7%D9%84%D8%A7%D9%8B%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%29.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%3A%0A%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84%D8%A9%3A%20PayPal%20/%20%D8%A3%D8%AE%D8%B1%D9%89%0A" href="mailto:2861988ed@gmail.com?subject=%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ORMITA%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20%2849%20%D8%B1%D9%8A%D8%A7%D9%84%D8%A7%D9%8B%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%29.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%3A%0A%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84%D8%A9%3A%20PayPal%20/%20%D8%A3%D8%AE%D8%B1%D9%89%0A" target="_blank" rel="noopener"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">اشترك الآن</span></a>
+  <p class="cta-note">دفع آمن عبر Gumroad · يصلك مفتاح التفعيل بالبريد فوراً</p></div>
+  <div class="plan featured"><span class="tag">★ الأكثر اختياراً</span><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.5 10h-15z"/></svg></span><h3>الاحترافية</h3><p class="who">لفريق صغير يحتاج لوحات ومشاريع أكثر دون تعقيد.</p>
+  <div class="price"><span class="price-num" data-m="99" data-y="990">99</span> <small>ريالاً <span class="price-per">/ شهراً</span></small></div>
+  <p class="annual annual-note">أو 990 ريالاً سنوياً — شهران مجاناً</p>
+  <p class="usd">يُدفع عبر Gumroad بما يقارب <span dir="ltr">$26</span> شهرياً أو <span dir="ltr">$260</span> سنوياً</p>
+  <ul><li>3 مستخدمين</li><li>مصادر متعددة و250,000 صف</li><li>مشاريع غير محدودة في حسابك</li><li>500 سؤال ذكي شهرياً</li><li>كل صيغ التصدير + قوالب جاهزة</li><li>تنبيهات ذكية داخل اللوحة</li></ul>
+  <a class="cta gumroad-buy" data-plan="pro" data-fallback="mailto:2861988ed@gmail.com?subject=%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ORMITA%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%20%2899%20%D8%B1%D9%8A%D8%A7%D9%84%D8%A7%D9%8B%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%29.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%3A%0A%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84%D8%A9%3A%20PayPal%20/%20%D8%A3%D8%AE%D8%B1%D9%89%0A" href="mailto:2861988ed@gmail.com?subject=%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ORMITA%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%20%2899%20%D8%B1%D9%8A%D8%A7%D9%84%D8%A7%D9%8B%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%29.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%3A%0A%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84%D8%A9%3A%20PayPal%20/%20%D8%A3%D8%AE%D8%B1%D9%89%0A" target="_blank" rel="noopener"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">اشترك الآن</span></a>
+  <p class="cta-note">دفع آمن عبر Gumroad · يصلك مفتاح التفعيل بالبريد فوراً</p></div>
+  <div class="plan "><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg></span><h3>الأعمال</h3><p class="who">لمنشأة تعتمد على اللوحة يومياً وتشاركها مع فريقها.</p>
+  <div class="price"><span class="price-num" data-m="249" data-y="2,490">249</span> <small>ريالاً <span class="price-per">/ شهراً</span></small></div>
+  <p class="annual annual-note">أو 2,490 ريالاً سنوياً — شهران مجاناً</p>
+  <p class="usd">يُدفع عبر Gumroad بما يقارب <span dir="ltr">$66</span> شهرياً أو <span dir="ltr">$660</span> سنوياً</p>
+  <ul><li>10 مستخدمين</li><li>مصادر متعددة ومليون صف</li><li>مشاريع غير محدودة ومشاركة روابط</li><li>2,000 سؤال ذكي شهرياً</li><li>كل صيغ التصدير + شعار منشأتك</li><li>تنبيهات ذكية داخل اللوحة</li></ul>
+  <a class="cta gumroad-buy" data-plan="business" data-fallback="mailto:2861988ed@gmail.com?subject=%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ORMITA%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%28249%20%D8%B1%D9%8A%D8%A7%D9%84%D8%A7%D9%8B%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%29.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%3A%0A%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84%D8%A9%3A%20PayPal%20/%20%D8%A3%D8%AE%D8%B1%D9%89%0A" href="mailto:2861988ed@gmail.com?subject=%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ORMITA%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%28249%20%D8%B1%D9%8A%D8%A7%D9%84%D8%A7%D9%8B%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%29.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%3A%0A%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84%D8%A9%3A%20PayPal%20/%20%D8%A3%D8%AE%D8%B1%D9%89%0A" target="_blank" rel="noopener"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">اشترك الآن</span></a>
+  <p class="cta-note">دفع آمن عبر Gumroad · يصلك مفتاح التفعيل بالبريد فوراً</p></div>
+</div>
+<div class="activate" id="activate">
+  <h3>🔑 فعّل باقتك بمفتاح التفعيل</h3>
+  <p>بعد الدفع يصلك مفتاح التفعيل في بريدك من Gumroad. الصقه هنا مرة واحدة، وستتحقق الأداة منه وتفتح باقتك فوراً على حسابك.</p>
+  <div class="activate-grid">
+    <div><label for="licPlan">باقتك</label><select id="licPlan">
+      <option value="basic">الأساسية — 49 ريالاً</option>
+      <option value="pro" selected>الاحترافية — 99 ريالاً</option>
+      <option value="business">الأعمال — 249 ريالاً</option></select></div>
+    <div><label for="licKey">مفتاح التفعيل</label><input id="licKey" dir="ltr" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"></div>
+    <button type="button" class="activate-btn" id="licBtn" onclick="activateLicense()">فعّل باقتي ←</button>
+  </div>
+  <div class="activate-msg" id="licMsg" role="status"></div>
+  <p class="where">أين أجد المفتاح؟ في رسالة Gumroad بعد الدفع، وفي صفحة تحميل المنتج. لا تشارك مفتاحك مع أحد؛ هو اشتراك منشأتك. يجب تسجيل الدخول لحسابك أولاً حتى تُحفظ الباقة فيه.</p>
+</div>
+<div class="pay-grid">
+  <div class="pay-box"><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><h3>الدفع الآمن عبر Gumroad</h3>
+  <p>زر كل باقة يفتح صفحة دفع <b>Gumroad</b> الآمنة: تدفع ببطاقتك أو PayPal هناك، فلا تصل بيانات بطاقتك إلينا أبداً. التجديد شهري أو سنوي حسب اختيارك، والإلغاء من حسابك في Gumroad في أي وقت ويبقى وصولك حتى نهاية الفترة المدفوعة.</p></div></div>
+  <div class="pay-box"><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><h3>مساعدة بالبريد</h3>
+  <p>لم يصلك المفتاح أو واجهتك مشكلة؟ راسلنا على <span class="mail">2861988ed@gmail.com</span> واذكر بريد الشراء والباقة، وسنساعدك. لا ترسل بياناتك التحليلية ولا مفتاح التفعيل كاملاً في الرسالة.</p>
+  <a class="btn" href="mailto:2861988ed@gmail.com?subject=%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio">راسلنا الآن ←</a></div></div>
+</div>
+<h3 class="subhead" style="margin-top:24px">خطوات الاشتراك والتفعيل</h3>
+<div class="sub-steps">
+  <div class="sub-step"><span class="n">١</span><b>اختر باقتك</b>شهري أو سنوي، ثم اضغط زر الباقة المناسبة لحجم فريقك.</div>
+  <div class="sub-step"><span class="n">٢</span><b>ادفع بأمان</b>يفتح دفع Gumroad الآمن؛ ادفع ببطاقتك أو PayPal دون أن تغادر تجربتك هنا.</div>
+  <div class="sub-step"><span class="n">٣</span><b>استلم المفتاح</b>يصلك مفتاح التفعيل فوراً في بريدك من Gumroad.</div>
+  <div class="sub-step"><span class="n">٤</span><b>فعّل وابدأ</b>الصق المفتاح في لوحة التفعيل أعلاه، فتُفتح باقتك وحدودها ومقاعد فريقك.</div>
+</div>
+<div class="trust-row">
+  <span>🔒 <b>خصوصية عالية:</b> بياناتك التحليلية تبقى في متصفحك؛ لا ترسلها في رسالة الاشتراك.</span>
+  <span>🧾 <b>أسعار واضحة:</b> بالريال السعودي، ويُدفع ما يقابلها بالدولار عبر Gumroad.</span>
+  <span>↩ <b>بياناتك لك:</b> إلغاء في أي وقت من Gumroad، وبياناتك تبقى قابلة للتصدير دائماً.</span>
+</div>
+</section>
+</section>
+</main>
+<footer>ORMITA Analytics Solutions — أداة تجريبية: لا تنتج ملف Power BI ولا محرك DAX كاملاً؛ التنبؤ اتجاه خطي بسيط يُقرأ مع معامل التحديد R² وحدود البيانات، والتوصيات قواعد مبنية على أرقامك تحتاج قرارك.</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let sources=[]; // {name, raw:{headers,rows}, clean, report}
+
+/* ---------- أدوات أساسية ---------- */
+const arabicDigits=s=>String(s??"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g,".").replace(/٬/g,",");
+function parseNumber(v){
+  if(typeof v==="number")return isFinite(v)?v:null;
+  let s=arabicDigits(v).trim(); if(!s)return null;
+  let pct=false; if(s.endsWith("%")||s.endsWith("٪")){pct=true;s=s.slice(0,-1).trim()}
+  s=s.replace(/(SAR|ر\.س|ريال|USD|\$)/gi,"").trim();
+  if(/^\(.*\)$/.test(s))s="-"+s.slice(1,-1);
+  s=s.replace(/,/g,"").replace(/\s/g,"");
+  if(!/^-?\d+(\.\d+)?$/.test(s))return null;
+  const n=parseFloat(s); return pct?n/100:n;
+}
+function parseDate(v){
+  const s=arabicDigits(v).trim();
+  let m=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if(m)return m[1]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[3]).padStart(2,"0");
+  m=s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+  if(m){const a=+m[1],b=+m[2];const d=b>12?b:a,mo=b>12?a:b; // يوم/شهر/سنة، الصيغة السعودية
+    if(d>=1&&d<=31&&mo>=1&&mo<=12)return m[3]+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+  return null;
+}
+const cities={"جده":"جدة","jeddah":"جدة","الرياض":"الرياض","riyadh":"الرياض","مكه":"مكة المكرمة","مكة":"مكة المكرمة","mecca":"مكة المكرمة","makkah":"مكة المكرمة","الدمام":"الدمام","dammam":"الدمام","المدينه":"المدينة المنورة","المدينة":"المدينة المنورة","madinah":"المدينة المنورة","الخبر":"الخبر","khobar":"الخبر","ابها":"أبها","أبها":"أبها","abha":"أبها","تبوك":"تبوك","tabuk":"تبوك","حائل":"حائل","hail":"حائل","الطائف":"الطائف","taif":"الطائف","بريده":"بريدة","القصيم":"بريدة","خميس مشيط":"خميس مشيط","الجبيل":"الجبيل","ينبع":"ينبع","الاحساء":"الأحساء","الأحساء":"الأحساء"};
+function cleanPhone(v){
+  let d=arabicDigits(v).replace(/\D/g,"");
+  if(d.startsWith("00966"))d=d.slice(5); else if(d.startsWith("966"))d=d.slice(3);
+  if(d.startsWith("0"))d=d.slice(1);
+  return /^5\d{8}$/.test(d)?"+966"+d:null;
+}
+const isPhoneCol=h=>/(جوال|هاتف|موبايل|phone|mobile|whatsapp|واتس)/i.test(h);
+const isCityCol=h=>/(مدينة|مدينه|city|منطقة|منطقه|region)/i.test(h);
+
+/* ---------- التنظيف التلقائي ---------- */
+function autoClean(raw){
+  const rep={rowsIn:raw.rows.length,blankRows:0,blankCols:0,dupes:0,trimmed:0,numbers:0,dates:0,phones:0,badPhones:0,cities:0,renamed:0};
+  // أسماء أعمدة: تشذيب، فارغ، مكرر
+  const seenH={};
+  let headers=raw.headers.map((h,i)=>{
+    let name=String(h??"").trim().replace(/\s+/g," ");
+    if(!name){name="عمود "+(i+1);rep.renamed++}
+    if(seenH[name]){seenH[name]++;name=name+" ("+seenH[name]+")";rep.renamed++}else seenH[name]=1;
+    return name;
+  });
+  let rows=raw.rows.map(r=>headers.map((_,i)=>r[i]??""));
+  // أعمدة فارغة بالكامل
+  const keepCol=headers.map((_,j)=>rows.some(r=>String(r[j]).trim()!==""));
+  rep.blankCols=keepCol.filter(k=>!k).length;
+  headers=headers.filter((_,j)=>keepCol[j]);
+  rows=rows.map(r=>r.filter((_,j)=>keepCol[j]));
+  // تشذيب الخلايا
+  rows=rows.map(r=>r.map(c=>{
+    if(typeof c!=="string")return c;
+    const t=c.trim().replace(/\s+/g," ");
+    if(t!==c)rep.trimmed++;
+    return t;
+  }));
+  // صفوف فارغة
+  const beforeBlank=rows.length;
+  rows=rows.filter(r=>r.some(c=>String(c).trim()!==""));
+  rep.blankRows=beforeBlank-rows.length;
+  // أنواع الأعمدة وتحويلها
+  headers.forEach((h,j)=>{
+    const vals=rows.map(r=>r[j]).filter(v=>String(v).trim()!=="");
+    if(!vals.length)return;
+    if(isPhoneCol(h)){
+      rows.forEach(r=>{if(String(r[j]).trim()==="")return;
+        const p=cleanPhone(r[j]);
+        if(p){if(p!==r[j])rep.phones++;r[j]=p}else{rep.badPhones++;r[j]="رقم غير صالح"}});
+      return;
+    }
+    if(isCityCol(h)){
+      rows.forEach(r=>{const k=String(r[j]).trim().toLowerCase();
+        if(cities[k]&&cities[k]!==r[j]){r[j]=cities[k];rep.cities++}});
+      return;
+    }
+    const numOk=vals.filter(v=>parseNumber(v)!==null).length;
+    const dateOk=vals.filter(v=>parseDate(v)!==null).length;
+    if(dateOk/vals.length>=0.8){
+      rows.forEach(r=>{const d=parseDate(r[j]);if(d){if(d!==r[j])rep.dates++;r[j]=d}});
+    }else if(numOk/vals.length>=0.8){
+      rows.forEach(r=>{if(String(r[j]).trim()==="")return;
+        const n=parseNumber(r[j]);if(n!==null){if(String(n)!==String(r[j]))rep.numbers++;r[j]=n}});
+    }
+  });
+  // مكرر بعد التنظيف
+  const seen=new Set(),beforeDup=rows.length;
+  rows=rows.filter(r=>{const k=r.map(String).join("\u0001");
+    if(seen.has(k))return false;seen.add(k);return true});
+  rep.dupes=beforeDup-rows.length;
+  rep.rowsOut=rows.length;
+  return{table:{headers,rows},report:rep};
+}
+
+/* ---------- قراءة المصادر ---------- */
+function parseDelimited(text){
+  const lines=String(text).replace(/^\ufeff/,"").replace(/\r/g,"").split("\n").filter(l=>l.trim()!=="");
+  if(!lines.length)return{headers:[],rows:[]};
+  const delim=lines[0].includes("\t")?"\t":(lines[0].split(";").length>lines[0].split(",").length?";":",");
+  const parseLine=l=>{const out=[];let cur="",q=false;for(let i=0;i<l.length;i++){const c=l[i];
+    if(q){if(c==='"'&&l[i+1]==='"'){cur+='"';i++}else if(c==='"')q=false;else cur+=c}
+    else if(c==='"')q=true;else if(c===delim){out.push(cur);cur=""}else cur+=c}out.push(cur);return out};
+  const headers=parseLine(lines[0]);
+  const rows=lines.slice(1).map(l=>{const r=parseLine(l);while(r.length<headers.length)r.push("");return r.slice(0,headers.length)});
+  return{headers,rows};
+}
+function jsonToTable(data){
+  let arr=null;
+  if(Array.isArray(data))arr=data;
+  else if(data&&typeof data==="object"){
+    for(const k of ["data","rows","results","items","records","value"])
+      if(Array.isArray(data[k])){arr=data[k];break}
+    if(!arr){const first=Object.values(data).find(v=>Array.isArray(v));if(first)arr=first}
+    if(!arr)arr=[data];
+  }
+  if(!arr||!arr.length)return{headers:[],rows:[]};
+  const flat=arr.map(o=>{
+    if(o===null||typeof o!=="object")return{القيمة:o};
+    const out={};
+    for(const[k,v]of Object.entries(o))
+      out[k]=(v!==null&&typeof v==="object")?JSON.stringify(v):v;
+    return out;
+  });
+  const headers=[...new Set(flat.flatMap(o=>Object.keys(o)))];
+  const rows=flat.map(o=>headers.map(h=>o[h]??""));
+  return{headers,rows};
+}
+/* قارئ Excel ‏(.xlsx) مدمج دون مكتبات خارجية */
+async function readXlsx(buf){
+  const bytes=new Uint8Array(buf),dv=new DataView(buf);
+  let eocd=-1;
+  for(let i=bytes.length-22;i>=0;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+  if(eocd<0)throw new Error("ملف Excel غير صالح");
+  const count=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);
+  const entries={};
+  const dec=new TextDecoder();
+  for(let n=0;n<count;n++){
+    const nameLen=dv.getUint16(off+28,true),extraLen=dv.getUint16(off+30,true),commentLen=dv.getUint16(off+32,true);
+    const name=dec.decode(bytes.slice(off+46,off+46+nameLen));
+    entries[name]={method:dv.getUint16(off+10,true),size:dv.getUint32(off+20,true),local:dv.getUint32(off+42,true)};
+    off+=46+nameLen+extraLen+commentLen;
+  }
+  async function extract(name){
+    const e=entries[name];if(!e)return null;
+    const nl=dv.getUint16(e.local+26,true),xl=dv.getUint16(e.local+28,true);
+    const start=e.local+30+nl+xl;
+    const comp=bytes.slice(start,start+e.size);
+    if(e.method===0)return dec.decode(comp);
+    const stream=new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return await new Response(stream).text();
+  }
+  const shared=[];
+  const ssXml=await extract("xl/sharedStrings.xml");
+  if(ssXml){
+    const doc=new DOMParser().parseFromString(ssXml,"text/xml");
+    doc.querySelectorAll("si").forEach(si=>{
+      shared.push([...si.querySelectorAll("t")].map(t=>t.textContent).join(""))});
+  }
+  const sheetName=Object.keys(entries).find(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n));
+  if(!sheetName)throw new Error("لم أجد ورقة بيانات في ملف Excel");
+  const doc=new DOMParser().parseFromString(await extract(sheetName),"text/xml");
+  const colIdx=ref=>{let n=0;for(const ch of ref.replace(/[0-9]/g,""))n=n*26+(ch.charCodeAt(0)-64);return n-1};
+  const grid=[];
+  doc.querySelectorAll("row").forEach(row=>{
+    const cells=[];
+    row.querySelectorAll("c").forEach(c=>{
+      const j=colIdx(c.getAttribute("r")||"A1"),t=c.getAttribute("t");
+      const v=c.querySelector("v")?.textContent??c.querySelector("is t")?.textContent??"";
+      cells[j]=t==="s"?(shared[+v]??""):v;
+    });
+    grid.push(cells);
+  });
+  const width=Math.max(...grid.map(r=>r.length),0);
+  const norm=grid.map(r=>Array.from({length:width},(_,i)=>r[i]??""));
+  return{headers:norm[0]||[],rows:norm.slice(1)};
+}
+
+
+/* ===== محرك النمذجة والتحليل ===== */
+let relations=[]; // {fromT,fromC,toT,toC,match,card,accepted,manual}
+let userMeasures=[];
+let relationDecisions={}; // قرار العميل محفوظ ولا يُعاد ضبطه
+let lastReportText="";
+let lastAnalysis=null;
+let dashboardFilterValues={};
+let dashboardSignature="";
+let lastDashboardRows=[];
+let lastDashboardMeta=null;
+let focusCategory="";
+let lastAlerts=[];
+let lastDashboardSummary="";
+const normName=h=>String(h).toLowerCase().replace(/[\s_\-]/g,"");
+const isIdCol=h=>/(id|رقم|كود|معرف|code|key)/i.test(h);
+function colVals(t,j){return t.rows.map(r=>r[j])}
+function isNumericCol(t,j){const f=colVals(t,j).filter(v=>String(v).trim()!=="");return f.length>0&&f.every(v=>typeof v==="number"||parseNumber(v)!==null)}
+function isDateCol(t,j){const f=colVals(t,j).filter(v=>String(v).trim()!=="");return f.length>0&&f.every(v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v)))}
+function numVals(t,j){return colVals(t,j).map(v=>typeof v==="number"?v:parseNumber(v)).filter(v=>v!==null)}
+function factIndex(){
+  let best=0,score=-1;
+  sources.forEach((s,i)=>{const num=s.clean.headers.filter((h,j)=>isNumericCol(s.clean,j)).length;
+    const sc=s.clean.rows.length*(1+num);if(sc>score){score=sc;best=i}});
+  return best;
+}
+function suggestRelations(){
+  const fi=factIndex(),fact=sources[fi];if(!fact)return[];
+  const out=[];
+  sources.forEach((dim,di)=>{
+    if(di===fi)return;
+    fact.clean.headers.forEach((fh,fj)=>{
+      dim.clean.headers.forEach((dh,dj)=>{
+        const sameName=normName(fh)===normName(dh);
+        const idPair=isIdCol(fh)&&isIdCol(dh);
+        if(!sameName&&!idPair)return;
+        const dimKeys=new Set(colVals(dim.clean,dj).map(String));
+        const factKeys=colVals(fact.clean,fj).filter(v=>String(v).trim()!=="");
+        if(!factKeys.length||!dimKeys.size)return;
+        const matched=factKeys.filter(v=>dimKeys.has(String(v))).length;
+        const match=matched/factKeys.length;
+        if(match<0.5)return;
+        const dimUnique=dimKeys.size,dimRows=dim.clean.rows.length;
+        const card=dimUnique>=dimRows*0.95?"Many-to-One":"Many-to-Many ⚠";
+        out.push({fromT:fi,fromC:fj,toT:di,toC:dj,match,card,accepted:match>=0.8&&card.startsWith("Many-to-One"),manual:false});
+      });
+    });
+  });
+  // أفضل علاقة لكل جدول بُعد
+  const best={};
+  out.forEach(r=>{if(!best[r.toT]||r.match>best[r.toT].match)best[r.toT]=r});
+  return Object.values(best);
+}
+function enrichedTable(){
+  const fi=factIndex();if(!sources[fi])return{headers:[],rows:[]};
+  let headers=[...sources[fi].clean.headers];
+  let rows=sources[fi].clean.rows.map(r=>[...r]);
+  relations.filter(r=>r.accepted&&r.fromT===fi).forEach(rel=>{
+    const dim=sources[rel.toT];if(!dim)return;
+    const lookup={};
+    dim.clean.rows.forEach(r=>{lookup[String(r[rel.toC])]=r});
+    const addCols=dim.clean.headers.map((h,j)=>({h,j})).filter(x=>x.j!==rel.toC);
+    const names=addCols.map(x=>headers.includes(x.h)?x.h+" ("+dim.name+")":x.h);
+    headers=[...headers,...names];
+    rows=rows.map(r=>{
+      const d=lookup[String(r[rel.fromC])];
+      return[...r,...addCols.map(x=>d?d[x.j]:"")];
+    });
+  });
+  return{headers,rows};
+}
+/* إحصاء */
+const mean=a=>a.reduce((x,y)=>x+y,0)/(a.length||1);
+function quantile(a,q){const s=[...a].sort((x,y)=>x-y);if(!s.length)return 0;
+  const pos=(s.length-1)*q,base=Math.floor(pos),rest=pos-base;
+  return s[base]+(s[base+1]!==undefined?rest*(s[base+1]-s[base]):0)}
+function describe(a){
+  const m=mean(a),sd=Math.sqrt(mean(a.map(v=>(v-m)**2)));
+  const q1=quantile(a,.25),q3=quantile(a,.75),iqr=q3-q1;
+  const outliers=a.filter(v=>v<q1-1.5*iqr||v>q3+1.5*iqr).length;
+  return{n:a.length,sum:a.reduce((x,y)=>x+y,0),mean:m,median:quantile(a,.5),sd,
+    min:Math.min(...a),max:Math.max(...a),q1,q3,iqr,outliers,
+    cv:m?sd/Math.abs(m):0};
+}
+function pearson(x,y){
+  const n=Math.min(x.length,y.length);if(n<3)return null;
+  const mx=mean(x.slice(0,n)),my=mean(y.slice(0,n));
+  let num=0,dx=0,dy=0;
+  for(let i=0;i<n;i++){num+=(x[i]-mx)*(y[i]-my);dx+=(x[i]-mx)**2;dy+=(y[i]-my)**2}
+  return dx&&dy?num/Math.sqrt(dx*dy):null;
+}
+function ranks(a){const s=a.map((v,i)=>[v,i]).sort((p,q)=>p[0]-q[0]);const r=new Array(a.length);
+  s.forEach((p,i)=>r[p[1]]=i+1);return r}
+const spearman=(x,y)=>pearson(ranks(x),ranks(y));
+function linreg(x,y){
+  const n=x.length,mx=mean(x),my=mean(y);
+  let num=0,den=0;for(let i=0;i<n;i++){num+=(x[i]-mx)*(y[i]-my);den+=(x[i]-mx)**2}
+  const slope=den?num/den:0,intercept=my-slope*mx;
+  const pred=x.map(v=>intercept+slope*v);
+  const ssTot=y.reduce((a,v)=>a+(v-my)**2,0),ssRes=y.reduce((a,v,i)=>a+(v-pred[i])**2,0);
+  return{slope,intercept,r2:ssTot?1-ssRes/ssTot:0,predict:v=>intercept+slope*v};
+}
+function groupSum(t,di,mi){
+  const g={};
+  t.rows.forEach(r=>{const k=String(r[di]||"غير معروف");
+    const n=typeof r[mi]==="number"?r[mi]:parseNumber(r[mi]);
+    if(n!==null)g[k]=(g[k]||0)+n});
+  return Object.entries(g).sort((a,b)=>b[1]-a[1]);
+}
+function pareto(entries){
+  const total=entries.reduce((a,e)=>a+e[1],0);let cum=0,count=0;
+  for(const[,v]of entries){cum+=v;count++;if(total&&cum/total>=0.8)break}
+  return{count,total,share:total?cum/total:0};
+}
+function computeMeasure(t,m){
+  const j1=t.headers.indexOf(m.c1),j2=t.headers.indexOf(m.c2);
+  const a=j1>=0?numVals(t,j1):[],b=j2>=0?numVals(t,j2):[];
+  const sum=x=>x.reduce((p,q)=>p+q,0);
+  if(m.type==="sum")return sum(a);
+  if(m.type==="avg")return mean(a);
+  if(m.type==="count")return t.rows.length;
+  if(m.type==="distinct")return new Set(colVals(t,j1).map(String)).size;
+  if(m.type==="ratio")return sum(b)?sum(a)/sum(b):null;
+  if(m.type==="margin")return sum(a)?(sum(a)-sum(b))/sum(a):null;
+  if(m.type==="diff")return sum(a)-sum(b);
+  if(m.type==="max")return a.length?Math.max(...a):null;
+  if(m.type==="min")return a.length?Math.min(...a):null;
+  if(m.type==="median")return a.length?quantile(a,.5):null;
+  return null;
+}
+function measureDax(m){
+  if(m.type==="sum")return m.name+" = SUM('Fact'["+m.c1+"])";
+  if(m.type==="avg")return m.name+" = AVERAGE('Fact'["+m.c1+"])";
+  if(m.type==="count")return m.name+" = COUNTROWS('Fact')";
+  if(m.type==="distinct")return m.name+" = DISTINCTCOUNT('Fact'["+m.c1+"])";
+  if(m.type==="ratio")return m.name+" = DIVIDE(SUM('Fact'["+m.c1+"]), SUM('Fact'["+m.c2+"]))";
+  if(m.type==="margin")return m.name+" = DIVIDE(SUM('Fact'["+m.c1+"]) - SUM('Fact'["+m.c2+"]), SUM('Fact'["+m.c1+"]))";
+  if(m.type==="diff")return m.name+" = SUM('Fact'["+m.c1+"]) - SUM('Fact'["+m.c2+"])";
+  if(m.type==="max")return m.name+" = MAX('Fact'["+m.c1+"])";
+  if(m.type==="min")return m.name+" = MIN('Fact'["+m.c1+"])";
+  if(m.type==="median")return m.name+" = MEDIAN('Fact'["+m.c1+"])";
+  return"";
+}
+
+/* ---------- إدارة المصادر والدمج ---------- */
+function addSource(name,raw){
+  if(!raw.headers.length){setStatus("لم أجد بيانات صالحة في: "+name,true);return}
+  const{ table,report }=autoClean(raw);
+  sources.push({name,clean:table,report});
+  setStatus("أُضيف المصدر «"+name+"» ونُظّف تلقائياً: "+report.rowsIn+" صفاً ← "+report.rowsOut+".");
+  refresh();
+}
+function removeSource(i){sources.splice(i,1);refresh()}
+function combined(){
+  if(!sources.length)return{headers:[],rows:[]};
+  const headers=[...new Set(sources.flatMap(s=>s.clean.headers))];
+  const multi=sources.length>1;
+  const outHeaders=multi?[...headers,"المصدر"]:headers;
+  const rows=[];
+  sources.forEach(s=>{
+    const idx=headers.map(h=>s.clean.headers.indexOf(h));
+    s.clean.rows.forEach(r=>{
+      const nr=idx.map(j=>j<0?"":r[j]);
+      if(multi)nr.push(s.name);
+      rows.push(nr);
+    });
+  });
+  // إزالة مكرر عبر المصادر أيضاً (دون عمود المصدر)
+  const seen=new Set();
+  const deduped=rows.filter(r=>{
+    const k=r.slice(0,headers.length).map(String).join("\u0001");
+    if(seen.has(k))return false;seen.add(k);return true});
+  return{headers:outHeaders,rows:deduped,crossDupes:rows.length-deduped.length};
+}
+function setStatus(msg,isErr){
+  const el=$("status");el.textContent=msg;el.className=isErr?"err":"ok";
+}
+
+async function handleFiles(fileList){
+  for(const f of fileList){
+    try{
+      if(/\.xlsx$/i.test(f.name))addSource(f.name,await readXlsx(await f.arrayBuffer()));
+      else if(/\.json$/i.test(f.name))addSource(f.name,jsonToTable(JSON.parse(await f.text())));
+      else addSource(f.name,parseDelimited(await f.text()));
+    }catch(e){setStatus("لم نستطع قراءة ملف «"+f.name+"». تأكد أنه ملف Excel أو CSV سليم، ثم حاول مرة أخرى.",true)}
+  }
+}
+$("files").addEventListener("change",e=>handleFiles(e.target.files));
+function showPanel(name,btn){
+  document.querySelectorAll(".panel").forEach(p=>p.hidden=true);
+  document.querySelectorAll(".wiz").forEach(b=>b.classList.remove("on"));
+  $("panel-"+name).hidden=false;btn.classList.add("on");
+}
+function addSheet(){
+  const u=$("sheeturl").value.trim();
+  if(!u){setStatus("الصق رابط جدول Google أولاً.",true);return}
+  if(!u.includes("docs.google.com/spreadsheets")){setStatus("هذا لا يبدو رابط جدول Google. انسخ الرابط من أعلى صفحة الجدول وحاول مرة أخرى.",true);return}
+  $("url").value=u;addUrl();
+}
+function addPaste(){
+  const t=$("paste").value.trim();
+  if(!t){setStatus("الصق جدولاً أولاً.",true);return}
+  addSource("جدول ملصق "+(sources.length+1),parseDelimited(t));
+}
+function normalizeUrl(u){
+  const m=u.match(/docs\.google\.com\/spreadsheets\/d\/([\w-]+)/);
+  if(m)return"https://docs.google.com/spreadsheets/d/"+m[1]+"/export?format=csv";
+  return u;
+}
+async function addUrl(){
+  let u=$("url").value.trim();
+  if(!u){setStatus("الصق الرابط أولاً.",true);return}
+  u=normalizeUrl(u);
+  const key=$("apikey").value.trim();
+  setStatus("جارٍ جلب البيانات، انتظر لحظات...");
+  try{
+    const headers={Accept:"application/json, text/csv, */*"};
+    if(key){headers.Authorization="Bearer "+key;headers.apikey=key}
+    const res=await fetch(u,{headers});
+    if(!res.ok)throw new Error("bad link");
+    const text=await res.text();
+    let table;
+    try{table=jsonToTable(JSON.parse(text))}catch(e){table=parseDelimited(text)}
+    addSource(new URL(u).hostname,table);
+  }catch(e){
+    setStatus("لم نستطع جلب البيانات من هذا الرابط. تأكد أن الرابط صحيح وأن المشاركة مفتوحة للعرض، أو نزّل البيانات ملفاً واختر «عندي ملف» بالأعلى.",true);
+  }
+}
+function addSample(){
+  const cities=["جدة","الرياض","الدمام","جدة","الرياض","مكة المكرمة"];
+  const rows=["رقم العميل,رقم المنتج,المبيعات,التكلفة,التاريخ"];
+  let seed=7;const rnd=()=>{seed=(seed*37+11)%97;return seed/97};
+  for(let m=1;m<=6;m++)for(let i=0;i<6;i++){
+    const cust=1+Math.floor(rnd()*6),prod=1+Math.floor(rnd()*4);
+    const sales=Math.round(600+m*90+rnd()*900);
+    rows.push(cust+","+prod+","+sales+","+Math.round(sales*(0.55+rnd()*0.25))+",2026-0"+m+"-15");
+  }
+  rows.push("1,1,1200,700,2026-01-15");rows.push("1,1,1200,700,2026-01-15");
+  addSource("طلبات.csv (حقائق)",parseDelimited(rows.join("\n")));
+  addSource("عملاء (بُعد)",jsonToTable(cities.map((c,i)=>({
+    "رقم العميل":i+1,"العميل":["أحمد","سارة","خالد","نورة","فهد","ريم"][i],
+    "المدينة":i===0?"جده":c,"الجوال":"055123456"+i}))));
+  addSource("منتجات (بُعد)",jsonToTable([
+    {"رقم المنتج":1,"المنتج":"سماعة","الفئة":"صوتيات"},
+    {"رقم المنتج":2,"المنتج":"ساعة","الفئة":"أجهزة قابلة للارتداء"},
+    {"رقم المنتج":3,"المنتج":"جوال","الفئة":"هواتف"},
+    {"رقم المنتج":4,"المنتج":"لوحة مفاتيح","الفئة":"ملحقات"}]));
+}
+
+/* ---------- العرض ---------- */
+function refresh(){
+  const t=combined();
+  $("sources").innerHTML=sources.map((s,i)=>
+    '<div class="src"><span><b>'+esc(s.name)+'</b> — '+s.report.rowsOut+' صفاً نظيفاً، '+s.clean.headers.length+' عموداً</span>'+
+    '<button class="warn" onclick="removeSource('+i+')">إزالة</button></div>').join("");
+  if(!sources.length){
+    $("report").innerHTML='<p class="hint">أضف مصدراً ليعمل التنظيف التلقائي.</p>';
+    $("preview").innerHTML="";$("profile").innerHTML="";
+    refreshModel();buildDashboard();
+    return;
+  }
+  const sum=k=>sources.reduce((a,s)=>a+s.report[k],0);
+  const items=[
+    ["صفوف دخلت",sum("rowsIn")],["صفوف نظيفة خرجت",t.rows.length],
+    ["صفوف مكررة أُزيلت",sum("dupes")+(t.crossDupes||0)],
+    ["صفوف فارغة أُزيلت",sum("blankRows")],["أعمدة فارغة أُزيلت",sum("blankCols")],
+    ["خلايا شُذّبت",sum("trimmed")],["أرقام حُوّلت لأنواع صحيحة",sum("numbers")],
+    ["تواريخ وُحّدت",sum("dates")],["أرقام جوال وُحّدت",sum("phones")],
+    ["أرقام جوال غير صالحة",sum("badPhones")],["مدن وُحّدت",sum("cities")],
+    ["أسماء أعمدة أُصلحت",sum("renamed")]
+  ];
+  $("report").innerHTML='<div class="scroll"><table><tr><th>ما فعله التنظيف التلقائي</th><th>العدد</th></tr>'+
+    items.map(([k,v])=>"<tr><td>"+k+"</td><td>"+v+"</td></tr>").join("")+"</table></div>";
+  $("preview").innerHTML="<tr>"+t.headers.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr>"+
+    t.rows.slice(0,50).map(r=>"<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("");
+  $("profile").innerHTML="<tr><th>العمود</th><th>النوع</th><th>فارغ</th><th>قيم مميزة</th></tr>"+t.headers.map((h,j)=>{
+    const vals=t.rows.map(r=>r[j]);
+    const blanks=vals.filter(v=>String(v).trim()==="").length;
+    const distinct=new Set(vals.map(String)).size;
+    const filled=vals.filter(v=>String(v).trim()!=="");
+    const type=filled.length&&filled.every(v=>typeof v==="number")?"رقم":
+      filled.length&&filled.every(v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v)))?"تاريخ":"نص";
+    return "<tr><td>"+esc(h)+"</td><td>"+type+"</td><td>"+blanks+"</td><td>"+distinct+"</td></tr>"}).join("");
+    refreshModel();
+  runAnalysis();
+}
+function downloadCSV(){
+  const t=combined();if(!t.headers.length)return;
+  const csv="\ufeff"+[t.headers,...t.rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download="ormita-clean.csv";a.click();
+}
+function showM(){
+  $("mcode").hidden=false;
+  $("mcode").textContent=
+`let
+    // لكل مصدر: استبدل مسار الملف أو رابط API بمصدرك
+    Source = Csv.Document(File.Contents("data.csv"),[Delimiter=",", Encoding=65001]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Trimmed = Table.TransformColumns(Headers, {}, each if _ is text then Text.Trim(_) else _),
+    NoBlankRows = Table.SelectRows(Trimmed, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+    Deduped = Table.Distinct(NoBlankRows)
+in
+    Deduped
+// هيكل بداية يعكس التنظيف التلقائي هنا؛ راجع الأنواع في محرر Power Query.`;
+}
+/* ===== واجهة النمذجة والتحليل ===== */
+const fmtN=n=>n===null||n===undefined?"—":Number(n).toLocaleString("ar-SA",{maximumFractionDigits:2});
+function refreshModel(){
+  if(!sources.length){$("modelTables").innerHTML="";$("relations").innerHTML="";$("schema").textContent="";return}
+  const fi=factIndex();
+  $("modelTables").innerHTML=sources.map((s,i)=>
+    '<div class="src"><span><b>'+esc(s.name)+'</b> — '+(i===fi?"جدول حقائق Fact":"جدول بُعد Dimension")+
+    " · "+s.clean.rows.length+" صفاً · "+s.clean.headers.length+" عموداً</span></div>").join("");
+  const manual=relations.filter(r=>r.manual);
+  relations=[...suggestRelations(),...manual];
+  relations.forEach(r=>{const k=r.fromT+"."+r.fromC+"->"+r.toT+"."+r.toC;
+    if(k in relationDecisions)r.accepted=relationDecisions[k]});
+  $("relations").innerHTML=relations.length?relations.map((r,i)=>{
+    const f=sources[r.fromT],d=sources[r.toT];
+    return '<div class="rel"><input type="checkbox" '+(r.accepted?"checked":"")+' onchange="toggleRelation('+i+',this.checked)">'+
+    "<span><b>"+esc(f.name)+"."+esc(f.clean.headers[r.fromC])+"</b> ← <b>"+esc(d.name)+"."+esc(d.clean.headers[r.toC])+"</b>"+
+    " · تطابق "+Math.round(r.match*100)+"% · "+r.card+(r.manual?" · يدوية":" · مقترحة تلقائياً")+"</span></div>"}).join("")
+    :'<p class="hint">لا علاقات مقترحة بعد: أضف جدول بُعد فيه عمود مفتاح مشترك، أو أضف علاقة يدوياً.</p>';
+  const fact=sources[fi];
+  let schema="Fact: "+fact.name+" ("+fact.clean.headers.join(", ")+")";
+  relations.filter(r=>r.accepted).forEach(r=>{
+    schema+="\n  |--- "+sources[r.toT].name+" via "+fact.clean.headers[r.fromC]+" ("+r.card+")"});
+  if(!relations.some(r=>r.accepted))schema+="\n  (لا أبعاد مرتبطة بعد)";
+  $("schema").textContent=schema;
+  // قوائم العلاقة اليدوية
+  const tOpts=sources.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+"</option>").join("");
+  ["relFromT","relToT"].forEach(id=>{const v=$(id).value;$(id).innerHTML=tOpts;if(v)$(id).value=v});
+  fillRelCols();
+  refreshMeasureCols();renderMeasures();refreshAnalysisCols();
+}
+function fillRelCols(){
+  const fill=(tId,cId)=>{const t=sources[+$(tId).value];if(!t)return;
+    $(cId).innerHTML=t.clean.headers.map((h,j)=>'<option value="'+j+'">'+esc(h)+"</option>").join("")};
+  fill("relFromT","relFromC");fill("relToT","relToC");
+}
+function toggleRelation(i,on){const r=relations[i];r.accepted=on;
+  relationDecisions[r.fromT+"."+r.fromC+"->"+r.toT+"."+r.toC]=on;
+  refreshModel();runAnalysis()}
+function addManualRelation(){
+  const fromT=+$("relFromT").value,toT=+$("relToT").value;
+  const fromC=+$("relFromC").value,toC=+$("relToC").value;
+  if(fromT===toT){setStatus("اختر جدولين مختلفين للعلاقة.",true);return}
+  const dimKeys=new Set(colVals(sources[toT].clean,toC).map(String));
+  const fk=colVals(sources[fromT].clean,fromC).filter(v=>String(v).trim()!=="");
+  const match=fk.length?fk.filter(v=>dimKeys.has(String(v))).length/fk.length:0;
+  relations.push({fromT,fromC,toT,toC,match,card:"Many-to-One",accepted:true,manual:true});
+  refreshModel();runAnalysis();
+}
+function refreshMeasureCols(){
+  const t=enrichedTable();
+  const opts=t.headers.map(h=>"<option>"+esc(h)+"</option>").join("");
+  ["mCol1","mCol2"].forEach(id=>{const v=$(id).value;$(id).innerHTML=opts;if(t.headers.includes(v))$(id).value=v});
+}
+function autoMeasures(t){
+  const nums=t.headers.filter((h,j)=>isNumericCol(t,j)&&!isIdCol(h));
+  const out=nums.slice(0,3).map(h=>({name:"إجمالي "+h,type:"sum",c1:h,c2:""}));
+  const sales=nums.find(h=>/(مبيعات|إيراد|sales|revenue)/i.test(h));
+  const cost=nums.find(h=>/(تكلفة|cost)/i.test(h));
+  if(sales&&cost)out.push({name:"هامش الربح",type:"margin",c1:sales,c2:cost});
+  out.push({name:"عدد الصفوف",type:"count",c1:"",c2:""});
+  return out;
+}
+function renderMeasures(){
+  const t=enrichedTable();if(!t.headers.length){$("measures").innerHTML="";return}
+  const all=[...autoMeasures(t),...userMeasures];
+  $("measures").innerHTML='<div class="scroll"><table><tr><th>المقياس</th><th>القيمة</th><th>DAX</th></tr>'+
+    all.map(m=>"<tr><td>"+esc(m.name)+"</td><td>"+fmtN(computeMeasure(t,m))+"</td><td dir='ltr'>"+esc(measureDax(m))+"</td></tr>").join("")+"</table></div>";
+}
+function addMeasure(){
+  const name=$("mName").value.trim()||"مقياس جديد";
+  userMeasures.push({name,type:$("mType").value,c1:$("mCol1").value,c2:$("mCol2").value});
+  renderMeasures();buildDashboard();
+}
+/* فهم طلب العميل بلغة عادية وتوليد المقياس والمعادلة */
+/* INTENT-CORE-START: منطق نقي قابل للاختبار — قواعد محلية + حمولة/تحقق الذكاء الاصطناعي (لا إرسال هنا) */
+const SYNONYMS=[
+ [/مبيعات|إيراد|ايراد|دخل|sales|revenue|income/i,/(مبيعات|إيراد|ايراد|دخل|sales|revenue|income)/i],
+ [/تكلفة|تكاليف|cost/i,/(تكلفة|تكاليف|cost)/i],
+ [/مصروف|مصروفات|نفقات|expense/i,/(مصروف|مصروفات|نفقات|expense)/i],
+ [/ربح|profit/i,/(ربح|profit)/i],
+ [/كمية|كميات|quantity|qty/i,/(كمية|كميات|quantity|qty)/i],
+ [/سعر|price/i,/(سعر|price)/i],
+ [/خصم|discount/i,/(خصم|discount)/i],
+ [/مرتجع|مرتجعات|استرجاع|returns?/i,/(مرتجع|مرتجعات|استرجاع|returns?)/i],
+ [/ضريبة|vat|tax/i,/(ضريبة|vat|tax)/i],
+ [/شحن|توصيل|shipping|delivery/i,/(شحن|توصيل|shipping|delivery)/i],
+ [/راتب|رواتب|salary|payroll/i,/(راتب|رواتب|salary|payroll)/i],
+ [/تحصيل|مديونية|ذمم|receivable|collection/i,/(تحصيل|مديونية|ذمم|receivable|collection)/i],
+ [/عميل|عملاء|customer|client/i,/(عميل|عملاء|customer|client)/i],
+ [/طلب|طلبات|order/i,/(طلب|طلبات|order)/i],
+ [/مدينة|مدن|city/i,/(مدينة|مدن|city)/i],
+ [/منطقة|region/i,/(منطقة|region)/i],
+ [/منتج|منتجات|صنف|أصناف|product|item|sku/i,/(منتج|منتجات|صنف|أصناف|product|item|sku)/i],
+ [/فئة|تصنيف|category/i,/(فئة|تصنيف|category)/i],
+ [/فرع|فروع|branch/i,/(فرع|فروع|branch)/i],
+ [/موظف|employee/i,/(موظف|employee)/i],
+ [/مندوب|salesperson|rep/i,/(مندوب|salesperson|rep)/i],
+ [/قناة|channel/i,/(قناة|channel)/i],
+ [/مستودع|warehouse/i,/(مستودع|warehouse)/i],
+ [/حالة|status/i,/(حالة|status)/i],
+ [/دفع|payment/i,/(دفع|payment)/i],
+ [/مخزون|inventory|stock/i,/(مخزون|inventory|stock)/i]];
+function normAr(s){return String(s).toLowerCase().replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")}
+function matchColumnsScored(text,headers){
+  const nt=normAr(text);
+  return headers.map(h=>{const nh=normAr(h);
+    let score=0,exact=false,synonym=false;
+    if(nh.length>2&&nt.includes(nh)){score+=50+nh.length;exact=true}
+    nh.split(/[\s_\-()]+/).forEach(w=>{if(w.length>2&&nt.includes(w))score+=w.length});
+    SYNONYMS.forEach(([inText,inCol])=>{if(inText.test(text)&&inCol.test(h)){score+=30;synonym=true}});
+    return{h,score,exact,synonym}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+}
+function matchColumn(text,headers){const r=matchColumnsScored(text,headers);return r.length?r[0].h:null}
+/* تدقيق المعادلة قبل أي تطبيق: أعمدة موجودة ورقمية، مقام غير صفري، نتيجة منتهية، تحذيرات عقلانية */
+function validateMeasure(t,m){
+  const errors=[],warnings=[];
+  const need2=["ratio","margin","diff"].includes(m.type);
+  const need1=m.type!=="count";
+  const checkCol=(c,label,numeric)=>{
+    if(!c){errors.push("لم يُحدد "+label+".");return}
+    const j=t.headers.indexOf(c);
+    if(j<0){errors.push("العمود «"+c+"» غير موجود في بياناتك.");return}
+    if(numeric&&!isNumericCol(t,j))errors.push("العمود «"+c+"» ليس رقمياً، فلا يصلح لهذه المعادلة.");
+    const vals=colVals(t,j),empty=vals.filter(v=>String(v).trim()==="").length;
+    if(vals.length&&empty/vals.length>0.2)warnings.push("عمود «"+c+"» فارغ في "+Math.round(empty/vals.length*100)+"% من الصفوف؛ النتيجة قد تنقص.");
+  };
+  if(need1)checkCol(m.c1,"العمود الأساسي",m.type!=="distinct");
+  if(need2)checkCol(m.c2,"العمود الثاني",true);
+  if(need2&&m.c1&&m.c1===m.c2)errors.push("العمودان متماثلان؛ النسبة بين عمود ونفسه لا معنى لها.");
+  let value=null;
+  if(!errors.length){
+    if(m.type==="ratio"||m.type==="margin"){
+      const denCol=m.type==="ratio"?m.c2:m.c1;
+      const den=numVals(t,t.headers.indexOf(denCol)).reduce((a,b)=>a+b,0);
+      if(!den)errors.push("مجموع «"+denCol+"» صفر، فالقسمة عليه مستحيلة. راجع البيانات أو اختر عموداً آخر.");
+    }
+    value=computeMeasure(t,m);
+    if(value===null||!Number.isFinite(value))errors.push("النتيجة غير قابلة للحساب من البيانات الحالية.");
+    else{
+      if(m.type==="margin"&&value>1)warnings.push("الهامش أعلى من 100%؛ غالباً عمود التكلفة ناقص أو مختار خطأ.");
+      if(m.type==="margin"&&value<0)warnings.push("الهامش سالب: التكلفة أعلى من المبيعات في هذه البيانات.");
+      if(m.type==="ratio"&&Math.abs(value)>10)warnings.push("النسبة كبيرة جداً ("+(value*100).toFixed(0)+"% تقريباً)؛ تأكد من ترتيب العمودين.");
+      if((m.type==="sum"||m.type==="diff")&&value<0)warnings.push("النتيجة سالبة؛ تأكد أنها مقصودة وليست خطأ إشارة في البيانات.");
+    }
+  }
+  return{ok:!errors.length,errors,warnings,value};
+}
+function parseIntent(text,t){
+  const nums=t.headers.filter((h,j)=>isNumericCol(t,j)&&!isIdCol(h));
+  const dims=t.headers.filter((h,j)=>!isNumericCol(t,j)&&!isDateCol(t,j));
+  const sales=nums.find(h=>/(مبيعات|إيراد|ايراد|دخل|sales|revenue|income)/i.test(h));
+  const cost=nums.find(h=>/(تكلفة|تكاليف|cost)/i.test(h));
+  let dim=null,dimMatch=null;
+  const dimPart=text.split(/حسب|لكل|per|by/i)[1];
+  if(dimPart){const r=matchColumnsScored(dimPart,dims);if(r.length){dim=r[0].h;dimMatch=r[0]}}
+  if(!dim){const r=matchColumnsScored(text,dims);if(r.length){dim=r[0].h;dimMatch=r[0]}}
+  let measure=null,agg="sum",explain="",basis="fallback";
+  if(/هامش|margin/i.test(text)&&sales&&cost){
+    measure={name:"هامش الربح",type:"margin",c1:sales,c2:cost};basis="rule";
+    explain="هامش الربح = (المبيعات − التكلفة) ÷ المبيعات";
+  }else if(/ربح|profit/i.test(text)&&sales&&cost&&!/هامش/.test(text)){
+    measure={name:"الربح",type:"diff",c1:sales,c2:cost};basis="rule";
+    explain="الربح = المبيعات − التكلفة";
+  }else if(/نسبة|نسبه|حصة|حصه|ratio|percent|share/i.test(text)){
+    const pos=h=>{let p=normAr(text).indexOf(normAr(h));if(p>=0)return p;
+      for(const[inText,inCol]of SYNONYMS)if(inCol.test(h)){const m=text.match(inText);if(m)return m.index}
+      return 1e9};
+    const mentioned=nums.filter(h=>pos(h)<1e9).sort((a,b)=>pos(a)-pos(b));
+    const c1=mentioned[0]||cost,c2=mentioned[1]||sales;
+    if(c1&&c2&&c1!==c2){measure={name:"نسبة "+c1+" إلى "+c2,type:"ratio",c1,c2};basis=mentioned.length>=2?"rule":"fallback";
+      explain="النسبة = "+c1+" ÷ "+c2}
+  }
+  if(!measure){
+    const ranked=matchColumnsScored(text,nums);
+    const col=ranked.length?ranked[0].h:(sales||nums[0]);
+    basis=ranked.length?(ranked[0].exact?"exact":"synonym"):"fallback";
+    if(/متوسط|average|avg/i.test(text)&&col){measure={name:"متوسط "+col,type:"avg",c1:col,c2:""};agg="avg";explain="متوسط "+col}
+    else if(/وسيط|median/i.test(text)&&col){measure={name:"وسيط "+col,type:"median",c1:col,c2:""};agg="avg";explain="وسيط "+col+" (القيمة الوسطى، أقل تأثراً بالقيم الشاذة من المتوسط)"}
+    else if(/أعلى قيمة|اكبر قيمة|أكبر قيمة|الحد الأقصى|max(imum)?/i.test(text)&&col){measure={name:"أعلى "+col,type:"max",c1:col,c2:""};explain="أعلى قيمة في "+col}
+    else if(/أدنى قيمة|اقل قيمة|أقل قيمة|الحد الأدنى|min(imum)?/i.test(text)&&col){measure={name:"أدنى "+col,type:"min",c1:col,c2:""};explain="أدنى قيمة في "+col}
+    else if(/مميز|مميزين|distinct|unique/i.test(text)){
+      const beforeDim=text.split(/حسب|لكل|per|by/i)[0];
+      const dc=matchColumn(beforeDim,t.headers)||matchColumn(text,t.headers)||col;
+      if(dc){measure={name:"عدد "+dc+" المميزة",type:"distinct",c1:dc,c2:""};explain="عدد القيم المميزة في "+dc}}
+    else if(/عدد|كم|count/i.test(text)&&!/مبيعات|مبلغ|قيمة/.test(text)){
+      measure={name:"عدد الصفوف",type:"count",c1:"",c2:""};agg="count";explain="عدد الصفوف";basis="rule"}
+    else if(col){measure={name:"إجمالي "+col,type:"sum",c1:col,c2:""};explain="إجمالي "+col}
+    var rankedNums=ranked;
+  }
+  if(!measure)return null;
+  const check=validateMeasure(t,measure);
+  let confidence=basis==="exact"?95:basis==="synonym"?80:basis==="rule"?85:45;
+  if(dim&&dimMatch&&!dimMatch.exact&&!dimMatch.synonym)confidence-=10;
+  if(typeof rankedNums!=="undefined"&&rankedNums.length>1&&rankedNums[0].score-rankedNums[1].score<=5)confidence-=20;
+  if(check.warnings.length)confidence-=10;
+  confidence=Math.max(20,Math.min(98,confidence));
+  return{measure,dim,agg,explain,confidence,check,
+    chart:/اتجاه|زمن|شهري|نمو|trend|growth/i.test(text)?"line":null,
+    top:/أعلى|الأعلى|أفضل|top|best/i.test(text)?"5":null};
+}
+
+/* حمولة الذكاء الاصطناعي: سؤال + أسماء أعمدة وأنواعها فقط. لا صفوف، لا قيم، لا عدد صفوف */
+function makeAiPayload(question,columns){
+  return{question:String(question||"").trim(),
+    columns:columns.map(c=>({name:c.name,type:c.type}))};
+}
+/* تحقق دفاعي في المتصفح من رد النموذج قبل عرضه: قائمة بيضاء وحذف أي حقول زائدة */
+function validateAiIntent(intent,columns){
+  const types=["sum","avg","count","distinct","ratio","margin","diff","max","min","median"];
+  if(!intent||typeof intent!=="object")return{ok:false,error:"رد غير مفهوم من الذكاء الاصطناعي."};
+  const names=new Map(columns.map(c=>[c.name,c.type]));
+  const m=intent.measure;
+  if(!m||!types.includes(m.type))return{ok:false,error:"نوع مقياس غير مسموح في الرد."};
+  const need2=["ratio","margin","diff"].includes(m.type);
+  const c1=m.c1||"",c2=m.c2||"";
+  if(m.type!=="count"){
+    if(!names.has(c1))return{ok:false,error:"الرد ذكر عموداً غير موجود في بياناتك، فرفضته الأداة."};
+    if(m.type!=="distinct"&&names.get(c1)!=="number")return{ok:false,error:"العمود الأساسي في الرد ليس رقمياً."};
+  }
+  if(need2){
+    if(!names.has(c2)||names.get(c2)!=="number")return{ok:false,error:"العمود الثاني في الرد غير صالح."};
+    if(c1===c2)return{ok:false,error:"الرد كرر العمود نفسه في المعادلة."};
+  }
+  const dim=intent.dim||null;
+  if(dim!==null&&!names.has(dim))return{ok:false,error:"بُعد التقسيم في الرد غير موجود في بياناتك."};
+  const agg=intent.agg||"sum";
+  if(!["sum","avg","count"].includes(agg))return{ok:false,error:"تجميع غير مسموح في الرد."};
+  const conf=intent.confidence;
+  if(typeof conf!=="number"||!(conf>=0&&conf<=100))return{ok:false,error:"درجة ثقة غير صالحة في الرد."};
+  const explain=typeof intent.explain==="string"&&intent.explain.length<=300?intent.explain:"";
+  const name=typeof m.name==="string"&&m.name.trim()&&m.name.length<=80?m.name:"مقياس من طلبك";
+  return{ok:true,intent:{measure:{name,type:m.type,c1,c2:need2?c2:""},dim,agg,explain,confidence:conf}};
+}
+/* INTENT-CORE-END */
+let pendingIntent=null;
+function intentExample(btn){$("intentText").value=btn.textContent.replace(/^مثال:\s*/,"");applyIntent()}
+function intentValueShown(p){
+  const v=p.check.value;
+  return (p.measure.type==="margin"||p.measure.type==="ratio")&&v!==null?(v*100).toFixed(1)+"%":fmtN(v);
+}
+function applyIntent(){
+  const text=$("intentText").value.trim(),out=$("intentOut");
+  const t=enrichedTable();
+  if(!t.headers.length){out.innerHTML='<p class="err">أضف بياناتك أولاً في المرحلة الأولى، ثم اكتب طلبك.</p>';return}
+  if(!text){out.innerHTML='<p class="err">اكتب ماذا تريد أن تعرف، مثال: هامش الربح حسب المدينة.</p>';return}
+  const p=parseIntent(text,t);
+  if(!p){out.innerHTML='<p class="err">لم أتعرف على عمود رقمي في طلبك. جرّب ذكر اسم العمود كما هو، مثال: إجمالي المبيعات حسب المدينة.</p><button class="alt" onclick="askAiPreview()">أو اسأل الذكاء الاصطناعي (معاينة وموافقة أولاً)</button>';return}
+  pendingIntent=p;renderIntentConfirmation(t);
+}
+function renderIntentConfirmation(t){
+  const p=pendingIntent,out=$("intentOut"),m=p.measure;
+  const nums=t.headers.filter((h,j)=>isNumericCol(t,j)&&!isIdCol(h));
+  const dims=t.headers.filter((h,j)=>!isNumericCol(t,j)&&!isDateCol(t,j));
+  const opts=(arr,sel)=>arr.map(h=>'<option'+(h===sel?" selected":"")+'>'+esc(h)+'</option>').join("");
+  const need2=["ratio","margin","diff"].includes(m.type);
+  const confLabel=p.confidence>=85?"عالية":p.confidence>=65?"متوسطة":"منخفضة — راجع بعناية";
+  out.innerHTML='<div class="rec"><b>قبل التطبيق، تأكد أن هذا ما تقصده:</b>'+(p.source==="ai"?'<br>هذا فهم الذكاء الاصطناعي لسؤالك — راجعه كأي اقتراح، ولا يُطبق إلا بتأكيدك.':'')+'<br>'+
+    '• المقياس: <b>'+esc(m.name)+'</b><br>• المعادلة: '+esc(p.explain)+
+    (p.dim?'<br>• مقسّماً حسب: <b>'+esc(p.dim)+'</b>':'')+
+    '<br>• النتيجة التجريبية من بياناتك الآن: <b>'+esc(intentValueShown(p))+'</b>'+
+    '<br>• ثقة الفهم: '+p.confidence+'% ('+confLabel+')'+
+    (p.check.errors.length?'<br><span class="err">⛔ '+p.check.errors.map(esc).join('<br>⛔ ')+'</span>':'')+
+    (p.check.warnings.length?'<br>⚠ '+p.check.warnings.map(esc).join('<br>⚠ '):'')+
+    '<br><span dir="ltr">'+esc(measureDax(m))+'</span>'+
+    '<div class="grid" style="margin-top:10px">'+
+    (m.type!=="count"?'<div><label>العمود الأساسي (صحّحه إن أخطأت)</label><select id="intentC1" onchange="correctIntent()">'+opts(m.type==="distinct"?t.headers:nums,m.c1)+'</select></div>':'')+
+    (need2?'<div><label>العمود الثاني</label><select id="intentC2" onchange="correctIntent()">'+opts(nums,m.c2)+'</select></div>':'')+
+    '<div><label>التقسيم حسب</label><select id="intentDim" onchange="correctIntent()"><option value="">بدون تقسيم</option>'+opts(dims,p.dim)+'</select></div></div>'+
+    '<div class="row" style="margin-top:10px"><button '+(p.check.ok?'':'disabled ')+'onclick="confirmIntent()">نعم، هذا ما أقصده — طبّق</button>'+
+    '<button class="alt" onclick="cancelIntent()">لا، سأعدّل السؤال</button></div>'+
+    '<p class="hint">لم يُطبق شيء بعد في التحليل أو Dashboard.</p></div>';
+}
+function correctIntent(){
+  const t=enrichedTable(),p=pendingIntent;if(!p)return;
+  if($("intentC1"))p.measure.c1=$("intentC1").value;
+  if($("intentC2"))p.measure.c2=$("intentC2").value;
+  p.dim=$("intentDim").value||null;
+  p.check=validateMeasure(t,p.measure);p.confidence=98;
+  renderIntentConfirmation(t);
+}
+function cancelIntent(){pendingIntent=null;$("intentOut").innerHTML='<p class="hint">أُلغي الطلب، ولم يُطبق شيء. عدّل سؤالك وحاول مرة أخرى.</p>';$("intentText").focus()}
+function confirmIntent(){
+  const p=pendingIntent;if(!p||!p.check.ok)return;
+  const t=enrichedTable(),m=p.measure;
+  const nums=t.headers.filter((h,j)=>isNumericCol(t,j)&&!isIdCol(h));
+  const sales=nums.find(h=>/(مبيعات|إيراد|ايراد|sales|revenue)/i.test(h));
+  if(!userMeasures.some(x=>x.name===m.name&&x.type===m.type&&x.c1===m.c1&&x.c2===m.c2))userMeasures.push(m);
+  const baseCol=(m.type==="margin"||m.type==="diff"||m.type==="ratio")?m.c1:(m.c1&&nums.includes(m.c1)?m.c1:(sales||nums[0]));
+  if(p.dim){$("aDim").value=p.dim;$("dbDim").value=p.dim}
+  if(baseCol){$("aMeasure").value=baseCol;$("dbMeasure").value=baseCol}
+  $("dbAgg").value=p.agg;
+  if(p.top)$("dbTop").value=p.top;
+  if(p.chart)$("dbChartType").value=p.chart;
+  renderMeasures();runAnalysis();buildDashboard();
+  $("intentOut").innerHTML='<div class="rec"><b>طُبّق بعد تأكيدك:</b> '+esc(p.explain)+(p.dim?" حسب "+esc(p.dim):"")+
+    '.<br>النتيجة الآن: <b>'+esc(intentValueShown(p))+'</b><br>طُبّق في التحليل وDashboard أسفل الصفحة.'+
+    '<br><span dir="ltr">'+esc(measureDax(m))+'</span></div>';
+  pendingIntent=null;
+}
+/* إرسال للذكاء الاصطناعي عبر وسيط ORMITA الآمن: لا مفتاح في المتصفح،
+   والحمولة سؤال وأسماء أعمدة وأنواعها فقط، وبموافقة صريحة قبل كل إرسال */
+const AI_PROXY_URL="/api/intent"; /* يُنشر الوسيط خلف نفس النطاق؛ المفتاح على الخادم فقط */
+let pendingAiPayload=null,aiSending=false;
+function buildAiPayload(){
+  const t=enrichedTable();
+  return makeAiPayload($("intentText").value,
+    t.headers.map((h,j)=>({name:h,type:isDateCol(t,j)?"date":isNumericCol(t,j)?"number":"text"})));
+}
+function invalidateAiPreview(){
+  if(pendingAiPayload&&pendingAiPayload.question!==$("intentText").value.trim()){
+    pendingAiPayload=null;
+    $("aiOut").innerHTML='<p class="hint">عدّلت سؤالك، فأُلغيت المعاينة السابقة. اضغط زر الذكاء الاصطناعي لمعاينة جديدة قبل أي إرسال.</p>';
+  }
+}
+function askAiPreview(){
+  const out=$("aiOut"),t=enrichedTable();
+  if(!t.headers.length){out.innerHTML='<p class="err">أضف بياناتك أولاً في المرحلة الأولى، ثم اكتب طلبك.</p>';return}
+  if(!$("intentText").value.trim()){out.innerHTML='<p class="err">اكتب سؤالك أولاً في خانة الطلب أعلاه.</p>';$("intentText").focus();return}
+  pendingAiPayload=buildAiPayload();
+  out.innerHTML='<div class="rec"><b>معاينة حرفية: هذا فقط ما سيُرسل</b>'+
+    '<pre dir="ltr" style="white-space:pre-wrap">'+esc(JSON.stringify(pendingAiPayload,null,2))+'</pre>'+
+    '<p class="hint">لا صفوف ولا قيم بيانات في هذه الحمولة، ولا عدد صفوف. سؤالك يُرسل كما كتبته حرفياً، فاحذف منه أي اسم أو مبلغ حساس قبل الموافقة. أسماء الأعمدة ظاهرة أعلاه كما ستُرسل.</p>'+
+    '<label style="display:block;margin:10px 0"><input type="checkbox" id="aiConsent" onchange="$(\'aiSendBtn\').disabled=!this.checked"> أوافق على إرسال ما في هذه المعاينة فقط، هذه المرة فقط</label>'+
+    '<div class="row"><button id="aiSendBtn" disabled onclick="sendAiIntent()">أرسل الآن</button>'+
+    '<button class="alt" onclick="cancelAiSend()">إلغاء — لا ترسل شيئاً</button></div></div>';
+}
+function cancelAiSend(){
+  pendingAiPayload=null;
+  $("aiOut").innerHTML='<p class="hint">أُلغي الإرسال، ولم يغادر شيء جهازك.</p>';
+}
+async function sendAiIntent(){
+  const out=$("aiOut");
+  if(aiSending||!pendingAiPayload)return;
+  if(!$("aiConsent")||!$("aiConsent").checked){out.innerHTML='<p class="err">يلزم تأشير الموافقة قبل الإرسال.</p>';return}
+  if(pendingAiPayload.question!==$("intentText").value.trim()){
+    pendingAiPayload=null;
+    out.innerHTML='<p class="err">تغيّر سؤالك بعد المعاينة، فلم يُرسل شيء. عاين من جديد ووافق.</p>';return}
+  const payload=pendingAiPayload;
+  pendingAiPayload=null; /* الموافقة لمرة واحدة وتُستهلك الآن */
+  aiSending=true;
+  out.innerHTML='<p class="hint">جارٍ إرسال المعاينة التي وافقت عليها فقط…</p>';
+  try{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),35000);
+    let res;
+    try{
+      res=await fetch(AI_PROXY_URL,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(payload),credentials:"omit",cache:"no-store",
+        referrerPolicy:"no-referrer",signal:ctrl.signal});
+    }finally{clearTimeout(timer)}
+    let data=null;try{data=await res.json()}catch(e){}
+    if(!res.ok){
+      const msg=res.status===503?"الذكاء الاصطناعي غير مفعّل بعد على خادم ORMITA. طلبك لم يُرسل لأي نموذج، والقواعد المحلية تعمل كما هي.":
+        res.status===429?"طلبات كثيرة في وقت قصير؛ انتظر دقيقة ثم عاين ووافق من جديد.":
+        (data&&data.error)||"تعذر الإرسال الآن؛ لم يُطبق شيء.";
+      out.innerHTML='<p class="err">'+esc(msg)+'</p>';return;
+    }
+    const v=validateAiIntent(data&&data.intent,payload.columns);
+    if(!v.ok){out.innerHTML='<p class="err">'+esc(v.error)+' لم يُطبق شيء.</p>';return}
+    const t=enrichedTable(),it=v.intent;
+    pendingIntent={measure:it.measure,dim:it.dim,agg:it.agg,
+      explain:it.explain||it.measure.name,confidence:it.confidence,
+      check:validateMeasure(t,it.measure),chart:null,top:null,source:"ai"};
+    out.innerHTML='<p class="hint">وصل فهم الذكاء الاصطناعي. راجعه في بطاقة التأكيد أدناه — لم يُطبق شيء بعد.</p>';
+    renderIntentConfirmation(t);
+    $("intentOut").scrollIntoView({behavior:"smooth",block:"center"});
+  }catch(e){
+    out.innerHTML='<p class="err">تعذر الوصول لوسيط ORMITA الآن، فلم يصل سؤالك لأي نموذج. جرّب القواعد المحلية أو حاول لاحقاً بمعاينة وموافقة جديدتين.</p>';
+  }finally{aiSending=false}
+}
+function refreshAnalysisCols(){
+  const t=enrichedTable();if(!t.headers.length)return;
+  const dims=t.headers.filter((h,j)=>!isNumericCol(t,j)&&!isDateCol(t,j));
+  const nums=t.headers.filter((h,j)=>isNumericCol(t,j)&&!isIdCol(h));
+  const dates=t.headers.filter((h,j)=>isDateCol(t,j));
+  const fill=(id,arr,prefer)=>{const v=$(id).value;
+    $(id).innerHTML=arr.map(h=>"<option>"+esc(h)+"</option>").join("");
+    if(arr.includes(v))$(id).value=v;else if(prefer&&arr.includes(prefer))$(id).value=prefer};
+  fill("aDim",dims,dims.find(h=>/(مدينة|city|منطقة)/i.test(h))||dims[0]);
+  fill("aMeasure",nums,nums.find(h=>/(مبيعات|sales)/i.test(h))||nums[0]);
+  fill("aDate",["بدون تاريخ",...dates],dates[0]);
+}
+function runAnalysis(){
+  const t=enrichedTable();
+  if(!t.headers.length||!$("aMeasure").value){$("analysisOut").innerHTML="";return}
+  const di=t.headers.indexOf($("aDim").value),mi=t.headers.indexOf($("aMeasure").value);
+  const dateName=$("aDate").value,ti=t.headers.indexOf(dateName);
+  const vals=numVals(t,mi),d=describe(vals);
+  const entries=groupSum(t,di,mi),par=pareto(entries);
+  const top=entries[0]||["—",0],bottom=entries[entries.length-1]||["—",0];
+  // إحصاء وارتباطات
+  const numCols=t.headers.map((h,j)=>({h,j})).filter(x=>isNumericCol(t,x.j)&&!isIdCol(x.h));
+  let corrText="لا عمود رقمي ثانٍ للارتباط.";
+  let bestCorr=null;
+  numCols.filter(x=>x.j!==mi).forEach(x=>{
+    const pairs=t.rows.map(r=>[typeof r[mi]==="number"?r[mi]:parseNumber(r[mi]),
+      typeof r[x.j]==="number"?r[x.j]:parseNumber(r[x.j])]).filter(p=>p[0]!==null&&p[1]!==null);
+    if(pairs.length>=3){
+      const r=pearson(pairs.map(p=>p[0]),pairs.map(p=>p[1]));
+      const rho=spearman(pairs.map(p=>p[0]),pairs.map(p=>p[1]));
+      if(r!==null&&(!bestCorr||Math.abs(r)>Math.abs(bestCorr.r)))bestCorr={h:x.h,r,rho};
+    }});
+  if(bestCorr)corrText="أقوى ارتباط لـ"+$("aMeasure").value+" مع "+bestCorr.h+
+    ": Pearson r="+bestCorr.r.toFixed(2)+"، Spearman ρ="+(bestCorr.rho===null?"—":bestCorr.rho.toFixed(2))+
+    (Math.abs(bestCorr.r)>=0.7?" (قوي)":Math.abs(bestCorr.r)>=0.4?" (متوسط)":" (ضعيف)")+" — ارتباط لا يعني سببية.";
+  $("statsOut").innerHTML='<div class="scroll"><table><tr><th>إحصاء '+esc($("aMeasure").value)+'</th><th>القيمة</th></tr>'+
+    [["العدد",d.n],["المجموع",fmtN(d.sum)],["المتوسط",fmtN(d.mean)],["الوسيط",fmtN(d.median)],
+     ["الانحراف المعياري",fmtN(d.sd)],["معامل الاختلاف CV",fmtN(d.cv)],
+     ["الأدنى / الأعلى",fmtN(d.min)+" / "+fmtN(d.max)],
+     ["الربيع الأول Q1 / الثالث Q3",fmtN(d.q1)+" / "+fmtN(d.q3)],
+     ["قيم شاذة (IQR)",d.outliers]].map(([k,v])=>"<tr><td>"+k+"</td><td>"+v+"</td></tr>").join("")+
+    "</table></div><p class='hint'>"+esc(corrText)+"</p>";
+  // تشخيصي: مساهمة الفئات في تغير آخر فترتين
+  let diag=["Pareto: "+par.count+" من "+entries.length+" فئة في "+esc($("aDim").value)+
+    " تصنع "+Math.round(par.share*100)+"% من الإجمالي.",
+    "الفجوة بين الأعلى ("+top[0]+": "+fmtN(top[1])+") والأدنى ("+bottom[0]+": "+fmtN(bottom[1])+")."];
+  let declineSeg=null,growth=null;
+  if(ti>=0){
+    const months={};
+    t.rows.forEach(r=>{const m=String(r[ti]).slice(0,7);const n=typeof r[mi]==="number"?r[mi]:parseNumber(r[mi]);
+      if(m&&n!==null)months[m]=(months[m]||0)+n});
+    const ms=Object.keys(months).sort();
+    if(ms.length>=2){
+      const last=ms[ms.length-1],prev=ms[ms.length-2];
+      growth=months[prev]?(months[last]-months[prev])/Math.abs(months[prev]):null;
+      diag.push("آخر فترة "+last+": "+fmtN(months[last])+" مقابل "+prev+": "+fmtN(months[prev])+
+        (growth!==null?" ("+(growth>=0?"+":"")+Math.round(growth*100)+"%)":"")+".");
+      const seg={};
+      t.rows.forEach(r=>{const m=String(r[ti]).slice(0,7);const n=typeof r[mi]==="number"?r[mi]:parseNumber(r[mi]);
+        if(n===null)return;const k=String(r[di]||"غير معروف");seg[k]=seg[k]||{};
+        if(m===last)seg[k].last=(seg[k].last||0)+n;if(m===prev)seg[k].prev=(seg[k].prev||0)+n});
+      const deltas=Object.entries(seg).map(([k,v])=>[k,(v.last||0)-(v.prev||0)]).sort((a,b)=>a[1]-b[1]);
+      if(deltas.length&&deltas[0][1]<0){declineSeg=deltas[0];
+        diag.push("أكبر مساهم في التراجع: "+declineSeg[0]+" بمقدار "+fmtN(declineSeg[1])+".")}
+      const up=deltas[deltas.length-1];
+      if(up&&up[1]>0)diag.push("أكبر مساهم في النمو: "+up[0]+" بمقدار +"+fmtN(up[1])+".");
+    }
+  }
+  if(d.outliers)diag.push(d.outliers+" قيمة شاذة قد تشوّه المتوسط؛ الوسيط "+fmtN(d.median)+" أصدق هنا.");
+  // تنبؤي
+  let pred=["أضف عمود تاريخ بفترات متعددة لتفعيل التنبؤ بالاتجاه."],forecast=null;
+  if(ti>=0){
+    const months={};
+    t.rows.forEach(r=>{const m=String(r[ti]).slice(0,7);const n=typeof r[mi]==="number"?r[mi]:parseNumber(r[mi]);
+      if(m&&n!==null)months[m]=(months[m]||0)+n});
+    const ms=Object.keys(months).sort();
+    if(ms.length>=3){
+      const reg=linreg(ms.map((_,i)=>i),ms.map(m=>months[m]));
+      forecast=[reg.predict(ms.length),reg.predict(ms.length+1),reg.predict(ms.length+2)];
+      pred=["اتجاه خطي على "+ms.length+" فترة: الميل "+fmtN(reg.slope)+" لكل فترة، R²="+reg.r2.toFixed(2)+".",
+        "توقع الفترات الثلاث القادمة: "+forecast.map(fmtN).join(" ← ")+".",
+        reg.r2>=0.7?"الاتجاه متماسك نسبياً، لكنه لا يلتقط الموسمية أو الصدمات.":
+        reg.r2>=0.4?"الاتجاه متوسط القوة؛ اعتبر التوقع نطاقاً لا رقماً مؤكداً.":
+        "R² منخفض: الاتجاه ضعيف، لا تبنِ قراراً كبيراً على هذا التوقع وحده."];
+    }else pred=["فترتان أو أقل لا تكفيان لاتجاه موثوق؛ اجمع 3 فترات فأكثر."];
+  }
+  // توصيفي
+  const recs=[];
+  recs.push("ركّز الموارد على "+top[0]+" (الأعلى في "+$("aDim").value+") مع حماية هامشه، فهو محرك النتيجة الأول.");
+  if(par.count<=Math.max(1,entries.length*0.3)&&entries.length>=4)
+    recs.push("التركيز عالٍ: "+par.count+" فئة تصنع أغلب النتيجة؛ ضع خطة بديل لو تراجعت إحداها.");
+  if(declineSeg)recs.push("افتح تحقيقاً تشغيلياً في "+declineSeg[0]+": تراجعه "+fmtN(Math.abs(declineSeg[1]))+" في آخر فترة؛ حدد السبب والمالك وموعد المراجعة.");
+  if(growth!==null&&growth<-0.1)recs.push("التراجع الأخير "+Math.round(Math.abs(growth)*100)+"% يستحق إجراءً قبل الفترة القادمة، لا انتظاراً.");
+  if(d.outliers)recs.push("راجع "+d.outliers+" قيمة شاذة في المصدر قبل اعتماد أي هدف أو مكافأة مبنية على المتوسط.");
+  if(bestCorr&&Math.abs(bestCorr.r)>=0.4)
+    recs.push("راقب "+bestCorr.h+" كمؤشر مبكر مرتبط بـ"+$("aMeasure").value+"، وتحقق من آلية التأثير قبل تحويله إلى رافعة قرار.");
+  if(forecast)recs.push("خطط للفترة القادمة حول "+fmtN(forecast[0])+" مع هامش أمان، وراجع التوقع عند وصول بيانات الفترة الفعلية.");
+  const badPhones=sources.reduce((a,s)=>a+s.report.badPhones,0);
+  if(badPhones)recs.push("أصلح "+badPhones+" رقم جوال غير صالح في المصدر؛ كل رقم خاطئ عميل لا يصله تواصلك.");
+  const box=(title,items)=>'<div class="box"><h3>'+title+"</h3><ul>"+items.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul></div>";
+  const descriptive=[
+    "إجمالي "+$("aMeasure").value+": "+fmtN(d.sum)+" على "+d.n+" قيمة، متوسطها "+fmtN(d.mean)+" ووسيطها "+fmtN(d.median)+".",
+    "الأعلى حسب "+$("aDim").value+": "+top[0]+" بـ"+fmtN(top[1])+
+      (d.sum?" ("+Math.round(top[1]/d.sum*100)+"% من الإجمالي)":"")+".",
+    "التشتت: انحراف معياري "+fmtN(d.sd)+" وCV="+fmtN(d.cv)+
+      (d.cv>0.5?" — تقلب عالٍ يستحق الانتباه.":" — تقلب محتمل.")];
+  $("analysisOut").innerHTML=
+    box("١) وصفي — ماذا حدث؟",descriptive)+
+    box("٢) تشخيصي — لماذا؟",diag)+
+    box("٣) تنبؤي — ماذا سيحدث؟",pred)+
+    box("٤) توصيفي — ماذا نفعل؟",recs.slice(0,3));
+  $("recOut").innerHTML='<div class="rec"><b>التوصيات الكاملة (قرارك النهائي):</b><ul style="margin:6px 0;padding-inline-start:18px">'+
+    recs.map(r=>"<li>"+esc(r)+"</li>").join("")+"</ul></div>";
+  lastReportText="تقرير ORMITA BI Studio\n\nوصفي:\n- "+descriptive.join("\n- ")+
+    "\n\nتشخيصي:\n- "+diag.join("\n- ")+"\n\nتنبؤي:\n- "+pred.join("\n- ")+
+    "\n\nتوصيات:\n- "+recs.join("\n- ")+"\n\n"+corrText;
+  lastAnalysis={descriptive,diag,pred,recs,corrText,dim:$("aDim").value,measure:$("aMeasure").value};
+  buildDashboard();
+}
+function downloadReport(){
+  if(!lastReportText)runAnalysis();
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+lastReportText],{type:"text/plain"}));
+  a.download="ormita-analysis-report.txt";a.click();
+}
+
+/* ===== المرحلة ٣: Dashboard ===== */
+function dbColumns(t){
+  const dims=t.headers.filter((h,j)=>!isNumericCol(t,j)&&!isDateCol(t,j));
+  const nums=t.headers.filter((h,j)=>isNumericCol(t,j)&&!isIdCol(h));
+  const dates=t.headers.filter((h,j)=>isDateCol(t,j));
+  return{dims,nums,dates};
+}
+function fillSelect(id,arr,preferred){
+  const el=$(id),v=el.value;
+  el.innerHTML=arr.map(h=>'<option value="'+esc(h)+'">'+esc(h)+'</option>').join("");
+  if(arr.includes(v))el.value=v;else if(preferred&&arr.includes(preferred))el.value=preferred;
+}
+function populateDashboardControls(t){
+  const sig=t.headers.join("\u0001");
+  const{dims,nums,dates}=dbColumns(t);
+  const analysisDim=lastAnalysis&&dims.includes(lastAnalysis.dim)?lastAnalysis.dim:null;
+  const analysisMeasure=lastAnalysis&&nums.includes(lastAnalysis.measure)?lastAnalysis.measure:null;
+  fillSelect("dbDim",dims.length?dims:t.headers,analysisDim||dims.find(h=>/(مدينة|city|منطقة|فئة|category)/i.test(h))||dims[0]);
+  fillSelect("dbMeasure",nums.length?nums:t.headers,analysisMeasure||nums.find(h=>/(مبيعات|sales|إيراد|revenue)/i.test(h))||nums[0]);
+  fillSelect("dbDate",["بدون تاريخ",...dates],dates[0]||"بدون تاريخ");
+  if(sig!==dashboardSignature){
+    dashboardSignature=sig;
+    const filterDims=dims.filter(h=>!isPhoneCol(h)&&!isIdCol(h)).filter(h=>{
+      const j=t.headers.indexOf(h),vals=new Set(t.rows.map(r=>String(r[j]??"")).filter(Boolean));
+      return vals.size>=2&&vals.size<=30;
+    }).slice(0,4);
+    $("dbFilters").innerHTML=
+      filterDims.map(h=>{
+        const j=t.headers.indexOf(h);
+        const vals=[...new Set(t.rows.map(r=>String(r[j]??"")).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ar"));
+        return '<div><label>'+esc(h)+'</label><select data-db-filter="'+esc(h)+'"><option value="">الكل</option>'+
+          vals.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("")+"</select></div>";
+      }).join("")+
+      '<div><label>من تاريخ</label><input type="date" id="dbFrom"></div>'+
+      '<div><label>إلى تاريخ</label><input type="date" id="dbTo"></div>'+
+      '<div><label>بحث داخل الصفوف</label><input id="dbSearch" placeholder="اكتب كلمة..."></div>';
+    document.querySelectorAll("[data-db-filter]").forEach(el=>{
+      el.value=dashboardFilterValues[el.dataset.dbFilter]||"";
+      el.addEventListener("change",()=>{dashboardFilterValues[el.dataset.dbFilter]=el.value;buildDashboard()});
+    });
+    ["dbFrom","dbTo","dbSearch"].forEach(id=>$(id).addEventListener("input",buildDashboard));
+  }
+}
+function filteredDashboardTable(t){
+  let rows=t.rows;
+  document.querySelectorAll("[data-db-filter]").forEach(el=>{
+    if(!el.value)return;
+    const j=t.headers.indexOf(el.dataset.dbFilter);
+    rows=rows.filter(r=>String(r[j]??"")===el.value);
+  });
+  const dateName=$("dbDate").value,ti=t.headers.indexOf(dateName);
+  const from=$("dbFrom")?.value,to=$("dbTo")?.value;
+  if(ti>=0&&(from||to))rows=rows.filter(r=>{
+    const d=String(r[ti]||"").slice(0,10);
+    return(!from||d>=from)&&(!to||d<=to);
+  });
+  const q=($("dbSearch")?.value||"").trim().toLowerCase();
+  if(q)rows=rows.filter(r=>r.some(c=>String(c??"").toLowerCase().includes(q)));
+  return{headers:t.headers,rows};
+}
+function aggregateEntries(t,di,mi,agg){
+  const groups={};
+  t.rows.forEach(r=>{
+    const k=String(r[di]??"").trim()||"غير معروف";
+    const n=typeof r[mi]==="number"?r[mi]:parseNumber(r[mi]);
+    groups[k]=groups[k]||{sum:0,count:0,rows:0};
+    groups[k].rows++;
+    if(n!==null){groups[k].sum+=n;groups[k].count++}
+  });
+  return Object.entries(groups).map(([k,g])=>[k,
+    agg==="count"?g.rows:agg==="avg"?(g.count?g.sum/g.count:0):g.sum,g.rows])
+    .sort((a,b)=>b[1]-a[1]);
+}
+function trendEntries(t,ti,mi,agg){
+  if(ti<0)return[];
+  const groups={};
+  t.rows.forEach(r=>{
+    const k=String(r[ti]||"").slice(0,7);if(!/^\d{4}-\d{2}$/.test(k))return;
+    const n=typeof r[mi]==="number"?r[mi]:parseNumber(r[mi]);
+    groups[k]=groups[k]||{sum:0,count:0,rows:0};groups[k].rows++;
+    if(n!==null){groups[k].sum+=n;groups[k].count++}
+  });
+  return Object.keys(groups).sort().map(k=>{const g=groups[k];
+    return[k,agg==="count"?g.rows:agg==="avg"?(g.count?g.sum/g.count:0):g.sum]});
+}
+const dbColors=["#0e7c86","#f2a541","#2f6f9f","#137547","#8e5ea2","#c0392b","#5b7186","#d4a017"];
+function svgBars(entries){
+  const max=Math.max(...entries.map(e=>Math.abs(e[1])),1),w=760,rowH=42,h=Math.max(120,entries.length*rowH+20);
+  return '<svg class="db-chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="رسم أعمدة">'+
+    entries.map((e,i)=>{const y=12+i*rowH,bw=Math.max(3,Math.abs(e[1])/max*430);
+      return '<g class="clickable" onclick="focusCat(\''+esc(String(e[0]).replace(/'/g,"\\'"))+'\')"><title>اضغط لتركيز '+esc(e[0])+'</title><text x="745" y="'+(y+19)+'" text-anchor="end" font-size="14" fill="currentColor">'+esc(e[0])+'</text>'+
+      '<rect x="'+(560-bw)+'" y="'+y+'" width="'+bw+'" height="24" rx="6" fill="'+dbColors[i%dbColors.length]+'"/>'+
+      '<text x="552" y="'+(y+18)+'" text-anchor="end" font-size="13" font-weight="700" fill="#fff">'+esc(fmtN(e[1]))+'</text></g>'}).join("")+"</svg>";
+}
+function svgLine(entries){
+  if(entries.length<2)return '<div class="db-empty">الاتجاه يحتاج فترتين زمنيتين على الأقل.</div>';
+  const w=760,h=300,pad=48,vals=entries.map(e=>e[1]),min=Math.min(...vals,0),max=Math.max(...vals,1);
+  const x=i=>w-pad-(i*(w-pad*2)/(entries.length-1));
+  const y=v=>h-42-((v-min)/((max-min)||1))*(h-82);
+  const pts=entries.map((e,i)=>x(i)+","+y(e[1])).join(" ");
+  return '<svg class="db-chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="رسم اتجاه زمني">'+
+    '<line x1="'+pad+'" y1="'+(h-42)+'" x2="'+(w-pad)+'" y2="'+(h-42)+'" stroke="#b9cbd6"/>'+
+    '<polyline points="'+pts+'" fill="none" stroke="#0e7c86" stroke-width="4" stroke-linejoin="round"/>'+
+    entries.map((e,i)=>'<circle cx="'+x(i)+'" cy="'+y(e[1])+'" r="5" fill="#f2a541"><title>'+esc(e[0])+": "+esc(fmtN(e[1]))+'</title></circle>'+
+      '<text x="'+x(i)+'" y="'+(h-14)+'" text-anchor="middle" font-size="12" fill="currentColor">'+esc(e[0])+'</text>').join("")+"</svg>";
+}
+function svgDonut(entries){
+  const total=entries.reduce((a,e)=>a+Math.max(0,e[1]),0);
+  if(!total)return '<div class="db-empty">الحصص تحتاج قيماً موجبة.</div>';
+  let angle=-Math.PI/2;const cx=190,cy=170,r=125,inner=68;
+  const paths=entries.map((e,i)=>{
+    const frac=Math.max(0,e[1])/total,a2=angle+frac*Math.PI*2,large=frac>0.5?1:0;
+    const p=(rad,a)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
+    const [x1,y1]=p(r,angle),[x2,y2]=p(r,a2),[x3,y3]=p(inner,a2),[x4,y4]=p(inner,angle);
+    angle=a2;
+    return '<path d="M'+x1+' '+y1+' A'+r+' '+r+' 0 '+large+' 1 '+x2+' '+y2+' L'+x3+' '+y3+' A'+inner+' '+inner+' 0 '+large+' 0 '+x4+' '+y4+' Z" fill="'+dbColors[i%dbColors.length]+'"><title>'+esc(e[0])+": "+Math.round(frac*100)+'%</title></path>';
+  }).join("");
+  return '<svg class="db-chart" viewBox="0 0 760 340" role="img" aria-label="رسم حصص">'+paths+
+    '<text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="15" fill="currentColor">الإجمالي</text>'+
+    '<text x="'+cx+'" y="'+(cy+24)+'" text-anchor="middle" font-size="21" font-weight="800" fill="currentColor">'+esc(fmtN(total))+'</text>'+
+    entries.map((e,i)=>'<rect x="390" y="'+(34+i*34)+'" width="14" height="14" rx="3" fill="'+dbColors[i%dbColors.length]+'"/>'+
+      '<text x="710" y="'+(47+i*34)+'" text-anchor="end" font-size="14" fill="currentColor">'+esc(e[0])+" — "+Math.round(Math.max(0,e[1])/total*100)+'%</text>').join("")+"</svg>";
+}
+function dashboardRecommendations(entries,trend,dim,measure){
+  const recs=[],total=entries.reduce((a,e)=>a+e[1],0),top=entries[0],bottom=entries[entries.length-1];
+  if(top&&total)recs.push("الأولوية الأولى: "+top[0]+" يمثل "+Math.round(top[1]/total*100)+"% من "+measure+"؛ احمِ أداءه وراقب أي تراجع فيه أولاً.");
+  if(entries.length>=4&&bottom)recs.push("راجع "+bottom[0]+": مساهمته الأقل حالياً ("+fmtN(bottom[1])+")؛ حدد هل السبب طلب أم تسعير أم تنفيذ قبل زيادة الإنفاق عليه.");
+  if(trend.length>=2){
+    const last=trend[trend.length-1],prev=trend[trend.length-2];
+    const g=prev[1]?(last[1]-prev[1])/Math.abs(prev[1]):0;
+    recs.push(g>=0?"الاتجاه الأخير صاعد "+Math.round(g*100)+"%؛ ثبّت ما نجح واختبر التوسع بحذر.":
+      "الاتجاه الأخير متراجع "+Math.round(Math.abs(g)*100)+"%؛ افتح تحقيقاً في أسباب التراجع قبل الفترة القادمة.");
+    if(trend.length>=3){
+      const reg=linreg(trend.map((_,i)=>i),trend.map(e=>e[1]));
+      recs.push("التوقع الخطي للفترة القادمة "+fmtN(reg.predict(trend.length))+" مع R²="+reg.r2.toFixed(2)+"؛ استخدمه للتخطيط مع هامش أمان، لا كوعد.");
+    }
+  }
+  if(lastAnalysis&&lastAnalysis.measure===measure&&lastAnalysis.recs.length)
+    recs.push(lastAnalysis.recs[0]);
+  return[...new Set(recs)].slice(0,5);
+}
+
+function smartAlerts(t,entries,trend,dim,measure,total,margin,vals){
+  const a=[];const top=entries[0],bottom=entries.at(-1);
+  if(top&&total&&top[1]/total>=0.4)a.push({sev:"high",icon:"⚠️",title:"تركيز عالٍ في "+top[0],body:"يمثل "+fmtN(top[1]/total*100)+"% من "+measure+". أي تعثر فيه يضرب النتيجة كلها.",act:"الإجراء: خطة حماية له، وتنويع تدريجي لبقية "+dim+"."});
+  else if(top&&total)a.push({sev:"good",icon:"✅",title:"توزيع متوازن نسبياً",body:"الأعلى "+top[0]+" بحصة "+fmtN(top[1]/total*100)+"% فقط، فلا اعتماد خطير على فئة واحدة.",act:"الإجراء: راقب الحصة شهرياً وحافظ على التوازن."});
+  if(trend.length>=2&&trend.at(-2)[1]){
+    const g=(trend.at(-1)[1]-trend.at(-2)[1])/Math.abs(trend.at(-2)[1])*100;
+    if(g<=-10)a.push({sev:"high",icon:"📉",title:"تراجع حاد في آخر فترة",body:measure+" انخفض "+fmtN(Math.abs(g))+"% في "+trend.at(-1)[0]+" مقابل "+trend.at(-2)[0]+".",act:"الإجراء: افتح تحقيقاً فورياً في السبب قبل الفترة القادمة."});
+    else if(g>=10)a.push({sev:"good",icon:"📈",title:"نمو قوي في آخر فترة",body:measure+" ارتفع "+fmtN(g)+"% في "+trend.at(-1)[0]+".",act:"الإجراء: وثّق ما نجح وكرّره، وتأكد أن الطاقة تستوعب النمو."});
+    else a.push({sev:"med",icon:"➖",title:"حركة أخيرة هادئة",body:"تغير آخر فترة "+fmtN(g)+"% فقط.",act:"الإجراء: لا قرار كبيراً من فترة واحدة؛ راقب فترتين إضافيتين."});
+  }
+  if(margin!==null&&margin<0)a.push({sev:"high",icon:"🔴",title:"هامش ربح سالب",body:"الهامش الحالي "+fmtN(margin)+"%. التكلفة تتجاوز المبيعات في البيانات المعروضة.",act:"الإجراء: راجع التسعير والتكلفة فوراً، فئةً فئة."});
+  else if(margin!==null&&margin<10)a.push({sev:"med",icon:"🟠",title:"هامش ربح ضعيف",body:"الهامش "+fmtN(margin)+"% فقط، فهامش الأمان أمام أي ارتفاع تكلفة صغير.",act:"الإجراء: اختبر رفع سعر أو خفض تكلفة على فئة واحدة أولاً."});
+  else if(margin!==null)a.push({sev:"good",icon:"💰",title:"هامش ربح صحي",body:"الهامش الحالي "+fmtN(margin)+"%.",act:"الإجراء: احمِ الفئات الأعلى هامشاً عند أي خصومات."});
+  if(vals.length>=8){const d=describe(vals);
+    if(d.outliers)a.push({sev:"med",icon:"🔍",title:"قيم شاذة تحتاج مراجعة",body:d.outliers+" قيمة خارج النطاق المعتاد (IQR) في "+measure+". قد تكون خطأ إدخال أو صفقة استثنائية.",act:"الإجراء: راجعها قبل اعتماد القرار، ولا تحذفها صامتاً."});
+    if(d.cv>0.6)a.push({sev:"med",icon:"🌊",title:"تقلب مرتفع",body:"معامل التقلب "+d.cv.toFixed(2)+"، فالمتوسط وحده قد يضلّل.",act:"الإجراء: اعتمد الوسيط "+fmtN(d.median)+" بجانب المتوسط في قراراتك."});
+  }
+  const blanks=t.rows.length?t.headers.reduce((acc,h,j)=>acc+t.rows.filter(r=>String(r[j]??"").trim()==="").length,0):0;
+  const cells=t.rows.length*t.headers.length;
+  if(cells&&blanks/cells>0.1)a.push({sev:"med",icon:"🧩",title:"فراغات كثيرة في البيانات",body:fmtN(blanks/cells*100)+"% من الخلايا فارغة بعد الفلاتر، ما قد يضعف دقة بعض المؤشرات.",act:"الإجراء: أكمل الحقول الناقصة من مصدرها ثم حدّث اللوحة."});
+  if(entries.length>=4&&bottom&&total&&bottom[1]/total<0.03)a.push({sev:"med",icon:"🐢",title:bottom[0]+" شبه غائب",body:"حصته "+fmtN(bottom[1]/total*100)+"% فقط من "+measure+".",act:"الإجراء: قرر بوعي: تنشيط، إعادة تسعير، أو إيقاف."});
+  return a.slice(0,6);
+}
+function focusCat(name){focusCategory=focusCategory===name?"":name;buildDashboard();
+  document.getElementById("dbFocus")?.scrollIntoView({behavior:"smooth",block:"center"});}
+function presentDashboard(){const el=$("dbShell");
+  if(document.fullscreenElement)document.exitFullscreen();
+  else el.requestFullscreen?.();}
+function saveStatus(msg){const el=$("dbSaveStatus");if(el)el.textContent=msg;}
+function projectState(){return{app:"ORMITA BI Studio",version:1,savedAt:new Date().toISOString(),
+  sources,relationDecisions,userMeasures,dashboardFilterValues,focusCategory,
+  controls:Object.fromEntries(["dbTitle","dbDim","dbMeasure","dbDate","dbAgg","dbChartType","dbTop","dbTheme","dbLayout"].map(id=>[id,$(id)?.value||""]))};}
+function applyProject(st){
+  if(!st||st.app!=="ORMITA BI Studio"||!Array.isArray(st.sources))throw new Error("bad project");
+  sources=st.sources;relationDecisions=st.relationDecisions||{};userMeasures=st.userMeasures||[];
+  dashboardFilterValues=st.dashboardFilterValues||{};focusCategory=st.focusCategory||"";
+  dashboardSignature="";refresh();
+  Object.entries(st.controls||{}).forEach(([id,v])=>{if($(id)&&v)$(id).value=v});
+  buildDashboard();
+}
+function saveProjectFile(){downloadBlob(JSON.stringify(projectState(),null,2),"application/json","ormita-bi-project.json");
+  saveStatus("حُفظ ملف المشروع على جهازك. يحتوي بياناتك وإعداداتك، فاحفظه في مكان آمن.");}
+async function loadProjectFile(input){const f=input.files[0];if(!f)return;
+  try{applyProject(JSON.parse(await f.text()));saveStatus("فُتح المشروع بنجاح واستُعيدت إعداداته.");}
+  catch(e){saveStatus("لم نستطع فتح هذا الملف. تأكد أنه ملف مشروع ORMITA BI Studio.");}
+  input.value="";}
+function saveProjectBrowser(){try{localStorage.setItem("ormita-bi-project",JSON.stringify(projectState()));
+  saveStatus("حُفظ المشروع في هذا المتصفح على هذا الجهاز فقط. احذفه من الزر المجاور متى شئت.");}
+  catch(e){saveStatus("تعذر الحفظ في المتصفح، ربما لامتلاء المساحة. احفظ ملف مشروع بدلاً من ذلك.");}}
+function clearProjectBrowser(){localStorage.removeItem("ormita-bi-project");saveStatus("حُذف حفظ المتصفح.");}
+async function copyDashboardSummary(){
+  if(!lastDashboardSummary)buildDashboard();
+  try{await navigator.clipboard.writeText(lastDashboardSummary);saveStatus("نُسخ ملخص اللوحة. الصقه في بريدك أو رسالتك.");}
+  catch(e){saveStatus("تعذر النسخ التلقائي في هذا المتصفح. صدّر HTML أو صورة بدلاً من ذلك.");}
+}
+function exportDashboardExcel(){
+  const t=enrichedTable();if(!t.headers.length)return;
+  const cell=v=>typeof v==="number"?'<Cell><Data ss:Type="Number">'+v+'</Data></Cell>':
+    '<Cell><Data ss:Type="String">'+esc(v??"")+'</Data></Cell>';
+  const sheet=(name,rows)=>'<Worksheet ss:Name="'+name+'"><Table>'+rows.map(r=>"<Row>"+r.map(cell).join("")+"</Row>").join("")+"</Table></Worksheet>";
+  const m=lastDashboardMeta||{};
+  const summary=[["ORMITA BI Studio — ملخص اللوحة"],["العنوان",$("dbTitle").value],["البُعد",m.dim||""],["المقياس",m.measure||""],
+    ["الإجمالي",m.total||0],["الصفوف بعد الفلاتر",m.rows||0],[],["التنبيهات الذكية"],
+    ...lastAlerts.map(a=>[a.title,a.body,a.act]),[],["الملخص النصي"],[lastDashboardSummary]];
+  const xml='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n'+
+    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'+
+    sheet("الملخص",summary)+sheet("البيانات المفلترة",[t.headers,...lastDashboardRows])+"</Workbook>";
+  downloadBlob("\ufeff"+xml,"application/vnd.ms-excel","ormita-dashboard.xls");
+  saveStatus("نُزّل ملف Excel بورقتين: الملخص والبيانات المفلترة.");
+}
+function exportDashboardSVG(){
+  const svg=document.querySelector("#dbContent svg.db-chart");
+  if(!svg){saveStatus("لا يوجد رسم لتصديره الآن.");return}
+  downloadBlob('<?xml version="1.0" encoding="UTF-8"?>\n'+svg.outerHTML,"image/svg+xml","ormita-dashboard-chart.svg");
+}
+function exportDashboardPNG(){
+  const m=lastDashboardMeta;if(!m){saveStatus("أضف بيانات أولاً.");return}
+  const c=document.createElement("canvas");c.width=1600;c.height=1000;
+  const x=c.getContext("2d");x.direction="rtl";
+  const grad=x.createLinearGradient(0,0,1600,300);grad.addColorStop(0,"#081f35");grad.addColorStop(1,"#0e7c86");
+  x.fillStyle="#f4f7f9";x.fillRect(0,0,1600,1000);x.fillStyle=grad;x.fillRect(0,0,1600,250);
+  x.fillStyle="#fff";x.textAlign="right";x.font="bold 52px system-ui";
+  x.fillText($("dbTitle").value||"ORMITA Dashboard",1520,95);
+  x.font="30px system-ui";x.fillText(m.measure+" حسب "+m.dim+" · "+m.rows+" صفاً",1520,155);
+  x.font="bold 64px system-ui";x.fillText(fmtN(m.total),1520,225);
+  const entries=(m.entries||[]).slice(0,8),max=Math.max(...entries.map(e=>Math.abs(e[1])),1);
+  entries.forEach((e,i)=>{const y=320+i*78;
+    x.fillStyle="#0f2439";x.font="28px system-ui";x.textAlign="right";x.fillText(String(e[0]),1520,y+32);
+    x.fillStyle="#e8f1f4";x.fillRect(260,y,900,42);
+    x.fillStyle=dbColors[i%dbColors.length];const w=Math.max(8,Math.abs(e[1])/max*900);x.fillRect(1160-w,y,w,42);
+    x.fillStyle="#0f2439";x.font="bold 27px system-ui";x.textAlign="left";x.fillText(fmtN(e[1]),40,y+32);});
+  x.fillStyle="#5b7186";x.font="24px system-ui";x.textAlign="right";
+  x.fillText("ORMITA BI Studio — أُنشئت من بياناتك داخل متصفحك",1520,965);
+  c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download="ormita-dashboard.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);},"image/png");
+  saveStatus("نُزّلت صورة PNG للوحة جاهزة للمشاركة.");
+}
+function buildDashboard(){
+  const shell=$("dbShell");if(!shell)return;
+  shell.className="db-shell "+($("dbTheme")?.value||"light");
+  const upd=$("dbUpdated");if(upd)upd.textContent="آخر تحديث "+new Date().toLocaleTimeString("ar-SA",{hour:"2-digit",minute:"2-digit"});
+  $("dbTitleOut").textContent=$("dbTitle")?.value.trim()||"لوحة مؤشرات الأداء";
+  const model=enrichedTable();
+  if(!model.headers.length||!model.rows.length){
+    $("dbContent").innerHTML='<div class="db-empty">أضف بيانات في المرحلة الأولى لبناء اللوحة تلقائياً.</div>';return;
+  }
+  populateDashboardControls(model);
+  const t=filteredDashboardTable(model);
+  lastDashboardRows=t.rows;
+  const dim=$("dbDim").value,measure=$("dbMeasure").value,agg=$("dbAgg").value;
+  const di=t.headers.indexOf(dim),mi=t.headers.indexOf(measure),ti=t.headers.indexOf($("dbDate").value);
+  const vals=numVals(t,mi),total=vals.reduce((a,b)=>a+b,0),avg=vals.length?total/vals.length:0;
+  const allEntries=aggregateEntries(t,di,mi,agg);
+  const entries=allEntries.slice(0,+$("dbTop").value||8);
+  const trend=trendEntries(t,ti,mi,agg);
+  const top=allEntries[0]||["—",0],share=total?top[1]/total*100:0;
+  let growth=null;
+  if(trend.length>=2&&trend[trend.length-2][1])growth=(trend.at(-1)[1]-trend.at(-2)[1])/Math.abs(trend.at(-2)[1])*100;
+  const sales=t.headers.find(h=>/(مبيعات|sales|إيراد|revenue)/i.test(h));
+  const cost=t.headers.find(h=>/(تكلفة|cost)/i.test(h));
+  let margin=null;
+  if(sales&&cost){
+    const si=t.headers.indexOf(sales),ci=t.headers.indexOf(cost);
+    const sv=numVals(t,si).reduce((a,b)=>a+b,0),cv=numVals(t,ci).reduce((a,b)=>a+b,0);
+    margin=sv?(sv-cv)/sv*100:null;
+  }
+  lastDashboardMeta={dim,measure,agg,date:$("dbDate").value,total,rows:t.rows.length,entries,trend};
+  $("dbSubtitle").textContent="حسب "+dim+" · المقياس: "+measure+" · "+t.rows.length.toLocaleString("ar-SA")+" صفاً بعد الفلاتر · تحديث فوري من النموذج المعتمد";
+  let kpiI=0;const kpi=(label,value,note)=>'<div class="db-kpi" style="--kpi:'+dbColors[kpiI++%dbColors.length]+'"><span>'+esc(label)+'</span><b>'+esc(value)+'</b><small>'+note+'</small></div>';
+  const kpis=[
+    kpi("إجمالي "+measure,fmtN(total),"بعد تطبيق الفلاتر الحالية"),
+    kpi("عدد الصفوف",fmtN(t.rows.length),"من أصل "+fmtN(model.rows.length)+" صفاً في النموذج"),
+    kpi("متوسط "+measure,fmtN(avg),"لكل قيمة رقمية صالحة"),
+    kpi("الأعلى: "+top[0],fmtN(top[1]),"يمثل "+fmtN(share)+"% من الإجمالي"),
+    growth===null?kpi("النمو الأخير","—","أضف تاريخاً بفترتين على الأقل"):
+      kpi("النمو الأخير",(growth>=0?"+":"")+fmtN(growth)+"%",'<span class="'+(growth>=0?"up":"down")+'">'+esc(trend.at(-1)[0])+" مقابل "+esc(trend.at(-2)[0])+"</span>"),
+    margin===null?kpi("هامش الربح","—","يظهر عند وجود مبيعات وتكلفة"):
+      kpi("هامش الربح",fmtN(margin)+"%","(المبيعات − التكلفة) ÷ المبيعات")
+  ].join("");
+  let type=$("dbChartType").value;
+  if(type==="auto")type=ti>=0&&trend.length>=3?"line":"bar";
+  let mainChart="";
+  if(type==="line")mainChart=svgLine(trend);
+  else if(type==="donut")mainChart=svgDonut(entries);
+  else if(type==="table")mainChart='<div class="scroll"><table><tr><th>'+esc(dim)+'</th><th>'+esc(measure)+'</th><th>الصفوف</th><th>الحصة</th></tr>'+
+    entries.map(e=>"<tr><td>"+esc(e[0])+"</td><td>"+fmtN(e[1])+"</td><td>"+fmtN(e[2])+"</td><td>"+(total?fmtN(e[1]/total*100)+"%":"—")+"</td></tr>").join("")+"</table></div>";
+  else mainChart=svgBars(entries);
+  const recs=dashboardRecommendations(allEntries,trend,dim,measure);
+  lastAlerts=smartAlerts(t,allEntries,trend,dim,measure,total,margin,vals);
+  const focus=allEntries.find(e=>e[0]===focusCategory);
+  lastDashboardSummary=($("dbTitle").value||"ORMITA Dashboard")+"\n"+measure+" حسب "+dim+": الإجمالي "+fmtN(total)+" من "+fmtN(t.rows.length)+" صفاً. الأعلى "+top[0]+" ("+fmtN(top[1])+"، "+fmtN(share)+"%)."+
+    (growth===null?"":" النمو الأخير "+fmtN(growth)+"%.")+(margin===null?"":" هامش الربح "+fmtN(margin)+"%.")+
+    "\nأهم التنبيهات:\n"+lastAlerts.map(a=>"- "+a.title+": "+a.body).join("\n")+
+    "\nالتوصيات:\n"+recs.map(r=>"- "+r).join("\n");
+  const detailed=$("dbLayout")?.value!=="executive";
+  $("dbContent").innerHTML=
+    '<div class="db-insight"><div><b>الخلاصة في سطر</b><p>'+esc(top[0])+' يقود '+esc(measure)+' بحصة '+fmtN(share)+'%، والإجمالي '+fmtN(total)+'.</p></div>'+
+    '<div><b>'+lastAlerts.filter(a=>a.sev==="high").length+' تنبيه عاجل</b><p>من '+lastAlerts.length+' تنبيهات ذكية محسوبة من أرقامك بعد الفلاتر.</p></div>'+
+    '<div><b>اضغط أي فئة</b><p>في الرسم لتركيزها وقراءة حصتها وصفوفها فوراً.</p></div></div>'+
+    '<div class="db-kpis">'+kpis+'</div>'+
+    (focus?'<div class="db-focus" id="dbFocus"><b>تركيز: '+esc(focus[0])+'</b> — '+esc(measure)+': '+fmtN(focus[1])+' ('+(total?fmtN(focus[1]/total*100):"0")+'% من الإجمالي) · '+fmtN(focus[2])+' صفاً · متوسط الصف '+(focus[2]?fmtN(focus[1]/focus[2]):"—")+' <button class="alt" onclick="focusCat(\''+esc(String(focus[0]).replace(/'/g,"\\'"))+'\')">إلغاء التركيز</button></div>':"")+
+    '<h4 style="margin:4px 0 10px">🔔 تنبيهات ذكية من بياناتك</h4><div class="db-alerts">'+
+    lastAlerts.map(a=>'<div class="db-alert '+a.sev+'"><b>'+a.icon+" "+esc(a.title)+'</b><p>'+esc(a.body)+'</p><small>'+esc(a.act)+'</small></div>').join("")+'</div>'+
+    (detailed?"":"<p class=\"db-note\">العرض التنفيذي يختصر التفاصيل. اختر «تفصيلي كامل» من الأعلى للرسوم والجداول كلها.</p>")+
+    (detailed?'<div class="db-panels">'+
+      '<div class="db-panel"><h4>'+(type==="line"?"الاتجاه الزمني لـ"+esc(measure):esc(measure)+" حسب "+esc(dim))+'</h4>'+mainChart+
+      '<p class="db-note">اختر نوع رسم آخر من الأعلى إن أردت قراءة مختلفة للبيانات نفسها.</p></div>'+
+      '<div class="db-panel"><h4>ماذا نفعل؟</h4><ul class="db-rec">'+recs.map(r=>"<li>"+esc(r)+"</li>").join("")+'</ul>'+
+      '<p class="db-note">توصيات مبنية على الأرقام المعروضة بعد الفلاتر؛ القرار النهائي لك.</p></div>'+
+      (type!=="line"&&trend.length>=2?'<div class="db-panel"><h4>الاتجاه عبر الزمن</h4>'+svgLine(trend)+'</div>':
+        '<div class="db-panel"><h4>ترتيب الفئات</h4>'+svgBars(entries.slice(0,6))+'</div>')+
+      '<div class="db-panel"><h4>جدول الملخص</h4><div class="scroll"><table><tr><th>'+esc(dim)+'</th><th>'+esc(measure)+'</th><th>الحصة</th></tr>'+
+      entries.map(e=>"<tr><td>"+esc(e[0])+"</td><td>"+fmtN(e[1])+"</td><td>"+(total?fmtN(e[1]/total*100)+"%":"—")+"</td></tr>").join("")+
+      '</table></div></div>'+
+    '</div>':"");
+}
+function resetDashboardFilters(){
+  dashboardFilterValues={};
+  document.querySelectorAll("[data-db-filter]").forEach(el=>el.value="");
+  ["dbFrom","dbTo","dbSearch"].forEach(id=>{if($(id))$(id).value=""});
+  buildDashboard();
+}
+function downloadBlob(content,type,name){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function exportDashboardCSV(){
+  const t=enrichedTable();if(!t.headers.length)return;
+  const csv="\ufeff"+[t.headers,...lastDashboardRows].map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  downloadBlob(csv,"text/csv","ormita-dashboard-filtered.csv");
+}
+function exportDashboardDAX(){
+  if(!lastDashboardMeta)return;
+  const m=lastDashboardMeta,fn=m.agg==="avg"?"AVERAGE":m.agg==="count"?"COUNTROWS":"SUM";
+  const dax="Dashboard Measure = "+(m.agg==="count"?"COUNTROWS('Fact')":fn+"('Fact'["+m.measure+"])")+
+    "\n// ضع هذا المقياس في مرئي حسب: 'Fact'["+m.dim+"]"+
+    (m.date&&m.date!=="بدون تاريخ"?"\n// محور الاتجاه: 'Fact'["+m.date+"]":"")+
+    "\n// أعد إنشاء الفلاتر المختارة في Power BI؛ هذا نص DAX بداية، وليس ملف .pbix.";
+  downloadBlob(dax,"text/plain","ormita-dashboard-dax.txt");
+}
+function exportDashboardHTML(){
+  const title=esc($("dbTitle").value.trim()||"ORMITA Dashboard");
+  const styles=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");
+  const clone=$("dbShell").cloneNode(true);
+  clone.querySelector(".db-controls")?.remove();
+  const html='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+styles+'</style></head><body><main>'+clone.outerHTML+
+    '<footer>أُنشئت بواسطة ORMITA BI Studio من بيانات المستخدم داخل متصفحه.</footer></main></body></html>';
+  downloadBlob(html,"text/html","ormita-dashboard.html");
+}
+["dbTitle","dbDim","dbMeasure","dbDate","dbAgg","dbChartType","dbTop","dbTheme","dbLayout"].forEach(id=>{
+  $(id).addEventListener("input",buildDashboard);
+  $(id).addEventListener("change",buildDashboard);
+});
+
+
+addSample();
+if(localStorage.getItem("ormita-bi-project"))saveStatus("يوجد مشروع محفوظ في هذا المتصفح. افتحه من «فتح مشروع» بعد تنزيله، أو احذف الحفظ من الزر أعلاه.");
+</script>
+<script>
+function setBilling(mode,btn){
+  billingMode=mode;
+  document.querySelectorAll(".billing-toggle button").forEach(b=>b.classList.toggle("on",b===btn));
+  document.querySelectorAll(".price-num").forEach(el=>{el.textContent=mode==="y"?el.dataset.y:el.dataset.m;});
+  document.querySelectorAll(".price-per").forEach(el=>{el.textContent=mode==="y"?"/ سنوياً":"/ شهراً";});
+  document.querySelectorAll(".annual-note").forEach(el=>{el.style.visibility=mode==="y"?"hidden":"visible";});
+  if(typeof refreshBuyButtons==="function")refreshBuyButtons();
+}
+</script>
+<script>
+"use strict";
+/* حساب محلي مشفّر: لا خادم، لا إرسال. المفتاح في الذاكرة فقط ويُمسح عند القفل/الخروج. */
+const PLANS={trial:{name:"التجربة المجانية",seats:1,sources:2,rows:5000,projects:1,ai:10},
+basic:{name:"الأساسية",seats:1,sources:5,rows:50000,projects:5,ai:100},
+pro:{name:"الاحترافية",seats:3,sources:99,rows:250000,projects:999,ai:500},
+business:{name:"الأعمال",seats:10,sources:99,rows:1000000,projects:999,ai:2000}};
+const ACCT_KEY="ormita-bi-accounts-v1";
+let acct=null,acctKey=null,acctVault=null,idleTimer=null;
+const acctStore=()=>{try{return JSON.parse(localStorage.getItem(ACCT_KEY)||"{}")}catch(e){return{}}};
+const acctSaveStore=s=>localStorage.setItem(ACCT_KEY,JSON.stringify(s));
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function deriveKey(pin,salt){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},base,
+    {name:"AES-GCM",length:256},false,["encrypt","decrypt"]);}
+async function vaultEncrypt(key,obj){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(obj)));
+  return{iv:b64(iv),ct:b64(ct)};}
+async function vaultDecrypt(key,v){
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(v.iv)},key,unb64(v.ct));
+  return JSON.parse(new TextDecoder().decode(pt));}
+function acctMsg(m){const a=document.getElementById("acctMsg"),b=document.getElementById("acctMsgOut");
+  if(a)a.textContent=m;if(b)b.textContent=m;}
+const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+async function acctPersist(){
+  const s=acctStore();s[acct.email].vault=await vaultEncrypt(acctKey,acctVault);acctSaveStore(s);}
+async function acctCreate(){
+  const name=document.getElementById("acName").value.trim(),
+        email=document.getElementById("acEmail").value.trim().toLowerCase(),
+        org=document.getElementById("acOrg").value.trim(),
+        pin=document.getElementById("acPin").value;
+  if(!name||!validEmail(email))return acctMsg("اكتب اسمك وبريداً صحيحاً.");
+  if(pin.length<6)return acctMsg("رمز الدخول 6 أرقام أو أكثر.");
+  const s=acctStore();
+  if(s[email])return acctMsg("يوجد حساب بهذا البريد على هذا الجهاز. سجّل دخولك بدلاً من ذلك.");
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  acctKey=await deriveKey(pin,salt);
+  acct={name,email,org};
+  acctVault={plan:"trial",trialStart:Date.now(),aiUsed:0,projects:[],
+    members:[{email,role:"owner",name}]};
+  s[email]={name,org,salt:b64(salt),vault:await vaultEncrypt(acctKey,acctVault)};
+  acctSaveStore(s);acctEnter();
+  acctMsg("أُنشئ حسابك وبدأت تجربتك المجانية 14 يوماً. احفظ رمزك جيداً.");}
+async function acctLogin(){
+  const email=document.getElementById("liEmail").value.trim().toLowerCase(),
+        pin=document.getElementById("liPin").value,rec=acctStore()[email];
+  if(!rec)return acctMsg("لا حساب بهذا البريد على هذا الجهاز. أنشئ حساباً أولاً.");
+  try{
+    acctKey=await deriveKey(pin,unb64(rec.salt));
+    acctVault=await vaultDecrypt(acctKey,rec.vault);
+    acct={name:rec.name,email,org:rec.org};acctEnter();
+    acctMsg("مرحباً بعودتك، "+rec.name+".");
+  }catch(e){acctKey=null;acctMsg("رمز الدخول غير صحيح.");}}
+function acctEnter(){
+  document.getElementById("acctOut").hidden=true;
+  document.getElementById("acctIn").hidden=false;
+  acctRender();acctArmIdle();reverifyLicense(false);}
+function acctArmIdle(){clearTimeout(idleTimer);
+  idleTimer=setTimeout(()=>acctLock("قُفلت الجلسة تلقائياً بعد 30 دقيقة دون استخدام."),30*60*1000);}
+["click","keydown"].forEach(ev=>document.addEventListener(ev,()=>{if(acct)acctArmIdle();},{passive:true}));
+function acctLock(msg){
+  acct=null;acctKey=null;acctVault=null;clearTimeout(idleTimer);
+  document.getElementById("acctIn").hidden=true;
+  document.getElementById("acctOut").hidden=false;
+  acctMsg(msg||"قُفل الحساب. سجّل دخولك للمتابعة.");}
+function acctLogout(){
+  sessionStorage.clear();
+  acctLock("خرجت بأمان. تُمسح البيانات المعروضة الآن من الشاشة.");
+  setTimeout(()=>location.reload(),600);}
+function planLimits(){return PLANS[acctVault.plan]||PLANS.trial;}
+function currentRows(){try{return sources.reduce((a,s)=>a+(s.clean?s.clean.rows.length:0),0)}catch(e){return 0}}
+function currentSources(){try{return sources.length}catch(e){return 0}}
+function acctRender(){
+  if(!acct)return;
+  const L=planLimits();
+  document.getElementById("acctWho").textContent=acct.name+(acct.org?" — "+acct.org:"")+" ("+acct.email+")";
+  let line="الباقة: "+L.name;
+  if(acctVault.license&&acctVault.plan!=="trial"){
+    line+=" · اشتراك Gumroad"+(acctVault.license.recurrence==="yearly"?" سنوي":acctVault.license.recurrence==="monthly"?" شهري":"");
+    if(acctVault.license.endsAt)line+=" · فعال حتى "+new Date(acctVault.license.endsAt).toLocaleDateString("ar-EG");}
+  if(acctVault.plan==="trial"){
+    const left=Math.max(0,14-Math.floor((Date.now()-acctVault.trialStart)/86400000));
+    line+=" · تبقّى "+left+" يوماً من التجربة";}
+  document.getElementById("acctPlanLine").textContent=line;
+  const rows=currentRows(),src=currentSources();
+  const meter=(label,used,max)=>"<div>"+label+" <b>"+used.toLocaleString("ar-EG")+" / "+(max>900?"غير محدود":max.toLocaleString("ar-EG"))+"</b></div>"+
+    "<div class='meter'><i style='width:"+Math.min(100,max>900?5:used/max*100)+"%'></i></div>";
+  document.getElementById("usageBox").innerHTML=
+    meter("المقاعد",acctVault.members.length,L.seats)+
+    meter("المصادر الحالية",src,L.sources)+
+    meter("الصفوف الحالية",rows,L.rows)+
+    meter("المشاريع المحفوظة",acctVault.projects.length,L.projects)+
+    meter("الأسئلة الذكية هذا الشهر",acctVault.aiUsed||0,L.ai)+
+    ((src>L.sources||rows>L.rows)?"<p class='hint'>⚠️ بياناتك الحالية تتجاوز حد باقتك. لن تُحذف، لكن الحفظ والأسئلة الذكية يحتاجان ترقية الباقة.</p>":"");
+  const ls=document.getElementById("licStatus");
+  if(ls)ls.innerHTML=acctVault.license&&acctVault.plan!=="trial"
+    ?"<span class='plan-status'>✅ اشتراك "+esc(L.name)+" مفعّل بمفتاح Gumroad</span>"
+    :"<span class='plan-status'>أنت في التجربة المجانية — فعّل باقتك بمفتاح Gumroad</span>";
+  document.getElementById("seatLine").textContent=
+    "تستخدم "+acctVault.members.length+" من "+L.seats+" مقعداً في باقة "+L.name+".";
+  const roleAr={owner:"مالك الحساب",admin:"مسؤول",member:"عضو",viewer:"مشاهد"};
+  document.getElementById("seatList").innerHTML=acctVault.members.map((m,i)=>
+    "<div class='acct-row'><div><b>"+esc(m.email)+"</b><small>"+(m.name?esc(m.name)+" · ":"")+"مقعد "+(i+1)+"</small></div>"+
+    "<span class='role-tag'>"+roleAr[m.role]+"</span>"+
+    (m.role!=="owner"?"<button class='acct-btn danger small' onclick='acctRemoveSeat("+i+")'>إزالة</button>":"")+"</div>").join("");
+  document.getElementById("projList").innerHTML=acctVault.projects.length?
+    acctVault.projects.map((p,i)=>"<div class='acct-row'><div><b>"+esc(p.name)+"</b><small>حُفظ "+
+      new Date(p.savedAt).toLocaleString("ar-EG")+"</small></div><span>"+
+      "<button class='acct-btn ghost small' onclick='acctOpenProject("+i+")'>فتح</button> "+
+      "<button class='acct-btn danger small' onclick='acctDeleteProject("+i+")'>حذف</button></span></div>").join(""):
+    "<p class='hint'>لا مشاريع محفوظة بعد. ابنِ لوحتك ثم احفظها هنا.</p>";}
+async function acctSaveProject(){
+  const L=planLimits(),name=document.getElementById("projName").value.trim()||"مشروع دون اسم";
+  const existing=acctVault.projects.findIndex(p=>p.name===name);
+  if(existing<0&&acctVault.projects.length>=L.projects)
+    return acctMsg("وصلت حد مشاريع باقتك ("+L.projects+"). رقِّ الباقة أو احذف مشروعاً.");
+  if(currentSources()>L.sources||currentRows()>L.rows)
+    return acctMsg("بياناتك الحالية تتجاوز حد باقتك، فلم يُحفظ المشروع. رقِّ الباقة أولاً.");
+  const entry={name,savedAt:Date.now(),state:projectState()};
+  if(existing>=0)acctVault.projects[existing]=entry;else acctVault.projects.push(entry);
+  try{await acctPersist();acctRender();acctMsg("حُفظ «"+name+"» مشفّراً في حسابك على هذا الجهاز.");}
+  catch(e){acctMsg("تعذر الحفظ، ربما لامتلاء مساحة المتصفح. نزّل ملف المشروع بدلاً من ذلك.");}}
+function acctOpenProject(i){
+  try{applyProject(JSON.parse(JSON.stringify(acctVault.projects[i].state)));
+    acctMsg("فُتح «"+acctVault.projects[i].name+"». انتقل لمرحلة Dashboard لرؤية لوحتك.");}
+  catch(e){acctMsg("تعذر فتح هذا المشروع.");}}
+async function acctDeleteProject(i){
+  const n=acctVault.projects[i].name;acctVault.projects.splice(i,1);
+  await acctPersist();acctRender();acctMsg("حُذف «"+n+"» من حسابك.");}
+async function acctAddSeat(){
+  const email=document.getElementById("seatEmail").value.trim().toLowerCase(),
+        role=document.getElementById("seatRole").value,L=planLimits();
+  if(!validEmail(email))return acctMsg("اكتب بريداً صحيحاً لعضو الفريق.");
+  if(acctVault.members.some(m=>m.email===email))return acctMsg("هذا البريد له مقعد بالفعل في فريقك.");
+  if(acctVault.members.length>=L.seats)
+    return acctMsg("اكتملت مقاعد باقة "+L.name+" ("+L.seats+"). للفريق الأكبر رقِّ الباقة: الاحترافية 3 مقاعد، الأعمال 10.");
+  acctVault.members.push({email,role});
+  await acctPersist();acctRender();
+  document.getElementById("seatEmail").value="";
+  acctMsg("سُجّل مقعد "+email+". الدعوة الفعلية بالبريد تعمل عند إطلاق خادم الحسابات.");}
+async function acctRemoveSeat(i){
+  const m=acctVault.members[i];acctVault.members.splice(i,1);
+  await acctPersist();acctRender();acctMsg("أُزيل مقعد "+m.email+" وتحرر مكانه.");}
+/* ===== اشتراك Gumroad ومفتاح التفعيل =====
+   بعد إنشاء المنتجات في Gumroad املأ url و productId لكل باقة هنا فقط.
+   url: رابط المنتج كما يظهر في Gumroad بعد نشره
+   productId: يظهر داخل كتلة License key في صفحة محتوى المنتج. */
+const GUMROAD={store:"https://mohamedsameer.gumroad.com",products:{
+basic:{url:"https://mohamedsameer.gumroad.com/l/ormita-bi-studio-basic",productId:"2n7f4IVG9teUipnOdk8CAg==",usdMonthly:13,usdYearly:130},
+pro:{url:"https://mohamedsameer.gumroad.com/l/ormita-bi-studio-pro",productId:"FwxUDerhn6y8973BTAqnVw==",usdMonthly:26,usdYearly:260},
+business:{url:"https://mohamedsameer.gumroad.com/l/ormita-bi-studio-business",productId:"Y3Uyup3pxOxz2h1WNHcL8w==",usdMonthly:66,usdYearly:660}}};
+let billingMode="m";
+function gumroadCheckoutUrl(plan,mode){
+  const u=(GUMROAD.products[plan]||{}).url;if(!u)return "";
+  const sep=u.includes("?")?"&":"?";
+  return u+sep+(mode==="y"?"yearly=true":"monthly=true")+"&wanted=true";}
+function refreshBuyButtons(){
+  let allReady=true;
+  document.querySelectorAll(".gumroad-buy").forEach(a=>{
+    const url=gumroadCheckoutUrl(a.dataset.plan,billingMode);
+    if(url){a.href=url;a.querySelector(".cta-label").textContent="اشترك الآن — دفع آمن";}
+    else{allReady=false;a.href=a.dataset.fallback;
+      a.querySelector(".cta-label").textContent="اطلب الاشتراك بالبريد";}});
+  const note=document.getElementById("checkoutNote");
+  if(note)note.classList.toggle("show",!allReady);}
+function gumroadLicenseStatus(purchase,nowMs){
+  if(!purchase)return{state:"invalid",reason:"لا توجد عملية شراء لهذا المفتاح."};
+  if(purchase.refunded||purchase.disputed||purchase.chargebacked)
+    return{state:"invalid",reason:"هذا الاشتراك مسترد أو متنازع عليه، فلا يمكن تفعيله."};
+  const ends=[purchase.subscription_ended_at,purchase.subscription_cancelled_at,purchase.subscription_failed_at]
+    .filter(Boolean).map(t=>Date.parse(t)).filter(t=>!isNaN(t));
+  if(ends.length){
+    const end=Math.min(...ends);
+    if(end<=nowMs)return{state:"ended",endsAt:end,reason:"انتهى هذا الاشتراك. جدّده من Gumroad ثم فعّل المفتاح نفسه من جديد."};
+    return{state:"active",endsAt:end,reason:"اشتراكك فعال حتى نهاية الفترة المدفوعة."};}
+  return{state:"active",endsAt:null,reason:"اشتراكك فعال ويتجدد تلقائياً."};}
+async function gumroadVerify(plan,key,increment){
+  const productId=(GUMROAD.products[plan]||{}).productId;
+  if(!productId)return{configured:false};
+  const body=new URLSearchParams({product_id:productId,license_key:key,
+    increment_uses_count:increment?"true":"false"});
+  const res=await fetch("https://api.gumroad.com/v2/licenses/verify",
+    {method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
+  const data=await res.json().catch(()=>({}));
+  return{configured:true,ok:res.ok&&data.success===true,data};}
+function licMsg(m,cls){const el=document.getElementById("licMsg");
+  if(el){el.textContent=m;el.className="activate-msg "+(cls||"");}}
+async function activateLicense(){
+  const plan=document.getElementById("licPlan").value;
+  const key=document.getElementById("licKey").value.trim().toUpperCase();
+  const btn=document.getElementById("licBtn");
+  if(!acct){licMsg("سجّل دخولك أو أنشئ حسابك أولاً في قسم «حسابك» بالأعلى، ثم عد والصق المفتاح.","err");
+    document.getElementById("account").scrollIntoView({behavior:"smooth"});return;}
+  if(!/^[A-Z0-9]{4,}(-[A-Z0-9]{4,}){2,}$/.test(key))
+    return licMsg("صيغة المفتاح غير صحيحة. انسخه كما وصلك من Gumroad تماماً.","err");
+  if(!GUMROAD.products[plan].productId)
+    return licMsg("تفعيل المفاتيح يفتح فور نشر منتجات Gumroad. راسلنا على 2861988ed@gmail.com وسنفعّل باقتك.","err");
+  btn.disabled=true;btn.textContent="جارٍ التحقق…";
+  try{
+    const r=await gumroadVerify(plan,key,true);
+    if(!r.ok)return licMsg("لم يتعرف Gumroad على هذا المفتاح لهذه الباقة. تأكد من الباقة المختارة ومن نسخ المفتاح كاملاً.","err");
+    const st=gumroadLicenseStatus(r.data.purchase,Date.now());
+    if(st.state!=="active")return licMsg(st.reason,"err");
+    acctVault.plan=plan;
+    acctVault.license={key,plan,recurrence:r.data.purchase.recurrence||null,
+      email:r.data.purchase.email||null,endsAt:st.endsAt,
+      activatedAt:Date.now(),lastVerifiedAt:Date.now()};
+    await acctPersist();acctRender();
+    licMsg("✅ فُعّلت باقة "+PLANS[plan].name+" على حسابك. "+st.reason,"ok");
+    document.getElementById("licKey").value="";
+  }catch(e){licMsg("تعذر الوصول إلى Gumroad للتحقق. تأكد من اتصالك ثم حاول من جديد؛ لم يتغير اشتراكك.","err");}
+  finally{btn.disabled=false;btn.textContent="فعّل باقتي ←";}}
+refreshBuyButtons();
+async function reverifyLicense(manual){
+  if(!acct||!acctVault.license){
+    if(manual)acctMsg("لا اشتراك مفعّلاً بمفتاح في حسابك بعد. فعّل باقتك من قسم الاشتراك.");return;}
+  const lic=acctVault.license;
+  try{
+    const r=await gumroadVerify(lic.plan,lic.key,false);
+    if(!r.configured)return;
+    if(!r.ok)throw new Error("verify failed");
+    const st=gumroadLicenseStatus(r.data.purchase,Date.now());
+    lic.lastVerifiedAt=Date.now();lic.endsAt=st.endsAt;
+    if(st.state!=="active"){acctVault.plan="trial";await acctPersist();acctRender();
+      acctMsg(st.reason+" عادت الأداة لوضع التجربة، وبياناتك قابلة للتصدير دائماً.");return;}
+    acctVault.plan=lic.plan;await acctPersist();acctRender();
+    if(manual)acctMsg("✅ "+st.reason);
+  }catch(e){if(manual)acctMsg("تعذر التحقق من Gumroad الآن؛ بقيت باقتك كما هي، وحاول لاحقاً.");}}
+
+/* قائمة الحفظ والتصدير المنسدلة */
+function toggleSaveMenu(ev){if(ev)ev.stopPropagation();const m=$("saveMenu"),b=$("saveMenuBtn");if(!m||!b)return;const open=m.classList.toggle("open");b.setAttribute("aria-expanded",open?"true":"false");}
+function closeSaveMenu(){const m=$("saveMenu"),b=$("saveMenuBtn");if(m)m.classList.remove("open");if(b)b.setAttribute("aria-expanded","false");}
+document.addEventListener("click",e=>{const w=e.target.closest?e.target.closest(".save-menu-wrap"):null;if(!w)closeSaveMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSaveMenu();const b=$("saveMenuBtn");if(b&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".save-menu"))b.focus();}});
+document.addEventListener("DOMContentLoaded",()=>{const m=$("saveMenu");if(m)m.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("button.tile"))setTimeout(closeSaveMenu,60);});});
+</script>
+</body>
+</html>
