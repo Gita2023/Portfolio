@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="حوّل قائمة عملاء متجرك إلى قائمة نظيفة جاهزة للتواصل عبر WhatsApp: أرقام موحّدة بصيغة +966، مدن موحّدة، وحذف المكرر والخاطئ — داخل متصفحك، دون أن تغادر بياناتك جهازك.">
+<title>قائمة عملاء نظيفة جاهزة للتواصل في ثوانٍ — منظّف قائمة العملاء</title>
+<style>
+:root{
+  --bg:#081120; --bg2:#0c1a30; --card:#101f38; --card2:#0b1729;
+  --line:#22385c; --line-soft:#1a2c49;
+  --text:#eef4fb; --muted:#a7b8cf; --faint:#7e93b0;
+  --teal:#2dd4bf; --teal-dark:#0ea5a4; --ink:#04211e;
+  --amber:#fcd34d; --red:#fca5a5; --green:#86efac; --sky:#7dd3fc;
+  --radius:18px;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(900px 480px at 85% -120px,rgba(45,212,191,.18),transparent 60%),
+    radial-gradient(760px 460px at 8% 0,rgba(56,132,255,.14),transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 420px);
+  line-height:1.75;
+}
+.wrap{max-width:1060px;margin:auto;padding:0 18px 56px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid rgba(45,212,191,.65);outline-offset:3px;border-radius:8px}
+
+/* ---------- الشريط العلوي ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0 6px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:17px}
+.brand .mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--teal),#38bdf8);color:var(--ink);flex:none;
+  box-shadow:0 8px 22px rgba(45,212,191,.35)}
+.brand small{display:block;font-weight:600;color:var(--faint);font-size:12px;line-height:1.4}
+.privacy-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(45,212,191,.45);
+  background:rgba(45,212,191,.09);color:#99f6e4;border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:700}
+.privacy-pill svg{flex:none}
+
+/* ---------- العنوان البيعي ---------- */
+.hero{text-align:center;padding:44px 6px 8px;max-width:820px;margin:auto}
+.eyebrow{display:inline-block;color:var(--teal);font-weight:800;font-size:13.5px;letter-spacing:.4px;
+  border:1px solid var(--line);background:rgba(16,31,56,.7);border-radius:999px;padding:5px 16px;margin-bottom:18px}
+h1{font-size:clamp(30px,5.4vw,50px);line-height:1.35;margin:0 0 16px;font-weight:900}
+h1 .hl{background:linear-gradient(90deg,var(--teal),#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(16px,2.3vw,19px);margin:0 auto;max-width:700px}
+.lead b{color:var(--text)}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;text-decoration:none;
+  font:inherit;font-weight:800;font-size:16px;border-radius:13px;padding:14px 26px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:var(--ink);
+  box-shadow:0 12px 30px rgba(14,165,164,.38)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(14,165,164,.48)}
+.btn-ghost{background:rgba(16,31,56,.75);color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--teal-dark)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.hero-note{color:var(--faint);font-size:13.5px;margin-top:14px}
+
+/* ---------- قبل / بعد ---------- */
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin:42px 0 8px}
+.ba-card{border-radius:var(--radius);padding:22px;border:1px solid var(--line);background:rgba(16,31,56,.72)}
+.ba-card.after{border-color:rgba(45,212,191,.5);background:linear-gradient(160deg,rgba(45,212,191,.12),rgba(16,31,56,.85) 55%);
+  box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.ba-card h2{font-size:15px;margin:0 0 4px;font-weight:800}
+.ba-card.before h2{color:var(--amber)} .ba-card.after h2{color:var(--teal)}
+.ba-big{font-size:44px;font-weight:900;line-height:1.15;margin:2px 0}
+.ba-card.before .ba-big{color:#fde68a}.ba-card.after .ba-big{color:#5eead4}
+.ba-sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.ba ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.ba li{display:flex;gap:9px;align-items:flex-start;color:#d7e3f2}
+.ba li .ic{flex:none;margin-top:5px}
+.ba-arrow{display:grid;place-items:center;color:var(--teal)}
+.ba-arrow .disc{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--teal),#38bdf8);color:var(--ink);box-shadow:0 12px 28px rgba(45,212,191,.4)}
+.mono{font-variant-numeric:tabular-nums;unicode-bidi:plaintext}
+.ba-foot{text-align:center;color:var(--faint);font-size:13px;margin:12px 0 0}
+
+/* ---------- الخطوات ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 8px}
+.step{background:rgba(16,31,56,.72);border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px}
+.step .num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:var(--ink);
+  font-weight:900;font-size:19px;margin-bottom:12px;box-shadow:0 8px 20px rgba(14,165,164,.35)}
+.step h3{margin:0 0 6px;font-size:17.5px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* ---------- لمن هذه الأداة؟ ---------- */
+.who{margin-top:40px}
+.section-head{text-align:center;max-width:760px;margin:0 auto 22px}
+.section-head .eyebrow{margin-bottom:12px}
+.section-head h2{margin:0 0 10px;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.5}
+.section-head p{margin:0;color:var(--muted);font-size:16px}
+.audience{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.aud{background:rgba(16,31,56,.72);border:1px solid var(--line-soft);border-radius:var(--radius);padding:21px}
+.aud .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:12px;
+  background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.4);color:var(--teal)}
+.aud h3{margin:0 0 6px;font-size:16.5px}
+.aud p{margin:0;color:var(--muted);font-size:14px}
+.aud p b{color:var(--text)}
+.measure{margin-top:14px;background:linear-gradient(160deg,rgba(45,212,191,.1),rgba(16,31,56,.85) 55%);
+  border:1px solid rgba(45,212,191,.4);border-radius:var(--radius);padding:24px}
+.measure h3{margin:0 0 6px;font-size:19px;font-weight:900}
+.measure>p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{background:rgba(11,23,41,.65);border:1px solid var(--line-soft);border-radius:14px;padding:16px}
+.metric b{display:block;color:var(--teal);font-size:15.5px;margin-bottom:5px}
+.metric span{color:var(--muted);font-size:13.5px;line-height:1.75;display:block}
+.metric .formula{color:#c9d9ec;font-weight:700}
+.measure .honest{margin:16px 0 0;color:var(--faint);font-size:13px}
+
+/* ---------- الأداة ---------- */
+.tool{background:linear-gradient(180deg,#12233f,var(--card));border:1px solid var(--line);
+  border-radius:22px;padding:28px;margin-top:34px;box-shadow:var(--shadow)}
+.tool-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.tool h2{margin:0;font-size:clamp(21px,3.4vw,27px);font-weight:900}
+.tool .tool-sub{color:var(--muted);margin:6px 0 0;font-size:15px;max-width:640px}
+.example-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(252,211,77,.1);
+  border:1px solid rgba(252,211,77,.45);color:#fde68a;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;white-space:nowrap}
+label{font-weight:800;display:block;margin:20px 0 9px;font-size:15.5px}
+label .hint{display:block;font-weight:600;color:var(--faint);font-size:13.5px;margin-top:2px}
+textarea{width:100%;min-height:196px;resize:vertical;background:var(--card2);color:var(--text);
+  border:1px solid #2b4470;border-radius:14px;padding:15px 16px;font:inherit;font-size:15.5px;line-height:1.9}
+textarea:focus{border-color:var(--teal-dark);outline:3px solid rgba(45,212,191,.25)}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px}
+.actions .btn{font-size:15.5px;padding:13px 24px}
+.btn-soft{background:#1c3050;color:var(--text);border:1px solid var(--line)}
+.btn-soft:hover{border-color:var(--teal-dark)}
+
+/* ---------- النتائج ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.stats:empty{display:none}
+.stat{background:var(--card2);border:1px solid var(--line-soft);border-radius:15px;padding:18px 10px;text-align:center}
+.stat b{display:block;font-size:34px;line-height:1.2;font-weight:900;color:var(--teal);font-variant-numeric:tabular-nums}
+.stat:nth-child(3) b{color:var(--amber)} .stat:nth-child(4) b{color:var(--red)}
+.stat span{color:var(--muted);font-size:13.5px;font-weight:600}
+.table-wrap{overflow-x:auto;margin-top:20px;border:1px solid var(--line-soft);border-radius:15px}
+.table-wrap:empty{display:none}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;background:rgba(11,23,41,.55)}
+th,td{border-bottom:1px solid var(--line-soft);padding:11px 12px;text-align:right;vertical-align:top}
+thead th{background:#13263f;color:var(--sky);font-size:13.5px;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(45,212,191,.05)}
+td[dir="ltr"]{text-align:right;font-variant-numeric:tabular-nums}
+.bad{color:var(--red);font-weight:700}.dup{color:var(--amber);font-weight:700}.ok{color:var(--green);font-weight:700}
+.wa{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;
+  background:rgba(37,211,102,.13);border:1px solid rgba(37,211,102,.5);color:#4ade80;
+  border-radius:999px;padding:4px 13px;font-size:13px;white-space:nowrap}
+.wa:hover{background:rgba(37,211,102,.24)}
+.note{color:var(--muted);font-size:14px;line-height:1.9;margin:18px 0 0;
+  background:rgba(11,23,41,.6);border:1px dashed var(--line);border-radius:13px;padding:14px 17px}
+.note b{color:var(--text)}
+
+/* ---------- الثقة والخصوصية ---------- */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.trust-card{background:rgba(16,31,56,.72);border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px}
+.trust-card .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:13px;
+  background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.4);color:var(--teal)}
+.trust-card h3{margin:0 0 6px;font-size:17px}
+.trust-card p{margin:0;color:var(--muted);font-size:14.5px}
+.trust-card p b{color:var(--text)}
+
+/* ---------- دعوة ORMITA ---------- */
+.cta{margin-top:38px;border-radius:22px;padding:36px 30px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,rgba(45,212,191,.2),rgba(56,132,255,.14) 55%,rgba(16,31,56,.9));
+  border:1px solid rgba(45,212,191,.45);box-shadow:var(--shadow)}
+.cta h2{margin:0 0 10px;font-size:clamp(22px,3.8vw,31px);font-weight:900;line-height:1.5}
+.cta p{color:#c9d9ec;margin:0 auto 22px;max-width:620px;font-size:16px}
+.cta .btn{font-size:17px;padding:15px 34px}
+.cta small{display:block;margin-top:14px;color:var(--faint);font-size:13px}
+footer{text-align:center;color:var(--faint);font-size:13px;margin-top:34px;line-height:1.9}
+
+/* ---------- التجاوب ---------- */
+@media(max-width:1024px){
+  .audience,.metrics{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:820px){
+  .ba{grid-template-columns:1fr}
+  .ba-arrow{transform:rotate(-90deg);padding:2px 0}
+  .steps,.trust,.audience,.metrics{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tool{padding:22px 18px}
+  .hero{padding-top:32px}
+  .actions .btn{flex:1 1 100%;justify-content:center}
+  .hero-cta .btn{flex:1 1 100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      <span>منظّف قائمة العملاء<small>للمتاجر والمنشآت السعودية</small></span>
+    </div>
+    <span class="privacy-pill">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      بياناتك لا تغادر جهازك
+    </span>
+  </header>
+
+  <main>
+    <!-- العنوان الذي يبيع النتيجة -->
+    <section class="hero">
+      <span class="eyebrow">دون برمجة · دون رفع ملفات · في ثوانٍ</span>
+      <h1>حوّل قائمة عملائك الفوضوية إلى <span class="hl">قائمة نظيفة جاهزة للتواصل</span></h1>
+      <p class="lead">الصق أسماء عملائك وأرقامهم ومدنهم كما هي في Excel، واحصل فوراً على أرقام موحّدة تبدأ بـ <b dir="ltr">+966</b>، وأسماء مدن موحّدة، وتنبيه بالمكرر والخاطئ، ورابط <b>WhatsApp</b> جاهز لكل عميل — ثم نزّل القائمة النظيفة وابدأ البيع.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tool">جرّب الآن بالمثال الجاهز</a>
+        <a class="btn btn-ghost" href="#how">كيف يعمل؟</a>
+      </div>
+      <p class="hero-note">مجاني للتجربة · لا حساب ولا تسجيل · يعمل كاملاً داخل متصفحك</p>
+    </section>
+
+    <!-- قبل / بعد بالأرقام -->
+    <section class="ba" aria-label="مقارنة قبل التنظيف وبعده في المثال الجاهز">
+      <div class="ba-card before">
+        <h2>قبل التنظيف</h2>
+        <div class="ba-big"><span class="mono">8</span> عملاء</div>
+        <p class="ba-sub">أرقام مكتوبة بست طرق مختلفة، ومدن بلا توحيد:</p>
+        <ul>
+          <li><span class="ic" aria-hidden="true">✕</span><span><span class="mono" dir="ltr">0551234567</span> و<span class="mono" dir="ltr">966551234567</span> — العميل نفسه مرتين</span></li>
+          <li><span class="ic" aria-hidden="true">✕</span><span>«جده» و«riyadh» و«مكه» — المدينة الواحدة بأسماء مختلفة</span></li>
+          <li><span class="ic" aria-hidden="true">✕</span><span>رقم ناقص <span class="mono" dir="ltr">12345</span> لن يصل إلى صاحبه أبداً</span></li>
+        </ul>
+      </div>
+      <div class="ba-arrow" aria-hidden="true">
+        <span class="disc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span>
+      </div>
+      <div class="ba-card after">
+        <h2>بعد التنظيف</h2>
+        <div class="ba-big"><span class="mono">6</span> عملاء جاهزين</div>
+        <p class="ba-sub">قائمة واحدة موحّدة تستطيع التواصل معها فوراً:</p>
+        <ul>
+          <li><span class="ic" aria-hidden="true">✓</span><span>كل رقم بصيغة واحدة <span class="mono" dir="ltr">+9665xxxxxxxx</span> مع رابط WhatsApp مباشر</span></li>
+          <li><span class="ic" aria-hidden="true">✓</span><span>المدن موحّدة: جدة، الرياض، مكة المكرمة، الدمام</span></li>
+          <li><span class="ic" aria-hidden="true">✓</span><span><b class="mono">1</b> مكرر حُذف و<b class="mono">1</b> رقم خاطئ نُبّهت إليه قبل أن ترسل</span></li>
+        </ul>
+      </div>
+    </section>
+    <p class="ba-foot">الأرقام أعلاه من المثال الجاهز المحمّل في الأداة بالأسفل — جرّبه بنفسك وتحقق.</p>
+
+    <!-- خطوات 1-2-3 -->
+    <section class="steps" id="how" aria-label="طريقة الاستخدام في ثلاث خطوات">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>الصق قائمتك كما هي</h3>
+        <p>انسخ الأسماء والأرقام والمدن من Excel أو من جوالك، والصقها دون أي تعديل أو ترتيب مسبق.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>اضغط «نظّف القائمة»</h3>
+        <p>تُوحَّد الأرقام والمدن في لحظتها، ويظهر لك عدد الصالح والمكرر والخاطئ قبل أي إرسال.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>نزّل وتواصل</h3>
+        <p>نزّل القائمة النظيفة ملفاً يفتح في Excel، أو اضغط رابط WhatsApp بجانب أي عميل لمراسلته مباشرة.</p>
+      </div>
+    </section>
+
+    <!-- لمن هذه الأداة؟ وكيف ستستفيد وتحسّن عملك؟ -->
+    <section class="who" id="who" aria-label="لمن هذه الأداة وكيف ستستفيد وتحسّن عملك">
+      <div class="section-head">
+        <span class="eyebrow">لمن هذه الأداة؟</span>
+        <h2>لمن هذه الأداة؟ وكيف ستستفيد وتحسّن عملك؟</h2>
+        <p>إذا كانت أرقام عملائك موزعة بين Excel والجوال ودفاتر الطلبات، ومكتوبة كل مرة بطريقة مختلفة، فهذه الأداة صُنعت لك — مهما كان نشاطك:</p>
+      </div>
+
+      <div class="audience">
+        <div class="aud">
+          <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></span>
+          <h3>متجر يبيع عبر WhatsApp</h3>
+          <p>قبل إرسال عرضك القادم: نظّف القائمة حتى لا يصل <b>العرض نفسه مرتين</b> إلى العميل الواحد، ولا يضيع على رقم خاطئ.</p>
+        </div>
+        <div class="aud">
+          <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M4 15h16"/><path d="M12 4V2"/></svg></span>
+          <h3>مطعم أو مقهى أو توصيل</h3>
+          <p>وحّد أسماء المدن والأحياء المكتوبة بطرق مختلفة، لتعرف <b>أين يتركز عملاؤك فعلاً</b> وتوجّه عروضك ومناطق توصيلك على هذا الأساس.</p>
+        </div>
+        <div class="aud">
+          <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+          <h3>عيادة أو صالون أو مركز خدمة</h3>
+          <p>قائمة أرقام موحّدة بصيغة <b dir="ltr">+966</b> مع رابط محادثة جاهز لكل عميل، فتصل <b>تذكيرات المواعيد</b> إلى أصحابها دون أخطاء نسخ ولصق.</p>
+        </div>
+        <div class="aud">
+          <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
+          <h3>محل تجزئة أو مندوب مبيعات</h3>
+          <p>حوّل قائمة سنوات متراكمة في ملفات متفرقة إلى <b>ملف واحد نظيف</b> جاهز للفرز حسب المدينة، وللحملات الموسمية، ولأي نظام مبيعات لاحقاً.</p>
+        </div>
+      </div>
+
+      <div class="measure">
+        <h3>نتائج تستطيع قياسها بنفسك — لا وعود مختلقة</h3>
+        <p>لن نعدك بنسبة زيادة في المبيعات لا نستطيع إثباتها. بدلاً من ذلك، هذه أرقام تظهر أمامك في الأداة نفسها وتقيسها على قائمتك أنت:</p>
+        <div class="metrics">
+          <div class="metric">
+            <b>نسبة القائمة الصالحة</b>
+            <span class="formula">الصالح ÷ الكل قبل التنظيف</span>
+            <span>تعرف فوراً كم من قائمتك جاهز للتواصل فعلاً. في المثال الجاهز: 6 من 8.</span>
+          </div>
+          <div class="metric">
+            <b>رسائل مكررة تتجنبها</b>
+            <span class="formula">عدد «مكرر محذوف»</span>
+            <span>كل مكرر يُحذف هو رسالة زائدة لن تزعج عميلك، وتكلفة إرسال لن تدفعها مرتين إن كنت تستخدم خدمة رسائل مدفوعة.</span>
+          </div>
+          <div class="metric">
+            <b>أرقام خاطئة تكتشفها مبكراً</b>
+            <span class="formula">عدد «رقم خاطئ»</span>
+            <span>تكتشفها قبل الحملة لا بعدها، فتصححها من مصدرها أو تحذفها بدل أن تحسبها عميلاً ينتظر عرضك.</span>
+          </div>
+          <div class="metric">
+            <b>وقت تجهيز القائمة</b>
+            <span class="formula">دقائقك قبل × بعد</span>
+            <span>قِس بنفسك: كم كنت تستغرق في توحيد الأرقام يدوياً في Excel، وكم تستغرق الآن بين اللصق والتنزيل.</span>
+          </div>
+        </div>
+        <p class="honest">الأرقام الوحيدة في هذه الصفحة مأخوذة من المثال الجاهز المحمّل في الأداة (8 عملاء ← 6 صالحين، مكرر واحد، ورقم خاطئ واحد) — جرّبها على قائمتك وستحصل على أرقامك أنت.</p>
+      </div>
+    </section>
+
+    <!-- الأداة -->
+    <section class="tool" id="tool" aria-label="أداة تنظيف قائمة العملاء">
+      <div class="tool-head">
+        <div>
+          <h2>جرّبها الآن على مثال جاهز</h2>
+          <p class="tool-sub">المثال التالي محمّل مسبقاً وفيه أخطاء حقيقية شائعة: تكرار، ورقم خاطئ، ومدن مكتوبة بطرق مختلفة. اضغط «نظّف القائمة» وشاهد النتيجة، ثم استبدله بقائمة عملائك.</p>
+        </div>
+        <span class="example-tag">★ مثال جاهز — 8 عملاء</span>
+      </div>
+
+      <label for="inp">قائمة العملاء
+        <span class="hint">كل عميل في سطر: الاسم، ثم الجوال، ثم المدينة. انسخهم من Excel والصقهم كما هم — لا حاجة لأي تنسيق.</span>
+      </label>
+      <textarea id="inp" spellcheck="false">الاسم,الجوال,المدينة
+أحمد الشمري,0551234567,الرياض
+سارة العتيبي,+966 55 987 6543,جده
+أحمد الشمري,966551234567,riyadh
+محمد القحطاني,00966551234568,الدمّام
+نورة الدوسري,551234569,مكه
+خالد المطيري,12345,حائل
+فاطمة الزهراء,0561234567,المدينة المنورة
+عبدالله الحربي,٠٥٥١٢٣٤٥٧٠,الخبر</textarea>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" onclick="clean()">نظّف القائمة</button>
+        <button type="button" class="btn btn-soft" onclick="downloadCSV()" id="dl" disabled>تنزيل القائمة النظيفة (CSV يفتح في Excel)</button>
+        <button type="button" class="btn btn-ghost" onclick="restoreExample()">إعادة المثال الجاهز</button>
+      </div>
+
+      <div class="stats" id="stats" aria-live="polite"></div>
+      <div class="table-wrap" id="out" aria-live="polite"></div>
+
+      <p class="note"><b>لا تقلق بشأن طريقة كتابة الرقم:</b> نقبل <span dir="ltr">05</span> أو <span dir="ltr">5</span> أو <span dir="ltr">966</span> أو <span dir="ltr">+966</span> أو <span dir="ltr">00966</span> في البداية، وحتى الأرقام العربية ٠١٢٣. وأسماء المدن نقبلها بالعربية والإنجليزية وبأي كتابة (جده = جدة = Jeddah). إذا تكرر العميل نفسه برقم الجوال نفسه ننبّهك حتى لو اختلف اسمه أو مدينته. والقائمة التي تنزّلها فيها العملاء الصالحون فقط، دون المكرر والخاطئ.</p>
+    </section>
+
+    <!-- الثقة والخصوصية -->
+    <section class="trust" aria-label="الثقة والخصوصية">
+      <div class="trust-card">
+        <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <h3>بياناتك تبقى على جهازك</h3>
+        <p>التنظيف كله يحدث <b>داخل متصفحك</b>. لا تُرفع قائمتك إلى أي خادم، ولا تُحفظ عندنا، ولا يراها أحد غيرك — أغلق الصفحة وتختفي.</p>
+      </div>
+      <div class="trust-card">
+        <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg></span>
+        <h3>لا حساب ولا تتبّع</h3>
+        <p>لا تسجيل، ولا كلمة مرور، ولا أدوات تتبّع في هذه الصفحة. الصق، نظّف، نزّل — وانتهى الأمر.</p>
+      </div>
+      <div class="trust-card">
+        <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
+        <h3>ترى النتيجة قبل أن تعتمدها</h3>
+        <p>كل عميل يظهر قبل التنظيف وبعده مع حالته: <b>صالح</b> أو <b>مكرر</b> أو <b>رقم خاطئ</b>، فلا يُحذف شيء من قائمتك دون أن تعرف سببه.</p>
+      </div>
+    </section>
+
+    <!-- دعوة لخدمات ORMITA -->
+    <section class="cta">
+      <h2>قائمتك نظيفة الآن — فماذا عن مبيعاتك وعملائك؟</h2>
+      <p>هذه الأداة الصغيرة مثال على ما نبنيه في <b>ORMITA</b> للمتاجر والمنشآت السعودية: لوحات متابعة للمبيعات والعملاء والمخزون تحوّل أرقامك المبعثرة في Excel إلى قرارات واضحة كل صباح.</p>
+      <a class="btn btn-primary" href="https://ormita.netlify.app" target="_blank" rel="noopener">تعرّف على خدمات ORMITA</a>
+      <small>ormita.netlify.app — تحليل بيانات ولوحات Power BI للمنشآت السعودية</small>
+    </section>
+  </main>
+
+  <footer>
+    منظّف قائمة العملاء — أداة تجريبية من ORMITA تعمل بالكامل داخل متصفحك، وبياناتك لا تغادر جهازك.<br>
+    روابط WhatsApp تفتح محادثة مع العميل؛ تأكد من موافقته على التواصل قبل إرسال العروض التسويقية.
+  </footer>
+</div>
+
+<script>
+const EXAMPLE=`الاسم,الجوال,المدينة
+أحمد الشمري,0551234567,الرياض
+سارة العتيبي,+966 55 987 6543,جده
+أحمد الشمري,966551234567,riyadh
+محمد القحطاني,00966551234568,الدمّام
+نورة الدوسري,551234569,مكه
+خالد المطيري,12345,حائل
+فاطمة الزهراء,0561234567,المدينة المنورة
+عبدالله الحربي,٠٥٥١٢٣٤٥٧٠,الخبر`;
+function restoreExample(){document.getElementById("inp").value=EXAMPLE;clean();}
+const CITIES={"الرياض":"الرياض","riyadh":"الرياض","جدة":"جدة","جده":"جدة","jeddah":"جدة","مكة المكرمة":"مكة المكرمة","مكة":"مكة المكرمة","مكه":"مكة المكرمة","mecca":"مكة المكرمة","makkah":"مكة المكرمة","المدينة المنورة":"المدينة المنورة","المدينة":"المدينة المنورة","madinah":"المدينة المنورة","الدمام":"الدمام","الدمّام":"الدمام","dammam":"الدمام","الخبر":"الخبر","khobar":"الخبر","الظهران":"الظهران","dhahran":"الظهران","حائل":"حائل","hail":"حائل","تبوك":"تبوك","tabuk":"تبوك","أبها":"أبها","ابها":"أبها","abha":"أبها","خميس مشيط":"خميس مشيط","الطائف":"الطائف","taif":"الطائف","بريدة":"بريدة","buraidah":"بريدة","الأحساء":"الأحساء","الاحساء":"الأحساء","الهفوف":"الهفوف","ينبع":"ينبع","yanbu":"ينبع","الجبيل":"الجبيل","jubail":"الجبيل","نجران":"نجران","جازان":"جازان","عرعر":"عرعر","سكاكا":"سكاكا","الباحة":"الباحة","الخرج":"الخرج","حفر الباطن":"حفر الباطن"};
+let cleaned=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function normPhone(raw){
+  let s=String(raw||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\d+]/g,"");
+  if(s.startsWith("+"))s=s.slice(1);
+  if(s.startsWith("00"))s=s.slice(2);
+  if(s.startsWith("966"))s=s.slice(3);
+  if(s.startsWith("0"))s=s.slice(1);
+  if(/^5\d{8}$/.test(s))return "+966"+s;
+  return null;
+}
+function clean(){
+  const lines=document.getElementById("inp").value.trim().split(/\n+/).map(l=>l.trim()).filter(Boolean);
+  const split=l=>l.split(/[,;\t]/).map(x=>x.trim().replace(/^"(.*)"$/,"$1"));
+  // Detect a header row (any order) by keyword; without one, every row is data
+  // in name,phone,city order — so the first customer is never silently dropped.
+  let idx={name:0,phone:1,city:2}, data=lines;
+  if(lines.length){
+    const head=split(lines[0]).map(h=>h.toLowerCase());
+    const find=words=>head.findIndex(h=>words.some(w=>h.includes(w)));
+    const hi={name:find(["الاسم","name"]),phone:find(["الجوال","الهاتف","phone","mobile"]),city:find(["المدينة","city"])};
+    if(hi.phone>=0){idx={name:hi.name>=0?hi.name:0,phone:hi.phone,city:hi.city>=0?hi.city:2};data=lines.slice(1);}
+  }
+  const rows=data.map(l=>{const c=split(l);return [c[idx.name]||"",c[idx.phone]||"",c[idx.city]||""];});
+  const seen=new Map(); cleaned=[]; let ok=0,dup=0,bad=0;
+  const body=rows.map(([name,phone,city])=>{
+    const p=normPhone(phone), known=CITIES[(city||"").toLowerCase()], c=known||city||"—";
+    let status,cls;
+    if(!p){status="رقم خاطئ";cls="bad";bad++;}
+    else if(seen.has(p)){status="مكرر لـ "+seen.get(p);cls="dup";dup++;}
+    else{status=known?"صالح":"صالح — مدينة غير موحّدة";cls=known?"ok":"dup";ok++;seen.set(p,name);cleaned.push([name,p,c,"https://wa.me/"+p.slice(1)]);}
+    return `<tr><td>${esc(name)||"—"}</td><td dir="ltr">${esc(phone)||"—"}</td><td dir="ltr">${p||"—"}</td><td>${esc(city)||"—"} ← ${esc(c)}</td><td class="${cls}">${esc(status)}</td><td>${p?`<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${p.slice(1)}">WhatsApp</a>`:"—"}</td></tr>`;
+  }).join("");
+  document.getElementById("stats").innerHTML=
+    `<div class="stat"><b>${rows.length}</b><span>عميل قبل التنظيف</span></div>
+     <div class="stat"><b>${ok}</b><span>عميل صالح بعد التنظيف</span></div>
+     <div class="stat"><b>${dup}</b><span>مكرر محذوف</span></div>
+     <div class="stat"><b>${bad}</b><span>رقم خاطئ</span></div>`;
+  document.getElementById("out").innerHTML=`<table><thead><tr><th>الاسم</th><th>الجوال قبل</th><th>الجوال بعد</th><th>المدينة</th><th>الحالة</th><th>تواصل</th></tr></thead><tbody>${body}</tbody></table>`;
+  document.getElementById("dl").disabled=!cleaned.length;
+}
+function downloadCSV(){
+  const cell=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const csv="\ufeffالاسم,الجوال,المدينة,WhatsApp\n"+cleaned.map(r=>r.map(cell).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="customers-clean.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+clean();
+</script>
+</body>
+</html>

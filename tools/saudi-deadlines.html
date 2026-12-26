@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="جهّز تقويماً واحداً بمواعيد ضريبة القيمة المضافة والتأمينات وحماية الأجور والزكاة والقوائم المالية لمنشأتك، مع تذكير قبل كل موعد ومصدر رسمي لكل موعد.">
+<title>لا تدع موعداً رسمياً يفاجئ منشأتك | مواعيد التزامات المنشأة</title>
+<style>
+  :root{
+    --ink:#10231b; --muted:#5a6d62; --green:#0b6e4f; --green-dark:#07402e;
+    --green-deep:#052e21; --gold:#c8a24a; --bg:#f3f6f3; --card:#fff;
+    --line:#dce6dd; --warn:#fff8ea; --warnline:#e7c87c; --bad:#b42318;
+    --radius:18px; --shadow:0 18px 45px rgba(7,64,46,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+  a{color:var(--green)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+  .narrow{max-width:860px;margin:0 auto}
+
+  /* الشريط العلوي */
+  .topbar{background:var(--green-deep);color:#e8f2ec}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:.04em;color:#fff;text-decoration:none;font-size:1.05rem;direction:ltr;unicode-bidi:embed}
+  .brand span{color:var(--gold)}
+  .topbar p{margin:0;font-size:.92rem;color:#cfe2d6}
+
+  /* البطل */
+  .hero{background:
+      radial-gradient(720px 380px at 12% -10%, rgba(200,162,74,.28), transparent 60%),
+      radial-gradient(820px 460px at 95% 0%, rgba(11,110,79,.55), transparent 62%),
+      linear-gradient(150deg,var(--green-deep),var(--green-dark) 58%,#0a5a40);
+    color:#fff;padding:64px 0 72px}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+  .eyebrow{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;font-size:.9rem;color:#eaf4ee;margin:0 0 18px}
+  h1{font-size:clamp(2rem,4.6vw,3.15rem);line-height:1.35;margin:0 0 16px;font-weight:800}
+  h1 .accent{color:var(--gold)}
+  .lead{font-size:1.16rem;color:#e3efe7;margin:0 0 26px;max-width:34em}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .btn{display:inline-block;padding:14px 28px;border-radius:12px;font-weight:800;text-decoration:none;font-size:1.05rem;transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:#241a04}
+  .btn-gold:hover{background:#d9b45e}
+  .btn-ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.10)}
+  .trust-chips{list-style:none;display:flex;gap:10px;flex-wrap:wrap;margin:0;padding:0;font-size:.94rem;color:#eaf4ee}
+  .trust-chips li{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 14px}
+  .trust-chips li::before{content:"✓ ";color:var(--gold);font-weight:800}
+
+  /* بطاقة المعاينة */
+  .preview{background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.32);padding:24px;position:relative}
+  .preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}
+  .preview-head strong{font-size:1.05rem}
+  .badge{background:#e7f3ec;color:var(--green-dark);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700;white-space:nowrap}
+  .preview ul{list-style:none;margin:0;padding:0}
+  .preview li{display:flex;gap:14px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid var(--line)}
+  .preview li:last-child{border-bottom:0}
+  .day{flex:0 0 54px;text-align:center;background:#eef5f0;border-radius:12px;padding:6px 0;line-height:1.3}
+  .day b{display:block;font-size:1.25rem;color:var(--green-dark)}
+  .day span{font-size:.8rem;color:var(--muted)}
+  .preview .what{font-weight:700;line-height:1.55}
+  .preview .when{color:var(--muted);font-size:.9rem}
+  .preview-note{margin:14px 0 0;background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:10px 14px;font-size:.92rem}
+
+  /* الأقسام */
+  section.block{padding:64px 0 8px}
+  .kicker{color:var(--green);font-weight:800;margin:0 0 6px;font-size:.95rem}
+  h2.title{font-size:clamp(1.55rem,3vw,2.1rem);margin:0 0 12px;line-height:1.45}
+  .subtitle{color:var(--muted);margin:0 0 30px;max-width:46em;font-size:1.05rem}
+
+  .before-after{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ba-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .ba-card.after{border:2px solid var(--green)}
+  .ba-card h3{margin:0 0 16px;font-size:1.2rem}
+  .ba-card ul{list-style:none;margin:0;padding:0}
+  .ba-card li{padding:9px 34px 9px 0;position:relative;border-bottom:1px dashed var(--line)}
+  .ba-card li:last-child{border-bottom:0}
+  .ba-card li::before{position:absolute;inset-inline-start:0;top:9px;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-weight:800;font-size:.85rem}
+  .before li::before{content:"✕";background:#fdecea;color:var(--bad)}
+  .after li::before{content:"✓";background:#e7f3ec;color:var(--green)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow)}
+  .step .num{width:52px;height:52px;border-radius:16px;background:linear-gradient(150deg,var(--green),var(--green-dark));color:#fff;font-size:1.5rem;font-weight:800;display:grid;place-items:center;margin-bottom:16px}
+  .step h3{margin:0 0 8px;font-size:1.15rem}
+  .step p{margin:0;color:var(--muted)}
+
+  .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .trust-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow)}
+  .trust-card h3{margin:0 0 8px;font-size:1.12rem;color:var(--green-dark)}
+  .trust-card p{margin:0;color:var(--muted)}
+  .entities{margin:22px 0 0;color:var(--muted);font-size:.98rem}
+  .entities strong{color:var(--ink)}
+
+  /* لمن هذه الأداة */
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+  .audience-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .audience-card h3{margin:0 0 8px;font-size:1.12rem;color:var(--green-dark)}
+  .audience-card p{margin:0;color:var(--muted)}
+  .audience-card .gain{margin-top:12px;color:var(--ink);background:#eef7f1;border-radius:12px;padding:10px 14px;font-size:.96rem}
+  .audience-card .gain strong{color:var(--green-dark)}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+  .metric{background:var(--green-deep);color:#fff;border-radius:var(--radius);padding:22px 18px;text-align:center}
+  .metric b{display:block;font-size:1.05rem;color:var(--gold);margin-bottom:6px;line-height:1.6}
+  .metric span{color:#dcebe1;font-size:.93rem}
+  .measure-note{margin:18px 0 0;color:var(--muted);font-size:.97rem}
+
+  /* المثال الجاهز */
+  .example{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+  .example-head{background:linear-gradient(150deg,var(--green-dark),var(--green));color:#fff;padding:24px 28px}
+  .example-head h3{margin:0 0 6px;font-size:1.25rem}
+  .example-head p{margin:0;color:#dcebe1}
+  .example-body{padding:10px 28px 24px}
+  .example-row{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .example-row:last-of-type{border-bottom:0}
+  .example-row .what{font-weight:700}
+  .example-row .rule{color:var(--muted);font-size:.93rem}
+  .date-pill{background:#e7f3ec;color:var(--green-dark);font-weight:800;border-radius:999px;padding:5px 16px;white-space:nowrap}
+  .example-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+  .example-foot p{margin:0;color:var(--muted)}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-green:hover{background:var(--green-dark)}
+
+  /* الأداة */
+  .tool{padding:64px 0 8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:var(--shadow);margin-bottom:20px}
+  .includes{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px;padding:0}
+  .includes li{background:#eef5f0;color:var(--green-dark);border-radius:999px;padding:4px 14px;font-size:.92rem;font-weight:700}
+  fieldset{border:0;margin:0;padding:0}
+  label,.group-label{display:block;font-weight:700;margin:22px 0 8px;font-size:1.02rem}
+  label:first-of-type,.group-label:first-of-type{margin-top:0}
+  legend.group-label{padding:0}
+  .hint{font-weight:400;color:var(--muted);font-size:.92rem}
+  input[type=text],input[type=number],select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+  input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--green);outline:3px solid rgba(11,110,79,.18)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .choice{border:1.5px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;font-weight:700;margin:0;transition:border-color .15s ease,background .15s ease}
+  .choice:hover{border-color:var(--green)}
+  .choice:has(input:checked){border-color:var(--green);background:#eef7f1}
+  .choice small{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+  .choice input{margin-inline-end:8px;accent-color:var(--green);width:18px;height:18px;vertical-align:-3px}
+  button{width:100%;padding:17px;border:0;border-radius:14px;background:linear-gradient(150deg,var(--green),var(--green-dark));color:#fff;font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+  button:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(11,110,79,.28)}
+  button.secondary{background:#fff;color:var(--green-dark);border:2px solid var(--green);margin-top:18px}
+  .form-note{color:var(--muted);font-size:.94rem;text-align:center;margin:14px 0 0}
+
+  #result{display:none}
+  #result h2{margin:0 0 6px;font-size:1.45rem}
+  #result .result-sub{color:var(--muted);margin:0 0 14px}
+  #list{list-style:none;margin:0;padding:0}
+  #list li{border-bottom:1px solid var(--line);padding:14px 2px}
+  #list li:last-child{border-bottom:0}
+  .date{font-weight:800;color:var(--green-dark);white-space:nowrap;background:#e7f3ec;border-radius:999px;padding:2px 12px}
+  .rule{color:var(--muted);font-size:.94rem;margin-top:4px}
+  .rule a{font-weight:700}
+  #result ol{padding-inline-start:24px;color:var(--muted)}
+  #result ol strong{color:var(--ink)}
+
+  .warn{background:var(--warn);border:1px solid var(--warnline);border-radius:16px;padding:18px 22px;font-size:.97rem;margin:0 0 8px}
+
+  /* دعوة ORMITA */
+  .ormita{margin:56px 0 0;background:
+      radial-gradient(560px 300px at 90% -20%, rgba(200,162,74,.30), transparent 60%),
+      linear-gradient(150deg,var(--green-deep),var(--green-dark));
+    color:#fff;border-radius:26px;padding:44px;box-shadow:var(--shadow)}
+  .ormita h2{margin:0 0 12px;font-size:clamp(1.5rem,3vw,2rem);line-height:1.5}
+  .ormita p{margin:0 0 24px;color:#e3efe7;max-width:44em;font-size:1.06rem}
+  footer{padding:34px 0 44px;color:var(--muted);font-size:.93rem;text-align:center}
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .steps,.trust-grid{grid-template-columns:1fr}
+    .metrics{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    .hero{padding:44px 0 52px}
+    section.block,.tool{padding-top:44px}
+    .before-after,.row,.choices,.audience-grid{grid-template-columns:1fr}
+    .metrics{grid-template-columns:1fr}
+    .card{padding:24px 20px}
+    .example-body{padding-inline:20px}
+    .example-head{padding:20px}
+    .ormita{padding:30px 24px}
+    .hero-cta .btn{flex:1;text-align:center}
+    .date{white-space:normal}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn,button{transition:none}
+    .btn:hover,button:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://ormita.netlify.app">ORMITA<span>.</span></a>
+    <p>أداة عملية لأصحاب المنشآت في المملكة</p>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">مواعيد التزامات المنشأة في تقويم واحد</p>
+      <h1>لا تدع موعداً رسمياً <span class="accent">يفاجئ منشأتك</span> بعد اليوم</h1>
+      <p class="lead">أجب عن أسئلة بسيطة، واحصل على قائمة مرتبة بمواعيد ضريبة القيمة المضافة والتأمينات وحماية الأجور والزكاة والقوائم المالية، وملف تقويم تضيفه إلى جوالك أو بريدك فيذكّرك قبل كل موعد بوقت كافٍ.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#tool">جهّز تقويمي الآن</a>
+        <a class="btn btn-ghost" href="#example">شاهد مثالاً جاهزاً</a>
+      </div>
+      <ul class="trust-chips">
+        <li>مصدر رسمي لكل موعد</li>
+        <li>تذكير قبل كل موعد</li>
+        <li>بدون إنشاء حساب</li>
+      </ul>
+    </div>
+    <div class="preview" aria-label="معاينة لشكل النتيجة">
+      <div class="preview-head">
+        <strong>تقويم منشأتك</strong>
+        <span class="badge">تذكير قبل أسبوع</span>
+      </div>
+      <ul>
+        <li>
+          <div class="day"><b>15</b><span>فبراير</span></div>
+          <div><div class="what">التأمينات الاجتماعية</div><div class="when">سداد اشتراكات يناير</div></div>
+        </li>
+        <li>
+          <div class="day"><b>30</b><span>أبريل</span></div>
+          <div><div class="what">ضريبة القيمة المضافة</div><div class="when">تقديم الإقرار والسداد عن الربع الأول</div></div>
+        </li>
+        <li>
+          <div class="day"><b>30</b><span>يونيو</span></div>
+          <div><div class="what">إيداع القوائم المالية</div><div class="when">عن السنة المالية المنتهية في ديسمبر</div></div>
+        </li>
+      </ul>
+      <p class="preview-note">كل موعد في نتيجتك مرتبط بمصدره الرسمي، لتتحقق منه بنقرة واحدة.</p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="block" aria-labelledby="ba-title">
+    <p class="kicker">لماذا هذه الأداة؟</p>
+    <h2 class="title" id="ba-title">من مطاردة المواعيد… إلى تقويم يعمل عنك</h2>
+    <div class="before-after">
+      <div class="ba-card before">
+        <h3>قبل: مواعيد متفرقة وقلق دائم</h3>
+        <ul>
+          <li>كل التزام في بوابة مختلفة، ولا صورة واحدة تجمعها.</li>
+          <li>تكتشف الموعد في أيامه الأخيرة، فتعمل تحت الضغط.</li>
+          <li>تعتمد على الذاكرة أو على ملاحظات متناثرة.</li>
+          <li>خطر التأخر وما يترتب عليه من غرامات وتعطيل.</li>
+        </ul>
+      </div>
+      <div class="ba-card after">
+        <h3>بعد: قائمة واحدة وتذكير مبكر</h3>
+        <ul>
+          <li>كل مواعيد السنة مرتبة بالتاريخ في مكان واحد.</li>
+          <li>تذكير يصلك قبل الموعد بأسبوع، ثم قبل 3 أيام، ثم قبل يوم.</li>
+          <li>قاعدة حساب كل موعد مكتوبة بجانبه بلغة بسيطة.</li>
+          <li>رابط المصدر الرسمي بجانب كل موعد للتحقق الفوري.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="audience-title">
+    <p class="kicker">لمن هذه الأداة؟</p>
+    <h2 class="title" id="audience-title">لمن هذه الأداة؟ وكيف ستستفيد وتحسّن عملك؟</h2>
+    <p class="subtitle">إذا كانت مواعيد منشأتك موزعة بين بوابات وملفات وذاكرة أشخاص، فهذه الأداة تجمعها لك في تقويم واحد يذكّرك قبل كل موعد. وهذه أمثلة عملية بحسب دورك:</p>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <h3>صاحب منشأة يدير العمل بنفسه</h3>
+        <p>مثال عملي: في بداية الربع ترى في تقويمك أن إقرار ضريبة القيمة المضافة يستحق آخر الشهر التالي لنهاية الربع، فيصلك التذكير قبل أسبوع لتجهيز فواتيرك بهدوء بدلاً من جمعها في اليوم الأخير.</p>
+        <p class="gain"><strong>تحسين عملك:</strong> وقتك يذهب لتشغيل المنشأة ونموّها، لا لمطاردة التواريخ.</p>
+      </div>
+      <div class="audience-card">
+        <h3>محاسب أو مدير مالي</h3>
+        <p>مثال عملي: موعدا الزكاة وإيداع القوائم المالية محسوبان من نهاية سنتك المالية وظاهران في تقويمك من أول السنة، فتوزّع تجهيز المستندات والمراجعة على أسابيع بدلاً من ضغط نهاية المدة.</p>
+        <p class="gain"><strong>تحسين عملك:</strong> خطة إغلاق واضحة بمواعيد معلومة، ومراجعة أهدأ وأدق.</p>
+      </div>
+      <div class="audience-card">
+        <h3>مسؤول رواتب أو موارد بشرية</h3>
+        <p>مثال عملي: إذا كنت تصرف الرواتب يوم 28، يُحسب لك آخر موعد لرفع ملف حماية الأجور في مدد، ويظهر بجانبه موعد سداد التأمينات يوم 15 من الشهر التالي، فتتابع الالتزامين معاً من مكان واحد.</p>
+        <p class="gain"><strong>تحسين عملك:</strong> لا ملف أجور يُنسى، ولا اشتراك تأمينات يتأخر عن موعده.</p>
+      </div>
+      <div class="audience-card">
+        <h3>منشأة تعتمد على محاسب خارجي</h3>
+        <p>مثال عملي: تقويمك الخاص يذكّرك قبل كل موعد، فتتابع محاسبك وتطلب تأكيد الإنجاز قبل نهاية المدة، بدلاً من اكتشاف أي تأخر بعد فواته.</p>
+        <p class="gain"><strong>تحسين عملك:</strong> متابعة مستقلة منك، ومساءلة واضحة بمواعيد محددة.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 8px;font-size:1.25rem">نتائج تستطيع قياسها بنفسك</h3>
+    <p class="subtitle" style="margin-bottom:6px">لا نعدك بنسبة تحسّن جاهزة، فهذا يختلف من منشأة لأخرى. لكنك تستطيع قياس أثر التنظيم بهذه المؤشرات البسيطة، ومقارنة كل ربع بالذي قبله:</p>
+    <div class="metrics">
+      <div class="metric"><b>مواعيد أُنجزت قبل آخر يوم</b><span>عدّها من قائمتك كل ربع، وهدفك أن تكون جميعها</span></div>
+      <div class="metric"><b>مرات الاكتشاف المتأخر</b><span>كم مرة عرفت بالموعد في أيامه الأخيرة؟ تابع انخفاضها</span></div>
+      <div class="metric"><b>أيام التجهيز المسبق</b><span>كم يوماً قبل الموعد أصبح ملفك أو إقرارك جاهزاً؟</span></div>
+      <div class="metric"><b>غرامات وملاحظات التأخر</b><span>سجّل عددها وقيمتها، وقارن ربعاً بربع</span></div>
+    </div>
+    <p class="measure-note">سجّل هذه الأرقام الأربعة في نهاية كل ربع، وسترى بنفسك — بالأرقام لا بالانطباع — هل أصبحت مواعيد منشأتك تحت السيطرة.</p>
+  </section>
+
+  <section class="block" aria-labelledby="steps-title">
+    <p class="kicker">كيف تعمل؟</p>
+    <h2 class="title" id="steps-title">ثلاث خطوات، ودقائق قليلة</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>أجب عن أسئلة بسيطة</h3>
+        <p>كل كم تقدّم إقرار الضريبة؟ ومتى تصرف الرواتب؟ ومتى تنتهي سنتك المالية؟ لا مصطلحات معقدة.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>راجع قائمتك المرتبة</h3>
+        <p>تظهر مواعيدك مرتبة بالتاريخ، وبجانب كل موعد قاعدة حسابه ورابط مصدره الرسمي.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>أضفها إلى تقويمك</h3>
+        <p>نزّل ملف التقويم وأضفه إلى جوالك أو بريدك، وسيذكّرك تلقائياً قبل كل موعد.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="trust-title">
+    <p class="kicker">الثقة أولاً</p>
+    <h2 class="title" id="trust-title">مواعيد تستطيع التحقق منها بنفسك</h2>
+    <p class="subtitle">لا نطلب منك أن تثق بنا على بياض. كل موعد محسوب من قاعدة رسمية معلنة، وستجد دائماً طريقك إلى المصدر.</p>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <h3>مصدر رسمي لكل موعد</h3>
+        <p>بجانب كل موعد رابط مباشر إلى صفحة الجهة الرسمية التي صدرت عنها القاعدة.</p>
+      </div>
+      <div class="trust-card">
+        <h3>قاعدة الحساب مكتوبة</h3>
+        <p>نشرح بلغة بسيطة كيف حُسب الموعد، فلا تواريخ غامضة ولا أرقام بلا تفسير.</p>
+      </div>
+      <div class="trust-card">
+        <h3>المصدر الرسمي هو المرجع</h3>
+        <p>هذه الأداة وسيلة تذكير وتنظيم، والمصدر الرسمي هو المرجع النهائي دائماً عند أي اختلاف.</p>
+      </div>
+    </div>
+    <p class="entities">الجهات المرتبطة بالمواعيد: <strong>هيئة الزكاة والضريبة والجمارك</strong>، و<strong>التأمينات الاجتماعية</strong>، و<strong>وزارة الموارد البشرية والتنمية الاجتماعية</strong> عبر منصة مدد، و<strong>وزارة التجارة</strong> عبر منصة قوائم.</p>
+  </section>
+
+  <section class="block" id="example" aria-labelledby="example-title">
+    <p class="kicker">مثال جاهز</p>
+    <h2 class="title" id="example-title">هكذا تبدو نتيجة منشأة تشبه منشأتك</h2>
+    <div class="example">
+      <div class="example-head">
+        <h3>منشأة تقدّم الضريبة كل ثلاثة أشهر، وتصرف الرواتب يوم 28، وسنتها المالية تنتهي في 31 ديسمبر — مواعيد 2027</h3>
+        <p>النتيجة الكاملة: 30 موعداً مرتباً بالتاريخ. وهذه أمثلة منها:</p>
+      </div>
+      <div class="example-body">
+        <div class="example-row">
+          <div>
+            <div class="what">التأمينات الاجتماعية: سداد اشتراكات يناير 2027</div>
+            <div class="rule">خلال الخمسة عشر يوماً الأولى من الشهر التالي.</div>
+          </div>
+          <span class="date-pill">15 فبراير 2027</span>
+        </div>
+        <div class="example-row">
+          <div>
+            <div class="what">حماية الأجور (مدد): آخر موعد لرفع ملف أجور يناير 2027</div>
+            <div class="rule">مهلة الرفع 30 يوماً من يوم صرف الرواتب، والأحوط الرفع في الشهر نفسه.</div>
+          </div>
+          <span class="date-pill">27 فبراير 2027</span>
+        </div>
+        <div class="example-row">
+          <div>
+            <div class="what">ضريبة القيمة المضافة: الإقرار والسداد عن يناير – مارس 2027</div>
+            <div class="rule">آخر موعد هو اليوم الأخير من الشهر التالي لنهاية الفترة.</div>
+          </div>
+          <span class="date-pill">30 أبريل 2027</span>
+        </div>
+        <div class="example-row">
+          <div>
+            <div class="what">الزكاة: الإقرار والسداد عن السنة المالية المنتهية في 31 ديسمبر 2027</div>
+            <div class="rule">خلال 120 يوماً من نهاية السنة المالية.</div>
+          </div>
+          <span class="date-pill">29 أبريل 2028</span>
+        </div>
+        <div class="example-row">
+          <div>
+            <div class="what">قوائم: إيداع القوائم المالية عن السنة المالية المنتهية في 31 ديسمبر 2027</div>
+            <div class="rule">خلال ستة أشهر من نهاية السنة المالية.</div>
+          </div>
+          <span class="date-pill">30 يونيو 2028</span>
+        </div>
+        <div class="example-foot">
+          <p>في نتيجتك أنت، يرتبط كل موعد بمصدره الرسمي وتذكيره الخاص.</p>
+          <a class="btn btn-green" href="#tool">جهّز تقويم منشأتك</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool" id="tool" aria-labelledby="tool-title">
+    <div class="narrow">
+      <p class="kicker">ابدأ الآن</p>
+      <h2 class="title" id="tool-title">جهّز تقويم منشأتك</h2>
+      <p class="subtitle">خمسة أسئلة قصيرة، ثم قائمتك جاهزة للتنزيل والإضافة إلى تقويمك.</p>
+
+      <div class="card">
+        <ul class="includes" aria-label="الالتزامات المشمولة">
+          <li>ضريبة القيمة المضافة</li>
+          <li>التأمينات الاجتماعية</li>
+          <li>حماية الأجور (مدد)</li>
+          <li>الزكاة</li>
+          <li>القوائم المالية (قوائم)</li>
+        </ul>
+
+        <label for="company">اسم المنشأة <span class="hint">(اختياري — يظهر بجانب كل موعد)</span></label>
+        <input type="text" id="company" placeholder="مثال: شركة الأفق للتجارة">
+
+        <fieldset>
+          <legend class="group-label">كل كم تقدّم إقرار ضريبة القيمة المضافة؟</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="vat" value="quarterly" checked>كل ثلاثة أشهر<small>هذا حال أغلب المنشآت</small></label>
+            <label class="choice"><input type="radio" name="vat" value="monthly">كل شهر<small>إذا تجاوزت مبيعاتك الخاضعة للضريبة 40 مليون ريال في السنة</small></label>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <div>
+            <label for="year">مواعيد أي سنة؟</label>
+            <input type="number" id="year" min="2024" max="2100" step="1">
+          </div>
+          <div>
+            <label for="payroll">في أي يوم من الشهر تصرف الرواتب عادة؟</label>
+            <select id="payroll"></select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class="group-label">متى تنتهي سنتك المالية؟ <span class="hint">(أغلب المنشآت: آخر يوم في ديسمبر)</span></legend>
+          <div class="row">
+            <div><select id="fyeMonth" aria-label="شهر نهاية السنة المالية"></select></div>
+            <div><select id="fyeDay" aria-label="يوم نهاية السنة المالية"></select></div>
+          </div>
+        </fieldset>
+
+        <label for="reminders">متى نذكّرك قبل كل موعد؟</label>
+        <select id="reminders">
+          <option value="7,3,1" selected>قبل أسبوع، وقبل 3 أيام، وقبل يوم</option>
+          <option value="3,1">قبل 3 أيام، وقبل يوم</option>
+          <option value="1">قبل يوم واحد فقط</option>
+          <option value="">بدون تذكير</option>
+        </select>
+
+        <p style="margin:26px 0 0"><button type="button" id="create">أنشئ التقويم الآن</button></p>
+        <p class="form-note">تُجهَّز قائمتك مباشرة في متصفحك، ولا تحتاج إلى إنشاء حساب.</p>
+      </div>
+
+      <section class="card" id="result" aria-live="polite">
+        <h2 id="resultTitle">مواعيدك</h2>
+        <p class="result-sub">راجع المواعيد، ثم نزّل ملف التقويم وأضفه إلى جوالك أو بريدك ليصلك التذكير قبل كل موعد. وبجانب كل موعد رابطه إلى المصدر الرسمي.</p>
+        <ul id="list"></ul>
+        <button type="button" class="secondary" id="download">تنزيل ملف التقويم</button>
+        <h3>كيف تضيف الملف إلى تقويمك؟</h3>
+        <ol>
+          <li><strong>تقويم Google:</strong> افتح التقويم من المتصفح، ثم الإعدادات، ثم «استيراد وتصدير»، واختر الملف الذي نزّلته.</li>
+          <li><strong>Outlook:</strong> افتح التقويم، ثم «إضافة تقويم»، ثم «تحميل من ملف»، واختر الملف.</li>
+          <li><strong>الجوال:</strong> افتح الملف المنزّل واختر إضافته إلى التقويم.</li>
+        </ol>
+      </section>
+
+      <p class="warn"><strong>تنبيه مهم:</strong> هذه الصفحة وسيلة تذكير وتنظيم فقط، وليست استشارة ضريبية أو نظامية. المواعيد محسوبة من القواعد الرسمية المرتبطة بكل موعد، والمصدر الرسمي هو المرجع النهائي. إذا وافق موعدٌ عطلةً رسمية فلا تنتظر إلى اليوم الأخير، وتحقق دائماً من بوابة الجهة المختصة، فقد تتغير القواعد أو تختلف حالتك عن الحالة العامة.</p>
+    </div>
+  </section>
+
+  <section class="ormita" aria-labelledby="ormita-title">
+    <h2 id="ormita-title">المواعيد تحت السيطرة… فماذا عن أرقام منشأتك؟</h2>
+    <p>في ORMITA نحوّل بيانات منشأتك إلى لوحات متابعة واضحة وتحليلات عملية، ترى فيها المبيعات والتكاليف والأداء في صورة واحدة تساعدك على اتخاذ القرار بثقة، بدلاً من ملفات متفرقة وتقارير متأخرة.</p>
+    <a class="btn btn-gold" href="https://ormita.netlify.app">اكتشف خدمات ORMITA</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">مواعيد التزامات المنشأة — أداة تذكير وتنظيم، والمصدر الرسمي هو المرجع النهائي دائماً.</div>
+</footer>
+
+<script>
+"use strict";
+var SOURCES = {
+  vat: "https://zatca.gov.sa/ar/MediaCenter/News/Pages/vat-zakat-cit-returns-2025.aspx",
+  vatMonthly: "https://zatca.gov.sa/ar/MediaCenter/News/Pages/Submit-VAT-Return-for-Nov-2026.aspx",
+  gosi: "https://www.gosi.gov.sa/SystemsAndRegulations/SocialInsurance",
+  wps: "https://www.hrsd.gov.sa/en/media-center/news/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B1%D8%AF-%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%B9%D9%86-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%85%D9%88%D8%AD-%D8%A8%D9%87%D8%A7-%D9%84%D8%B1%D9%81%D8%B9-%D9%85%D9%84%D9%81%D8%A7%D8%AA-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%AC%D9%88%D8%B1-%D9%81%D9%8A",
+  zakat: "https://zatca.gov.sa/ar/MediaCenter/News/Pages/Submit-CIT-Return-for-2025.aspx",
+  qawaem: "https://mc.gov.sa/ar/Pages/Financial-Statements.aspx"
+};
+var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+function lastDay(y, m){ return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+function makeDate(y, m, d){ return new Date(Date.UTC(y, m - 1, d)); }
+function addDays(dt, n){ var x = new Date(dt.getTime()); x.setUTCDate(x.getUTCDate() + n); return x; }
+function addMonths(dt, n){
+  var total = dt.getUTCFullYear() * 12 + dt.getUTCMonth() + n;
+  var y = Math.floor(total / 12), m = total % 12 + 1;
+  return makeDate(y, m, Math.min(dt.getUTCDate(), lastDay(y, m)));
+}
+function shiftYM(y, m, delta){ var t = y * 12 + (m - 1) + delta; return [Math.floor(t / 12), t % 12 + 1]; }
+function monthName(y, m){ return MONTHS[m - 1] + " " + y; }
+function iso(dt){ return dt.toISOString().slice(0, 10); }
+function pretty(dt){
+  return dt.getUTCDate() + " " + MONTHS[dt.getUTCMonth()] + " " + dt.getUTCFullYear();
+}
+
+function buildDeadlines(opts){
+  var year = opts.year, out = [], i, m, ym, start, end, due, label;
+  // ضريبة القيمة المضافة: آخر يوم من الشهر التالي لنهاية الفترة
+  var periods = [];
+  if (opts.vat === "monthly") {
+    for (m = 1; m <= 12; m++) periods.push([[year, m], [year, m]]);
+  } else {
+    for (i = 0; i < 4; i++) periods.push([shiftYM(year, 1, 3 * i), shiftYM(year, 3, 3 * i)]);
+  }
+  periods.forEach(function(p){
+    ym = shiftYM(p[1][0], p[1][1], 1);
+    due = makeDate(ym[0], ym[1], lastDay(ym[0], ym[1]));
+    label = (p[0][0] === p[1][0] && p[0][1] === p[1][1])
+      ? monthName(p[0][0], p[0][1])
+      : monthName(p[0][0], p[0][1]) + " – " + monthName(p[1][0], p[1][1]);
+    out.push({kind:"vat", due:due,
+      title:"ضريبة القيمة المضافة: تقديم الإقرار والسداد عن " + label,
+      rule:"آخر موعد هو اليوم الأخير من الشهر التالي لنهاية الفترة، والتقديم والسداد في الموعد نفسه. تأكد من فتراتك في بوابة هيئة الزكاة والضريبة والجمارك.",
+      source: opts.vat === "monthly" ? SOURCES.vatMonthly : SOURCES.vat});
+  });
+  // التأمينات: خلال أول 15 يوماً من الشهر التالي
+  for (m = 1; m <= 12; m++){
+    ym = shiftYM(year, m, 1);
+    out.push({kind:"gosi", due:makeDate(ym[0], ym[1], 15),
+      title:"التأمينات الاجتماعية: سداد اشتراكات " + monthName(year, m),
+      rule:"يُسدَّد الاشتراك خلال الخمسة عشر يوماً الأولى من الشهر التالي، أي في موعد أقصاه يوم 15.",
+      source:SOURCES.gosi});
+  }
+  // حماية الأجور: مهلة رفع الملف 30 يوماً من استحقاق الأجر
+  for (m = 1; m <= 12; m++){
+    out.push({kind:"wps", due:addDays(makeDate(year, m, opts.payrollDay), 30),
+      title:"حماية الأجور (مدد): آخر موعد لرفع ملف أجور " + monthName(year, m),
+      rule:"المهلة المسموح بها لرفع الملف 30 يوماً، وحُسب هذا الموعد من يوم صرف الرواتب الذي اخترته. الأحوط رفع ملف كل شهر في الشهر نفسه وعدم انتظار نهاية المهلة، والتحقق من منصة مدد.",
+      source:SOURCES.wps});
+  }
+  // الزكاة والقوائم من نهاية السنة المالية
+  var fye = makeDate(year, opts.fyeMonth, Math.min(opts.fyeDay, lastDay(year, opts.fyeMonth)));
+  out.push({kind:"zakat", due:addDays(fye, 120),
+    title:"الزكاة: تقديم الإقرار والسداد عن السنة المالية المنتهية في " + pretty(fye),
+    rule:"آخر موعد خلال 120 يوماً من نهاية السنة المالية. إذا وافق آخر المدة عطلة رسمية فقد يمتد الموعد، فلا تؤجل إلى اليوم الأخير وتحقق من الهيئة.",
+    source:SOURCES.zakat});
+  out.push({kind:"qawaem", due:addMonths(fye, 6),
+    title:"قوائم: إيداع القوائم المالية عن السنة المالية المنتهية في " + pretty(fye),
+    rule:"تُودع القوائم المالية خلال ستة أشهر من نهاية السنة المالية عبر منصة قوائم.",
+    source:SOURCES.qawaem});
+
+  out.sort(function(a, b){ return a.due - b.due || (a.kind < b.kind ? -1 : 1); });
+  return out;
+}
+
+function escapeText(s){
+  return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;")
+    .replace(/,/g, "\\,").replace(/\n/g, "\\n");
+}
+function foldLine(line){
+  var enc = new TextEncoder(), parts = [], cur = "", curBytes = 0, limit = 75;
+  for (var ch of line){
+    var n = enc.encode(ch).length;
+    if (curBytes + n > limit){ parts.push(cur); cur = " "; curBytes = 1; }
+    cur += ch; curBytes += n;
+  }
+  parts.push(cur);
+  return parts;
+}
+function makeCalendar(deadlines, company, reminderDays){
+  var stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  var lines = ["BEGIN:VCALENDAR", "VERSION:2.0",
+    "PRODID:-//Saudi Deadlines//0.1.0//AR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "X-WR-CALNAME:" + escapeText((company ? company + " — " : "") + "مواعيد التزامات المنشأة"),
+    "X-WR-TIMEZONE:Asia/Riyadh"];
+  deadlines.forEach(function(d, idx){
+    var summary = (company ? company + ": " : "") + d.title;
+    var desc = d.rule + "\nالمصدر الرسمي: " + d.source +
+      "\nتنبيه: هذا الموعد محسوب آلياً كوسيلة تذكير فقط، والمصدر الرسمي هو المرجع النهائي؛ تحقق منه قبل الاعتماد، خاصة إذا وافق الموعد عطلة رسمية.";
+    lines.push("BEGIN:VEVENT",
+      "UID:" + d.kind + "-" + iso(d.due) + "-" + idx + "@saudi-deadlines",
+      "DTSTAMP:" + stamp,
+      "DTSTART;VALUE=DATE:" + iso(d.due).replace(/-/g, ""),
+      "DTEND;VALUE=DATE:" + iso(addDays(d.due, 1)).replace(/-/g, ""),
+      "SUMMARY:" + escapeText(summary),
+      "DESCRIPTION:" + escapeText(desc),
+      "URL:" + d.source,
+      "CATEGORIES:" + d.kind.toUpperCase(),
+      "STATUS:CONFIRMED", "TRANSP:TRANSPARENT");
+    reminderDays.forEach(function(days){
+      lines.push("BEGIN:VALARM", "ACTION:DISPLAY",
+        "TRIGGER:" + (days === 0 ? "-PT0S" : "-P" + days + "D"),
+        "DESCRIPTION:" + escapeText(summary), "END:VALARM");
+    });
+    lines.push("END:VEVENT");
+  });
+  lines.push("END:VCALENDAR");
+  var folded = [];
+  lines.forEach(function(l){ foldLine(l).forEach(function(p){ folded.push(p); }); });
+  return folded.join("\r\n") + "\r\n";
+}
+
+if (typeof document !== "undefined") {
+  var yearInput = document.getElementById("year");
+  yearInput.value = new Date().getFullYear();
+  var payroll = document.getElementById("payroll");
+  for (var d = 1; d <= 28; d++){
+    var o = document.createElement("option");
+    o.value = d; o.textContent = "يوم " + d + " من الشهر";
+    if (d === 28) o.selected = true;
+    payroll.appendChild(o);
+  }
+  var fyeMonth = document.getElementById("fyeMonth"), fyeDay = document.getElementById("fyeDay");
+  MONTHS.forEach(function(name, i){
+    var o = document.createElement("option");
+    o.value = i + 1; o.textContent = name;
+    if (i === 11) o.selected = true;
+    fyeMonth.appendChild(o);
+  });
+  function fillDays(){
+    var y = parseInt(yearInput.value, 10) || new Date().getFullYear();
+    var max = lastDay(y, parseInt(fyeMonth.value, 10));
+    var prev = parseInt(fyeDay.value, 10) || 31;
+    fyeDay.innerHTML = "";
+    for (var d = 1; d <= max; d++){
+      var o = document.createElement("option");
+      o.value = d; o.textContent = "يوم " + d;
+      if (d === Math.min(prev, max)) o.selected = true;
+      fyeDay.appendChild(o);
+    }
+  }
+  fyeMonth.addEventListener("change", fillDays);
+  yearInput.addEventListener("change", fillDays);
+  fillDays();
+  fyeDay.value = "31";
+
+  var current = null;
+  document.getElementById("create").addEventListener("click", function(){
+    var year = parseInt(yearInput.value, 10);
+    if (!year || year < 2024 || year > 2100){
+      alert("من فضلك اكتب سنة صحيحة، مثل 2027");
+      return;
+    }
+    var company = document.getElementById("company").value.trim();
+    var reminders = document.getElementById("reminders").value
+      .split(",").filter(Boolean).map(Number);
+    var deadlines = buildDeadlines({
+      year: year,
+      vat: document.querySelector("input[name=vat]:checked").value,
+      payrollDay: parseInt(payroll.value, 10),
+      fyeMonth: parseInt(fyeMonth.value, 10),
+      fyeDay: parseInt(fyeDay.value, 10)
+    });
+    current = {text: makeCalendar(deadlines, company, reminders), year: year};
+    document.getElementById("resultTitle").textContent =
+      "مواعيدك — " + deadlines.length + " موعداً";
+    var list = document.getElementById("list");
+    list.innerHTML = "";
+    deadlines.forEach(function(d){
+      var li = document.createElement("li");
+      var date = document.createElement("span");
+      date.className = "date"; date.textContent = pretty(d.due);
+      li.appendChild(date);
+      li.appendChild(document.createTextNode(" — " + d.title));
+      var rule = document.createElement("div");
+      rule.className = "rule"; rule.textContent = d.rule + " ";
+      var a = document.createElement("a");
+      a.href = d.source; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "المصدر الرسمي";
+      rule.appendChild(a);
+      li.appendChild(rule);
+      list.appendChild(li);
+    });
+    var result = document.getElementById("result");
+    result.style.display = "block";
+    result.scrollIntoView({behavior: "smooth"});
+  });
+
+  document.getElementById("download").addEventListener("click", function(){
+    if (!current) return;
+    var blob = new Blob([current.text], {type: "text/calendar;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "مواعيد-التزامات-" + current.year + ".ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {buildDeadlines: buildDeadlines, makeCalendar: makeCalendar, SOURCES: SOURCES};
+}
+</script>
+</body>
+</html>

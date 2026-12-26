@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اعرف ربح متجرك الحقيقي — لا رقم مبيعاتك فقط | ORMITA</title>
+<meta name="description" content="الصق جدول طلبات متجرك واحسب ربحك الحقيقي بعد تكلفة المنتج والشحن ورسوم الدفع والمرتجعات والضريبة، واعرف أي منتج يبيع كثيراً ويخسر. الحساب كله داخل متصفحك.">
+<style>
+  :root{
+    --green:#0b7a55; --green-dark:#064e37; --green-deep:#04382a;
+    --gold:#c9a24b; --gold-soft:#f3e7c8;
+    --red:#b3261e; --ink:#14211b; --muted:#54655c;
+    --bg:#f2f6f3; --card:#fff; --line:#dbe6de; --amber:#fff6e3;
+    --radius:18px; --shadow:0 10px 30px rgba(6,60,42,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);
+       color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:var(--green-dark)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+
+  /* ---------- Top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;
+          flex-wrap:wrap;padding:18px 2px 6px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;
+         font-size:1.15rem;color:var(--green-deep);text-decoration:none}
+  .brand .mark{width:38px;height:38px;border-radius:11px;flex:none;display:grid;
+        place-items:center;background:linear-gradient(135deg,var(--green),var(--green-deep));
+        color:#fff;font-size:1.05rem}
+  .brand small{display:block;font-weight:500;letter-spacing:0;color:var(--muted);
+        font-size:.8rem;line-height:1.3}
+  .topbar nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:#e6f2ea;
+        color:var(--green-dark);border:1px solid var(--line);border-radius:999px;
+        padding:6px 14px;font-size:.9rem;font-weight:600}
+  .pill svg{flex:none}
+  .nav-cta{font-weight:700;text-decoration:none;border:1.5px solid var(--green);
+        border-radius:999px;padding:6px 16px}
+  .nav-cta:hover{background:var(--green);color:#fff}
+
+  /* ---------- Hero ---------- */
+  .hero{margin-top:16px;border-radius:26px;padding:44px 40px 38px;color:#fff;
+        background:
+          radial-gradient(560px 300px at 12% -10%,rgba(201,162,75,.35),transparent 60%),
+          radial-gradient(700px 380px at 95% 115%,rgba(11,122,85,.55),transparent 60%),
+          linear-gradient(140deg,var(--green-deep),#075c40 70%);
+        box-shadow:var(--shadow)}
+  .eyebrow{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+        border-radius:999px;padding:3px 14px;font-size:.9rem;font-weight:600;color:var(--gold-soft)}
+  h1{font-size:clamp(1.9rem,5.2vw,3.1rem);line-height:1.35;margin:.45em 0 .25em;font-weight:800}
+  h1 .hl{color:var(--gold-soft);white-space:nowrap}
+  .sub{margin:0;max-width:44em;font-size:clamp(1.02rem,2.4vw,1.2rem);color:#e3f0e8}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center}
+  .btn{display:inline-block;text-decoration:none;border-radius:13px;font-weight:800;
+       padding:14px 28px;font-size:1.1rem;border:0;cursor:pointer;font-family:inherit}
+  .btn-gold{background:var(--gold);color:#2c2103}
+  .btn-gold:hover{background:#d8b25e}
+  .btn-ghost-light{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+  .btn-ghost-light:hover{background:rgba(255,255,255,.12)}
+  .trust{display:flex;gap:10px 26px;flex-wrap:wrap;margin:26px 0 0;padding:18px 0 0;
+        border-top:1px solid rgba(255,255,255,.22);list-style:none;font-size:.98rem;color:#e3f0e8}
+  .trust li{display:flex;align-items:center;gap:8px}
+  .trust svg{flex:none;color:var(--gold-soft)}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:38px}
+  .sec-head{margin:0 0 6px;font-size:clamp(1.35rem,3.4vw,1.7rem);font-weight:800;color:var(--green-deep)}
+  .sec-lead{margin:0 0 18px;color:var(--muted);max-width:46em}
+
+  /* Before / after */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .ba-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        padding:24px;box-shadow:0 2px 10px rgba(6,60,42,.05)}
+  .ba-card.after{border:2px solid var(--green);background:linear-gradient(180deg,#f2faf5,#fff)}
+  .ba-tag{display:inline-block;border-radius:999px;padding:2px 14px;font-weight:800;font-size:.92rem}
+  .before .ba-tag{background:#fdecea;color:var(--red)}
+  .after .ba-tag{background:var(--green);color:#fff}
+  .ba-card h3{margin:.5em 0 .3em;font-size:1.2rem}
+  .ba-card ul{margin:8px 0 0;padding-inline-start:1.25em;color:#2c3a33}
+  .ba-card li{margin:6px 0}
+  .ba-card li::marker{color:var(--gold)}
+
+  /* Audience / benefit */
+  .audience{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .aud-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        padding:22px;box-shadow:0 2px 10px rgba(6,60,42,.05)}
+  .aud-card h3{margin:0 0 4px;font-size:1.12rem;color:var(--green-deep)}
+  .aud-card p{margin:0;color:#2c3a33}
+  .aud-card .gain{margin-top:10px;background:#eef5f0;border-radius:10px;padding:10px 14px;
+        color:var(--green-dark);font-weight:600}
+  .metrics{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+  .metrics li{background:#fff;border:1.5px solid var(--green);color:var(--green-dark);
+        border-radius:999px;padding:6px 16px;font-weight:700}
+  .example-note{margin:14px 0 0;color:var(--muted);font-size:.95rem}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  .step-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        padding:22px;box-shadow:0 2px 10px rgba(6,60,42,.05)}
+  .step-num{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+        background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;
+        font-size:1.35rem;font-weight:800;margin-bottom:10px;
+        box-shadow:0 6px 14px rgba(11,122,85,.35)}
+  .step-card h3{margin:0 0 4px;font-size:1.12rem}
+  .step-card p{margin:0;color:var(--muted)}
+
+  /* ---------- Tool ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        padding:26px;box-shadow:var(--shadow)}
+  .tool-head{display:flex;justify-content:space-between;align-items:flex-start;
+        gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .step{font-weight:800;font-size:1.25rem;margin:0;color:var(--green-deep)}
+  .tool-note{margin:2px 0 16px;color:var(--muted)}
+  .sample-badge{background:var(--amber);border:1px solid #ecd9a8;color:#7a5a12;
+        border-radius:999px;padding:3px 14px;font-weight:700;font-size:.9rem}
+  textarea{width:100%;min-height:168px;border:1.5px dashed #a9c4b2;border-radius:14px;
+           padding:14px 16px;font-family:inherit;font-size:1rem;resize:vertical;
+           background:#fbfdfb;line-height:1.7}
+  textarea:focus{outline:2px solid var(--green);border-style:solid;background:#fff}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .file-btn{background:#e8f2ec;color:var(--green-dark);border:1px solid var(--line);
+            border-radius:12px;padding:12px 20px;cursor:pointer;font-size:1.02rem;font-weight:700}
+  .file-btn:hover{background:#d9ebdf}
+  input[type=file]{display:none}
+  #fileName{color:var(--muted);font-size:.98rem}
+  .sample-btn{background:#fff;border:1.5px solid var(--gold);color:#7a5a12;border-radius:12px;
+        padding:11px 20px;cursor:pointer;font-size:1.02rem;font-weight:800;font-family:inherit}
+  .sample-btn:hover{background:var(--amber)}
+  .sample-hint{margin:10px 0 0;color:var(--muted);font-size:.95rem}
+  details{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:#fbfdfb}
+  details summary{cursor:pointer;font-weight:800;color:var(--green-deep);font-size:1.05rem}
+  details p{color:#2c3a33;margin:10px 0}
+  .settings{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fbfdfb}
+  .settings h3{margin:0 0 8px;font-size:1.05rem;color:var(--green-deep)}
+  .settings label{display:flex;align-items:center;gap:9px;margin:9px 0;cursor:pointer}
+  .settings input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none}
+  .settings input[type=number]{width:76px;padding:5px 9px;font-family:inherit;font-size:1rem;
+        border:1px solid var(--line);border-radius:8px}
+  .privacy{display:flex;gap:12px;align-items:flex-start;margin-top:18px;
+        background:#e8f2ec;border:1px solid #cfe4d6;border-radius:14px;
+        padding:16px 18px;color:var(--green-dark)}
+  .privacy svg{flex:none;margin-top:4px}
+  .privacy b{display:block;font-size:1.05rem}
+  .privacy p{margin:2px 0 0}
+  .big-btn{display:block;width:100%;margin-top:20px;background:linear-gradient(135deg,var(--green),var(--green-dark));
+           color:#fff;border:0;border-radius:15px;padding:18px;font-size:1.4rem;font-weight:800;
+           cursor:pointer;font-family:inherit;box-shadow:0 10px 22px rgba(11,122,85,.35)}
+  .big-btn:hover{filter:brightness(1.07)}
+  .big-btn:active{transform:translateY(1px)}
+  .error{background:#fdecea;border:1px solid #f3c2bf;color:var(--red);
+         border-radius:12px;padding:14px 18px;display:none;font-weight:600}
+
+  /* ---------- Results ---------- */
+  #results{display:none;margin-top:38px}
+  #results .sec-head{margin-bottom:16px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .stat{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--card);
+        box-shadow:0 2px 10px rgba(6,60,42,.05)}
+  .stat.main{border:2px solid var(--green);background:linear-gradient(180deg,#f2faf5,#fff)}
+  .stat .label{color:var(--muted);font-weight:700}
+  .stat .value{font-size:1.95rem;font-weight:800;margin:4px 0;line-height:1.35;overflow-wrap:anywhere}
+  .stat .hint{color:var(--muted);font-size:.97rem}
+  .pos{color:var(--green)} .neg{color:var(--red)}
+  .alert{background:var(--amber);border:1px solid #ecd9a8;border-radius:12px;
+         padding:14px 18px;margin:14px 0;font-weight:600}
+  h2{font-size:1.3rem;margin:28px 0 10px;color:var(--green-deep)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:1rem;min-width:560px}
+  th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  tbody tr:last-child td,tr:last-child td{border-bottom:0}
+  th{background:#eef5f0;color:var(--green-dark);font-weight:700}
+  .num{direction:ltr;unicode-bidi:embed;text-align:left}
+  td.num,th.num{text-align:left}
+  .download{background:var(--ink);color:#fff;border:0;border-radius:12px;
+            padding:14px 28px;font-size:1.1rem;font-weight:700;cursor:pointer;font-family:inherit}
+  .download:hover{background:var(--green-deep)}
+
+  /* ---------- CTA / footer ---------- */
+  .cta{margin-top:44px;border-radius:26px;padding:38px;color:#fff;text-align:center;
+       background:
+         radial-gradient(520px 260px at 85% -20%,rgba(201,162,75,.35),transparent 60%),
+         linear-gradient(140deg,#075c40,var(--green-deep));
+       box-shadow:var(--shadow)}
+  .cta h2{color:#fff;margin:0 0 8px;font-size:clamp(1.4rem,3.6vw,1.9rem)}
+  .cta p{margin:0 auto 22px;max-width:40em;color:#e3f0e8}
+  footer{color:var(--muted);font-size:.95rem;margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+  footer p{margin:6px 0}
+
+  @media (max-width:760px){
+    .hero{padding:32px 22px 28px}
+    .ba,.steps,.audience{grid-template-columns:1fr}
+    .card{padding:20px 16px}
+    .cta{padding:30px 20px}
+    .btn{width:100%;text-align:center}
+    .hero-actions .btn{flex:1 1 100%}
+    .file-btn,.sample-btn{flex:1 1 100%;text-align:center}
+    .topbar{justify-content:center;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .big-btn:active{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="https://ormita.netlify.app" target="_blank" rel="noopener">
+      <span class="mark" aria-hidden="true">O</span>
+      <span>ORMITA<small>حلول تحليل بيانات للمتاجر والشركات</small></span>
+    </a>
+    <nav>
+      <span class="pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        حسابك داخل متصفحك
+      </span>
+      <a class="nav-cta" href="https://ormita.netlify.app" target="_blank" rel="noopener">خدمات ORMITA</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">أداة مجانية للتاجر — بلا تسجيل وبلا برمجة</span>
+    <h1>مبيعاتك كبيرة؟<br>اعرف كم <span class="hl">ربحت فعلاً</span></h1>
+    <p class="sub">الصق جدول طلباتك، وستحصل في ثوانٍ على ربحك الحقيقي بعد تكلفة المنتج
+       والشحن ورسوم الدفع والمرتجعات والضريبة — وتعرف أي منتج يبيع كثيراً وهو يخسر،
+       قبل أن تزيد الإنفاق على الإعلان عنه.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#tool">احسب ربحي الآن</a>
+      <a class="btn btn-ghost-light" href="#how">كيف تعمل؟ في ٣ خطوات</a>
+    </div>
+    <ul class="trust">
+      <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>بياناتك لا تغادر جهازك</li>
+      <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>بلا تسجيل وبلا كلمة مرور</li>
+      <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>نتيجة فورية وتقرير قابل للتنزيل</li>
+    </ul>
+  </div>
+
+  <section aria-labelledby="who-title">
+    <h2 class="sec-head" id="who-title">لمن هذه الأداة؟ وكيف ستستفيد وتحسّن عملك؟</h2>
+    <p class="sec-lead">صُممت لتاجر يدير متجره بنفسه ويريد رقماً واضحاً يبني عليه قراره،
+       لا تقريراً معقداً يحتاج إلى محلل بيانات لفهمه.</p>
+    <div class="audience">
+      <div class="aud-card">
+        <h3>صاحب متجر إلكتروني يبيع منتجات متعددة</h3>
+        <p>تعرف مبيعات كل منتج، لكنك لا تعرف أيها يربح فعلاً بعد الشحن والرسوم والضريبة.</p>
+        <p class="gain">ستخرج بربح كل منتج بالريال وهامشه بالنسبة المئوية، فتوجّه جهدك وإعلانك إلى الرابح، وتراجع سعر الخاسر أو تكلفته.</p>
+      </div>
+      <div class="aud-card">
+        <h3>من يعتمد على الدفع عند الاستلام</h3>
+        <p>كل رفض عند الباب يعني شحناً ذهاباً وإياباً بلا أي إيراد، وقد لا يظهر أثره في رقم المبيعات.</p>
+        <p class="gain">سترى نسبة المرتجع والرفض لكل منتج، وخسارة الشحن الناتجة عنها، فتقرر مثلاً تأكيد الطلب قبل الشحن أو تشجيع الدفع المسبق.</p>
+      </div>
+      <div class="aud-card">
+        <h3>من ينفق على الإعلانات ويخشى أن يموّل الخسارة</h3>
+        <p>زيادة الإعلان عن منتج هامشه رفيع أو سلبي تعني بيعاً أكثر وخسارة أكبر.</p>
+        <p class="gain">تنبّهك الأداة إلى المنتج عالي المبيعات الخاسر أو رفيع الهامش قبل زيادة الإنفاق، فيكون قرار الإعلان مبنياً على هامش مقاس لا على حجم الطلبات.</p>
+      </div>
+      <div class="aud-card">
+        <h3>من يتابع طلباته في جدول إكسل أو ملف مُصدَّر</h3>
+        <p>عندك البيانات أصلاً، لكن تحويلها يدوياً إلى ربح لكل منتج ومدينة وطريقة دفع يأخذ وقتاً ويعرّضك للخطأ.</p>
+        <p class="gain">تلصق الجدول كما هو، فتحصل على الربح حسب المنتج والمدينة وطريقة الدفع وتقرير قابل للتنزيل؛ وكرّر ذلك كل شهر وقارن التقارير لقياس التحسّن بنفسك.</p>
+      </div>
+    </div>
+    <ul class="metrics" aria-label="أرقام ستخرج بها من الأداة">
+      <li>ربحك الكلي بالريال</li>
+      <li>هامش الربح ٪</li>
+      <li>ربح أو خسارة كل منتج</li>
+      <li>نسبة المرتجع والرفض ٪</li>
+      <li>الربح حسب المدينة</li>
+      <li>الربح حسب طريقة الدفع</li>
+    </ul>
+    <p class="example-note">مثال على طريقة الاستفادة، لا نتيجة مضمونة: إذا أظهرت الأداة أن منتجاً
+       يبيع كثيراً لكنه يخسر مبلغاً محدداً في كل فترة، فقرارك القابل للقياس هو رفع سعره أو خفض
+       تكلفته أو إيقاف إعلانه، ثم إعادة الحساب في الفترة التالية لترى هل تحوّل رقمه إلى ربح.
+       ما تقيسه الأداة يعتمد على أرقامك أنت، ولا نعد بنسبة تحسّن معينة لأي متجر.</p>
+  </section>
+
+  <section aria-labelledby="ba-title">
+    <h2 class="sec-head" id="ba-title">الفرق الذي ستراه</h2>
+    <p class="sec-lead">رقم المبيعات وحده قد يطمئنك، بينما الربح الحقيقي يختبئ خلف الشحن والرسوم والمرتجعات.</p>
+    <div class="ba">
+      <div class="ba-card before">
+        <span class="ba-tag">قبل</span>
+        <h3>تنظر إلى إجمالي المبيعات فقط</h3>
+        <ul>
+          <li>«بعنا بمبلغ كبير هذا الشهر» — دون معرفة ما بقي منه فعلاً.</li>
+          <li>الأكثر مبيعاً يبدو نجم المتجر، وقد يكون أكثر منتجاتك خسارة.</li>
+          <li>مرتجعات الدفع عند الاستلام تأكل الربح بصمت، طلباً بعد طلب.</li>
+          <li>قرارات السعر والإعلان تُبنى على انطباع، لا على رقم.</li>
+        </ul>
+      </div>
+      <div class="ba-card after">
+        <span class="ba-tag">بعد</span>
+        <h3>ترى الربح الحقيقي، منتجاً منتجاً</h3>
+        <ul>
+          <li>ربحك الكلي الصافي وهامشك، بعد كل التكاليف والضريبة.</li>
+          <li>أفضل منتج رابح، والمنتج الذي يخسر وكم يخسر بالضبط.</li>
+          <li>الربح حسب المدينة وطريقة الدفع، وتنبيه عند ارتفاع المرتجعات.</li>
+          <li>قرار واضح: ارفع السعر، أو خفّض التكلفة، أو أوقف الإعلان.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <h2 class="sec-head" id="how-title">كيف تعمل؟ ثلاث خطوات فقط</h2>
+    <p class="sec-lead">لا تحتاج إلى خبرة تقنية؛ إن كنت تعرف نسخ جدول ولصقه، فأنت جاهز.</p>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num" aria-hidden="true">١</div>
+        <h3>ضع جدول طلباتك</h3>
+        <p>انسخ الجدول من ملف إكسل والصقه، أو ارفع ملف CSV. الأعمدة الأساسية ثلاثة:
+           المنتج، وسعر البيع، وتكلفة المنتج.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num" aria-hidden="true">٢</div>
+        <h3>اضغط «احسب الربح»</h3>
+        <p>يُحسب كل شيء فوراً داخل متصفحك: الضريبة، والشحن، ورسوم الدفع،
+           وخسارة المرتجعات والرفض عند الاستلام.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num" aria-hidden="true">٣</div>
+        <h3>راجع النتيجة ونزّل التقرير</h3>
+        <p>اعرف ربحك وأفضل منتجاتك ومنتجاتك الخاسرة، ثم نزّل تقريراً نصياً
+           تحتفظ به أو تشاركه مع فريقك.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tool" aria-labelledby="tool-title">
+    <div class="card">
+      <div class="tool-head">
+        <p class="step" id="tool-title">ابدأ الآن: ضع جدول طلباتك هنا</p>
+        <span class="sample-badge">توجد عينة جاهزة للتجربة</span>
+      </div>
+      <p class="tool-note">الصق الجدول مع سطر العناوين في الأعلى، أو ارفع ملفاً،
+         أو جرّب العينة أولاً لترى شكل النتيجة قبل إدخال بياناتك.</p>
+      <label for="input" class="sample-hint" style="display:block;margin:0 0 8px;font-weight:700;color:var(--green-deep)">جدول الطلبات</label>
+      <textarea id="input" placeholder="الصق هنا جدول الطلبات المنسوخ من ملف إكسل، مع سطر العناوين في الأعلى…"></textarea>
+      <div class="row">
+        <label class="file-btn" for="file">ارفع ملف الطلبات (CSV)</label>
+        <input type="file" id="file" accept=".csv,.txt,.tsv,text/csv,text/plain">
+        <button type="button" class="sample-btn" id="sampleBtn">جرّب عينة جاهزة</button>
+        <span id="fileName" role="status"></span>
+      </div>
+      <p class="sample-hint">العينة بيانات توضيحية مصطنعة لعرض شكل النتيجة، وليست بيانات متجر حقيقي ولا وعداً بنتيجة مشابهة لمتجرك.</p>
+
+      <details>
+        <summary>ما الأعمدة المطلوبة في الجدول؟</summary>
+        <p>لابد من ثلاثة أعمدة: <b>المنتج</b>، <b>سعر البيع</b>، <b>تكلفة المنتج</b>.
+           وكلما أضفت أعمدة أخرى كانت النتيجة أدق: المدينة، طريقة الدفع، الكمية،
+           تكلفة الشحن، رسوم الدفع، ضريبة القيمة المضافة، حالة الطلب
+           (تم التوصيل / مرتجع / رفض عند الاستلام).
+           الأسماء العربية أو الإنجليزية مقبولة.</p>
+        <p>عندك ملف إكسل؟ افتحه، حدّد الجدول كاملاً، انسخه، والصقه في الصندوق أعلاه.
+           أو احفظه بصيغة CSV ثم ارفعه.</p>
+        <p>إن كان جدولك مُصدَّراً من منصة متجر مثل Salla أو Zid أو غيرها، فجرّب لصقه أو رفعه
+           كما هو؛ لكننا لا نعد بتوافق مؤكد مع أي منصة بعينها — ما يهم هو وجود الأعمدة
+           المطلوبة بأسماء واضحة، وإن نقص عمود فستخبرك الأداة باسمه لتضيفه.</p>
+      </details>
+
+      <div class="settings">
+        <h3>افتراضات الحساب — عدّلها إن اختلفت عن متجرك</h3>
+        <label><input type="checkbox" id="vatIncluded" checked>
+          أسعار البيع تشمل ضريبة القيمة المضافة</label>
+        <label>نسبة الضريبة:
+          <input type="number" id="vatRate" value="15" min="0" max="100" aria-label="نسبة ضريبة القيمة المضافة بالمئة"> ٪</label>
+        <label><input type="checkbox" id="returnDouble" checked>
+          عند الإرجاع أو الرفض أدفع الشحن ذهاباً وإياباً</label>
+      </div>
+
+      <div class="privacy">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="9" y="11" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11" stroke="currentColor" stroke-width="1.8"/></svg>
+        <div>
+          <b>خصوصيتك محفوظة: بياناتك لا تغادر جهازك</b>
+          <p>الحساب كله يتم داخل هذه الصفحة في متصفحك، ولا يُرسل أي شيء إلى الإنترنت،
+             ولا نطلب تسجيلاً ولا نرى جدولك. أغلق الصفحة، وتنتهي البيانات معها.</p>
+        </div>
+      </div>
+
+      <button type="button" class="big-btn" id="calcBtn">احسب الربح</button>
+      <p class="error" id="error" role="alert"></p>
+    </div>
+  </section>
+
+  <div id="results" aria-live="polite">
+    <h2 class="sec-head">نتيجتك</h2>
+    <div class="cards">
+      <div class="stat main">
+        <div class="label">الربح الكلي الحقيقي</div>
+        <div class="value" id="totalProfit">—</div>
+        <div class="hint" id="totalHint"></div>
+      </div>
+      <div class="stat">
+        <div class="label">أفضل منتج</div>
+        <div class="value" id="bestProduct" style="font-size:1.4rem">—</div>
+        <div class="hint" id="bestHint"></div>
+      </div>
+      <div class="stat">
+        <div class="label">منتج يخسر</div>
+        <div class="value" id="losingProduct" style="font-size:1.4rem">—</div>
+        <div class="hint" id="losingHint"></div>
+      </div>
+    </div>
+    <div id="alerts"></div>
+    <div id="tables"></div>
+    <div class="row">
+      <button type="button" class="download" id="downloadBtn">تنزيل التقرير</button>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>تريد هذه الصورة كل شهر، دون نسخ ولصق؟</h2>
+    <p>هذه الأداة خطوة أولى سريعة. إن أردت لوحة متابعة لربح متجرك ومنتجاتك ومدنك
+       وطرق الدفع، تُحدَّث ببياناتك وتدعم قرارات السعر والإعلان، فتعرّف على خدمات
+       تحليل البيانات في ORMITA.</p>
+    <a class="btn btn-gold" href="https://ormita.netlify.app" target="_blank" rel="noopener">اكتشف خدمات ORMITA</a>
+  </div>
+
+  <footer>
+    <p>النتيجة تقدير يعتمد على الأرقام التي تدخلها وعلى الافتراضات الموضحة أعلاه
+       (الضريبة، شحن المرتجعات). لا تشمل تكلفة الإعلانات أو التغليف أو رواتب التشغيل
+       ما لم تكن محسوبة داخل تكلفة المنتج.</p>
+    <p>العينة الجاهزة بيانات توضيحية مصطنعة. ولا نعد بتوافق مؤكد مع منصة متجر بعينها؛
+       يكفي أن يحتوي جدولك على الأعمدة المطلوبة بأسماء واضحة.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+// MPC-CORE-START — pure calculation logic (mirrors merchant_profit_check.py)
+const ALIASES = {
+  product:["product","product name","item","item name","sku","المنتج","اسم المنتج","الصنف","السلعة"],
+  city:["city","customer city","shipping city","المدينة","مدينة العميل","مدينة الشحن"],
+  payment_method:["payment method","payment","طريقة الدفع","وسيلة الدفع","الدفع"],
+  quantity:["quantity","qty","units","الكمية","العدد","عدد القطع"],
+  price:["price","unit price","selling price","sale price","السعر","سعر البيع","سعر المنتج","سعر الوحدة"],
+  cost:["cost","unit cost","cogs","product cost","التكلفة","تكلفة المنتج","سعر التكلفة","تكلفة الشراء","تكلفة الوحدة"],
+  shipping:["shipping","shipping cost","delivery cost","الشحن","تكلفة الشحن","رسوم الشحن","قيمة الشحن","تكلفة التوصيل"],
+  shipping_revenue:["shipping charged","shipping revenue","شحن العميل","رسوم شحن العميل"],
+  payment_fee:["payment fee","gateway fee","transaction fee","fees","رسوم الدفع","رسوم بوابة الدفع","عمولة الدفع","رسوم الشبكة"],
+  payment_fee_rate:["payment fee rate","fee rate","نسبة رسوم الدفع","نسبة عمولة الدفع"],
+  vat:["vat","tax","vat amount","tax amount","الضريبة","ضريبة القيمة المضافة","قيمة الضريبة","مبلغ الضريبة"],
+  vat_rate:["vat rate","tax rate","نسبة الضريبة"],
+  status:["status","order status","delivery status","الحالة","حالة الطلب","حالة التوصيل"],
+  returned:["returned","is returned","return","refunded","مرتجع","هل مرتجع","إرجاع","مسترجع"]
+};
+function normalizeHeader(s){
+  return String(s||"").trim().toLowerCase()
+    .replace(/[\u064b-\u0652\u0640]/g,"")
+    .replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+    .replace(/[_\-/\\().:%]+/g," ").replace(/\s+/g," ").trim();
+}
+const ALIAS_LOOKUP = {};
+for (const [field,names] of Object.entries(ALIASES)){
+  ALIAS_LOOKUP[normalizeHeader(field)] = field;
+  for (const n of names) ALIAS_LOOKUP[normalizeHeader(n)] = field;
+}
+function parseNumber(raw){
+  if (raw===null||raw===undefined) return null;
+  let s = String(raw).trim()
+    .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+  if (!s || s==="-" || s==="—") return null;
+  const neg = s.startsWith("(") && s.endsWith(")");
+  s = s.replace(/[()]/g,"").replace(/ر\.س|ريال|SAR|sar|%|٪/g,"")
+       .replace(/[,٬\s ]/g,"").replace(/٫/g,".");
+  if (!s) return null;
+  const v = Number(s);
+  return Number.isFinite(v) ? (neg?-v:v) : null;
+}
+function parseRate(raw, fallback){
+  if (raw===null||raw===undefined||String(raw).trim()==="") return fallback;
+  const v = parseNumber(raw);
+  if (v===null) return fallback;
+  return (String(raw).includes("%")||String(raw).includes("٪")||v>1) ? v/100 : v;
+}
+function classifyStatus(statusRaw, returnedRaw){
+  const s = normalizeHeader(statusRaw);
+  const r = String(returnedRaw||"").trim().toLowerCase();
+  if (/رفض|refused|rejected|لم يستلم|عدم الاستلام/.test(s)) return "refused";
+  if (/مرتجع|مسترجع|ارجاع|استرجاع|returned|refund/.test(s)) return "returned";
+  if (/ملغي|الغاء|cancel/.test(s)) return "cancelled";
+  if (["yes","y","true","1","نعم","مرتجع","مسترجع"].includes(r)) return "returned";
+  return "delivered";
+}
+function parseTable(text){
+  const lines = String(text||"").split(/\r?\n/)
+    .filter(l=>l.trim() && !l.trimStart().startsWith("#"));
+  if (!lines.length) return [];
+  const first = lines[0];
+  const counts = {"\t":(first.match(/\t/g)||[]).length,
+                  ";":(first.match(/;/g)||[]).length,
+                  ",":(first.match(/,/g)||[]).length};
+  const delim = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows = [];
+  for (const line of lines){
+    const cells=[]; let cur="", inQuotes=false;
+    for (let i=0;i<line.length;i++){
+      const ch=line[i];
+      if (ch==='"'){
+        if (inQuotes && line[i+1]==='"'){cur+='"';i++;}
+        else inQuotes=!inQuotes;
+      } else if (ch===delim && !inQuotes){cells.push(cur);cur="";}
+      else cur+=ch;
+    }
+    cells.push(cur);
+    rows.push(cells.map(c=>c.trim()));
+  }
+  return rows;
+}
+function computeOrder(row, opts){
+  const product = String(row.product||"").trim();
+  const price = parseNumber(row.price), cost = parseNumber(row.cost);
+  if (!product || price===null || cost===null) return null;
+  let qty = parseNumber(row.quantity); if (!qty || qty<=0) qty=1;
+  const shipping = parseNumber(row.shipping) || 0;
+  const shippingRevenue = parseNumber(row.shipping_revenue) || 0;
+  const status = classifyStatus(row.status, row.returned);
+  const gross = price*qty + shippingRevenue;
+  let fee = parseNumber(row.payment_fee);
+  if (fee!==null && /%|٪/.test(String(row.payment_fee))) fee = gross*fee/100;
+  else if (fee===null && row.payment_fee_rate) fee = gross*parseRate(row.payment_fee_rate,0);
+  else if (fee===null) fee = 0;
+  const base = {product, city:String(row.city||"").trim()||"غير محدد",
+                payment_method:String(row.payment_method||"").trim()||"غير محدد",
+                status, quantity:qty, gross:0, vat:0, net:0, cost:0,
+                shipping:0, fee:0, profit:0};
+  if (status==="cancelled") return base;
+  if (status==="returned" || status==="refused"){
+    base.shipping = shipping * (opts.returnDouble ? 2 : 1);
+    base.profit = -base.shipping;
+    return base;
+  }
+  const vatCell = parseNumber(row.vat);
+  if (vatCell!==null){ base.vat=vatCell; base.net=gross-vatCell; }
+  else {
+    const rate = parseRate(row.vat_rate, opts.vatRate);
+    if (opts.vatIncluded){ base.net=gross/(1+rate); base.vat=gross-base.net; }
+    else { base.net=gross; base.vat=gross*rate; }
+  }
+  base.gross=gross; base.cost=cost*qty; base.shipping=shipping; base.fee=fee;
+  base.profit = base.net - base.cost - shipping - fee;
+  return base;
+}
+function aggregate(orders, key){
+  const map = new Map();
+  for (const o of orders){
+    const name=o[key];
+    if (!map.has(name)) map.set(name,{name,orders:0,delivered:0,returned:0,
+      refused:0,cancelled:0,net:0,cost:0,shipping:0,fee:0,profit:0});
+    const g=map.get(name);
+    g.orders++; g[o.status]++;
+    g.net+=o.net; g.cost+=o.cost; g.shipping+=o.shipping;
+    g.fee+=o.fee; g.profit+=o.profit;
+  }
+  const groups=[...map.values()];
+  for (const g of groups){
+    const shipped=g.delivered+g.returned+g.refused;
+    g.returnRate = shipped? (g.returned+g.refused)/shipped : 0;
+    g.margin = g.net? g.profit/g.net : null;
+  }
+  return groups.sort((a,b)=>b.profit-a.profit);
+}
+function analyseText(text, opts){
+  opts = Object.assign({vatRate:0.15,vatIncluded:true,returnDouble:true,
+                        minOrdersForAlert:5}, opts||{});
+  const rows = parseTable(text);
+  if (rows.length<2) return {error:"empty"};
+  const headers = rows[0];
+  const fieldIndex = {};
+  headers.forEach((h,i)=>{
+    const f = ALIAS_LOOKUP[normalizeHeader(h)];
+    if (f && !(f in fieldIndex)) fieldIndex[f]=i;
+  });
+  const missing = ["product","price","cost"].filter(f=>!(f in fieldIndex));
+  if (missing.length) return {error:"missing", missing, headers};
+  const orders=[]; let skipped=0;
+  for (const raw of rows.slice(1)){
+    const record={};
+    for (const [f,i] of Object.entries(fieldIndex)) record[f]=raw[i]||"";
+    const o=computeOrder(record,opts);
+    if (o) orders.push(o); else skipped++;
+  }
+  if (!orders.length) return {error:"empty"};
+  const total = aggregate(orders.map(o=>({...o,all:"الكل"})),"all")[0];
+  total.gross = orders.reduce((s,o)=>s+o.gross,0);
+  total.vat = orders.reduce((s,o)=>s+o.vat,0);
+  const byProduct=aggregate(orders,"product");
+  const orderCounts=byProduct.map(p=>p.orders).sort((a,b)=>a-b);
+  const median=orderCounts[Math.floor(orderCounts.length/2)]||0;
+  const volumeBar=Math.max(opts.minOrdersForAlert,median);
+  const alerts=[];
+  for (const p of byProduct){
+    if (p.orders>=volumeBar && p.profit<0)
+      alerts.push({type:"high_volume_loss",product:p.name,orders:p.orders,
+        profit:p.profit,
+        message:`منتج يبيع كثيراً ويخسر: «${p.name}» — ${p.orders} طلباً وخسارة ${fmt(Math.abs(p.profit))} ر.س. راجع السعر أو التكلفة أو الشحن أو نسبة الرفض قبل زيادة الإعلان عنه.`});
+    else if (p.orders>=volumeBar && p.margin!==null && p.margin<0.05)
+      alerts.push({type:"thin_margin",product:p.name,orders:p.orders,profit:p.profit,
+        message:`هامش رفيع مع مبيعات عالية: «${p.name}» — ${p.orders} طلباً بهامش ${(p.margin*100).toFixed(1)}٪ فقط؛ أي ارتفاع في الشحن أو المرتجعات يحوّله إلى خسارة.`});
+    if (p.orders>=opts.minOrdersForAlert && p.returnRate>=0.25)
+      alerts.push({type:"high_return_rate",product:p.name,orders:p.orders,
+        returnRate:p.returnRate,
+        message:`نسبة مرتجع/رفض عالية: «${p.name}» — ${(p.returnRate*100).toFixed(1)}٪ من الطلبات المشحونة.`});
+  }
+  const losing = byProduct.filter(p=>p.profit<0)
+    .sort((a,b)=>a.profit-b.profit)[0] || null;
+  return {orders:orders.length, skipped, total, byProduct,
+          byCity:aggregate(orders,"city"),
+          byPayment:aggregate(orders,"payment_method"),
+          alerts, best:byProduct[0]||null, losing};
+}
+function fmt(v){ return Number(v).toLocaleString("en-US",
+  {minimumFractionDigits:2,maximumFractionDigits:2}); }
+// MPC-CORE-END
+
+// ---- Page wiring (runs only in the browser) ----
+const SAMPLE = [
+"# مثال تجريبي — بيانات مصطنعة للتوضيح، ليست بيانات متجر حقيقي",
+"المنتج,المدينة,طريقة الدفع,الكمية,سعر البيع,تكلفة المنتج,تكلفة الشحن,رسوم الدفع,حالة الطلب",
+"عطر عود فاخر,الرياض,مدى,1,349,150,25,3.49,تم التوصيل",
+"عطر عود فاخر,جدة,Apple Pay,1,349,150,28,8.73,تم التوصيل",
+"عطر عود فاخر,الرياض,بطاقة ائتمانية,1,349,150,25,10.12,تم التوصيل",
+"سماعة بلوتوث,الرياض,الدفع عند الاستلام,1,79,58,25,5,تم التوصيل",
+"سماعة بلوتوث,الدمام,الدفع عند الاستلام,1,79,58,30,0,رفض عند الاستلام",
+"سماعة بلوتوث,جدة,مدى,1,79,58,28,0.79,تم التوصيل",
+"سماعة بلوتوث,الرياض,Apple Pay,1,79,58,25,1.98,تم التوصيل",
+"سماعة بلوتوث,مكة المكرمة,الدفع عند الاستلام,1,79,58,32,0,رفض عند الاستلام",
+"سماعة بلوتوث,الرياض,مدى,1,79,58,25,0.79,تم التوصيل",
+"سماعة بلوتوث,الخبر,تمارا,1,79,58,30,4.74,تم التوصيل",
+"مبخرة إلكترونية,الرياض,مدى,1,129,55,25,1.29,تم التوصيل",
+"مبخرة إلكترونية,جدة,Apple Pay,1,129,55,28,3.23,تم التوصيل",
+"ساعة ذكية,الرياض,بطاقة ائتمانية,1,299,170,25,8.67,تم التوصيل",
+"ساعة ذكية,الدمام,الدفع عند الاستلام,1,299,170,30,0,مرتجع"
+].join("\n");
+
+let lastReport = null;
+const $ = id => document.getElementById(id);
+function esc(s){ const d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+function money(v){ return fmt(v) + " ر.س"; }
+function signedClass(v){ return v<0 ? "neg" : "pos"; }
+
+function showError(msg){
+  const e=$("error"); e.textContent=msg; e.style.display="block";
+  $("results").style.display="none";
+}
+function groupTable(title, groups){
+  let html = `<h2>${title}</h2><div class="table-wrap"><table><tr><th>الاسم</th><th class="num">طلبات</th>` +
+    `<th class="num">مرتجع/رفض</th><th class="num">الإيراد بدون ضريبة</th>` +
+    `<th class="num">الربح (ر.س)</th><th class="num">الهامش</th></tr>`;
+  for (const g of groups){
+    const margin = g.margin===null ? "—" : (g.margin*100).toFixed(1)+"٪";
+    html += `<tr><td>${esc(g.name)}</td><td class="num">${g.orders}</td>` +
+      `<td class="num">${g.returned+g.refused} (${(g.returnRate*100).toFixed(1)}٪)</td>` +
+      `<td class="num">${fmt(g.net)}</td>` +
+      `<td class="num ${signedClass(g.profit)}"><b>${fmt(g.profit)}</b></td>` +
+      `<td class="num">${margin}</td></tr>`;
+  }
+  return html + "</table></div>";
+}
+function calculate(){
+  $("error").style.display="none";
+  const text = $("input").value;
+  if (!text.trim()){
+    showError("الصق جدول الطلبات أو ارفع ملفاً أولاً، أو جرّب العينة الجاهزة.");
+    return;
+  }
+  const opts = {
+    vatIncluded: $("vatIncluded").checked,
+    vatRate: (parseNumber($("vatRate").value) ?? 15)/100,
+    returnDouble: $("returnDouble").checked
+  };
+  const r = analyseText(text, opts);
+  if (r.error==="empty"){
+    showError("لم نجد طلبات في الجدول. تأكد أن السطر الأول هو عناوين الأعمدة، وأن تحته صفوف الطلبات.");
+    return;
+  }
+  if (r.error==="missing"){
+    const names={product:"المنتج",price:"سعر البيع",cost:"تكلفة المنتج"};
+    showError("ينقص الجدول عمود: " + r.missing.map(m=>names[m]).join("، ") +
+              ". أضفه أو صحّح اسم العمود ثم حاول مرة أخرى.");
+    return;
+  }
+  lastReport = r;
+  const t=r.total;
+  $("totalProfit").textContent = money(t.profit);
+  $("totalProfit").className = "value " + signedClass(t.profit);
+  $("totalHint").textContent =
+    `من ${r.orders} طلباً (${t.delivered} تم توصيله، ${t.returned} مرتجع، ` +
+    `${t.refused} رفض عند الاستلام)` +
+    (t.margin!==null ? ` — الهامش ${(t.margin*100).toFixed(1)}٪ من الإيراد بدون ضريبة` : "") +
+    (r.skipped ? ` — تم تخطي ${r.skipped} صف ناقص` : "");
+  if (r.best){
+    $("bestProduct").textContent = r.best.name;
+    $("bestHint").textContent =
+      `ربح ${money(r.best.profit)} من ${r.best.orders} طلباً`;
+  }
+  if (r.losing){
+    $("losingProduct").textContent = r.losing.name;
+    $("losingProduct").className = "value neg";
+    $("losingHint").textContent =
+      `خسارة ${money(Math.abs(r.losing.profit))} من ${r.losing.orders} طلباً — ` +
+      `راجع سعره أو تكلفته أو شحنه`;
+  } else {
+    $("losingProduct").textContent = "لا يوجد";
+    $("losingProduct").className = "value pos";
+    $("losingHint").textContent = "كل المنتجات رابحة في هذه البيانات";
+  }
+  $("alerts").innerHTML = r.alerts
+    .map(a=>`<div class="alert">⚠ ${esc(a.message)}</div>`).join("");
+  $("tables").innerHTML =
+    groupTable("الربح حسب المنتج", r.byProduct) +
+    groupTable("الربح حسب المدينة", r.byCity) +
+    groupTable("الربح حسب طريقة الدفع", r.byPayment);
+  $("results").style.display="block";
+  $("results").scrollIntoView({behavior:"smooth"});
+}
+function buildReportText(r){
+  const lines=["تقرير الربح الحقيقي — Merchant Profit Check",""];
+  const t=r.total;
+  lines.push(`طلبات تم تحليلها: ${r.orders} (تم توصيل ${t.delivered}، مرتجع ${t.returned}، رفض عند الاستلام ${t.refused})`);
+  lines.push(`الإيراد شامل الضريبة: ${money(t.gross)}`);
+  lines.push(`ضريبة القيمة المضافة: ${money(t.vat)}`);
+  lines.push(`الإيراد بدون ضريبة: ${money(t.net)}`);
+  lines.push(`تكلفة المنتجات: ${money(t.cost)}`);
+  lines.push(`الشحن: ${money(t.shipping)}`);
+  lines.push(`رسوم الدفع: ${money(t.fee)}`);
+  lines.push(`الربح الكلي الحقيقي: ${money(t.profit)}` +
+    (t.margin!==null?` (الهامش ${(t.margin*100).toFixed(1)}٪)`:""));
+  if (r.best) lines.push(`أفضل منتج: ${r.best.name} — ربح ${money(r.best.profit)}`);
+  if (r.losing) lines.push(`منتج يخسر: ${r.losing.name} — خسارة ${money(Math.abs(r.losing.profit))} من ${r.losing.orders} طلباً`);
+  if (r.alerts.length){ lines.push("","تنبيهات:"); r.alerts.forEach(a=>lines.push("- "+a.message)); }
+  const section=(title,groups)=>{
+    lines.push("",title);
+    groups.forEach(g=>lines.push(
+      `- ${g.name}: الربح ${money(g.profit)} | طلبات ${g.orders} | مرتجع/رفض ${g.returned+g.refused} (${(g.returnRate*100).toFixed(1)}٪) | إيراد بدون ضريبة ${money(g.net)}`));
+  };
+  section("الربح حسب المنتج:",r.byProduct);
+  section("الربح حسب المدينة:",r.byCity);
+  section("الربح حسب طريقة الدفع:",r.byPayment);
+  lines.push("","ملاحظة: تقدير يعتمد على الأرقام المدخلة وافتراضات الضريبة وشحن المرتجعات، ولا يشمل الإعلانات أو التغليف أو التشغيل ما لم تكن داخل تكلفة المنتج.");
+  return lines.join("\n");
+}
+$("calcBtn").addEventListener("click", calculate);
+$("sampleBtn").addEventListener("click", ()=>{
+  $("input").value=SAMPLE; $("fileName").textContent="عينة جاهزة — بيانات توضيحية، ليست بيانات متجر حقيقي";
+  calculate();
+});
+$("file").addEventListener("change", ev=>{
+  const file=ev.target.files[0];
+  if (!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{ $("input").value=reader.result; $("fileName").textContent=file.name; };
+  reader.onerror=()=>showError("تعذّرت قراءة الملف. جرّب نسخ الجدول من إكسل ولصقه في الصندوق.");
+  reader.readAsText(file,"utf-8");
+});
+$("downloadBtn").addEventListener("click", ()=>{
+  if (!lastReport) return;
+  const blob=new Blob(["\ufeff"+buildReportText(lastReport)],
+                      {type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="تقرير-الربح.txt";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>
