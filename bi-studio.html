@@ -185,6 +185,18 @@ details.advanced{margin-top:14px;border-top:1px solid var(--line);padding-top:10
 .plan.featured a.cta:hover{filter:brightness(1.07)}
 .plan .tag{position:absolute;top:-13px;inset-inline-start:22px;background:linear-gradient(135deg,#f2a541,#e8890c);color:#2a1800;font-weight:900;border-radius:999px;padding:4px 14px;font-size:13px;box-shadow:0 6px 14px rgba(232,137,12,.35)}
 .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+.pay-wide{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;box-shadow:0 16px 40px rgba(11,42,68,.14);margin-top:18px}
+.pay-side{padding:30px 28px;background:#fff;line-height:1.9}
+.pay-side.dark{background:linear-gradient(150deg,#081f35,#0e7c86);color:#fff}
+.pay-side h3{margin:14px 0 8px;font-size:21px}
+.pay-side p{margin:0;opacity:.94}
+.pay-ic{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;font-size:26px;background:linear-gradient(135deg,#f2a541,#ffd98a);box-shadow:0 8px 20px rgba(242,165,65,.4)}
+.pay-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pay-chips span{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+.pay-side .mail{direction:ltr;unicode-bidi:embed;font-weight:900;margin-top:12px;color:#0b2a44}
+.pay-side a.btn{display:inline-block;margin-top:14px;text-decoration:none;background:linear-gradient(135deg,#0b2a44,#0e7c86);color:#fff;border-radius:12px;padding:12px 24px;font-weight:900;box-shadow:0 8px 20px rgba(14,124,134,.3)}
+@media(max-width:820px){.pay-wide{grid-template-columns:1fr}.pay-side{padding:24px 20px}}
+
 .pay-box{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff;line-height:1.9;display:flex;gap:16px;align-items:flex-start}
 .pay-box .pic{width:56px;height:56px;flex:0 0 auto;border-radius:17px;display:grid;place-items:center;background:#e8f1f4;color:var(--acc)}
 .pay-box.pp .pic{background:#eaf1fb}
@@ -723,24 +735,20 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
   <div class="activate-msg" id="licMsg" role="status"></div>
   <p class="where">أين أجد المفتاح؟ في رسالة Gumroad بعد الدفع، وفي صفحة تحميل المنتج. لا تشارك مفتاحك مع أحد؛ هو اشتراك منشأتك. يجب تسجيل الدخول لحسابك أولاً حتى تُحفظ الباقة فيه.</p>
 </div>
-<div class="pay-grid">
-  <div class="pay-box"><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><h3>الدفع الآمن عبر Gumroad</h3>
-  <p>زر كل باقة يفتح صفحة دفع <b>Gumroad</b> الآمنة: تدفع ببطاقتك أو PayPal هناك، فلا تصل بيانات بطاقتك إلينا أبداً. التجديد شهري أو سنوي حسب اختيارك، والإلغاء من حسابك في Gumroad في أي وقت ويبقى وصولك حتى نهاية الفترة المدفوعة.</p></div></div>
-  <div class="pay-box"><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><h3>مساعدة بالبريد</h3>
-  <p>لم يصلك المفتاح أو واجهتك مشكلة؟ راسلنا على <span class="mail">2861988ed@gmail.com</span> واذكر بريد الشراء والباقة، وسنساعدك. لا ترسل بياناتك التحليلية ولا مفتاح التفعيل كاملاً في الرسالة.</p>
-  <a class="btn" href="mailto:2861988ed@gmail.com?subject=%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio">راسلنا الآن ←</a></div></div>
-</div>
-<h3 class="subhead" style="margin-top:24px">خطوات الاشتراك والتفعيل</h3>
-<div class="sub-steps">
-  <div class="sub-step"><span class="n">١</span><b>اختر باقتك</b>شهري أو سنوي، ثم اضغط زر الباقة المناسبة لحجم فريقك.</div>
-  <div class="sub-step"><span class="n">٢</span><b>ادفع بأمان</b>يفتح دفع Gumroad الآمن؛ ادفع ببطاقتك أو PayPal دون أن تغادر تجربتك هنا.</div>
-  <div class="sub-step"><span class="n">٣</span><b>استلم المفتاح</b>يصلك مفتاح التفعيل فوراً في بريدك من Gumroad.</div>
-  <div class="sub-step"><span class="n">٤</span><b>فعّل وابدأ</b>الصق المفتاح في لوحة التفعيل أعلاه، فتُفتح باقتك وحدودها ومقاعد فريقك.</div>
-</div>
-<div class="trust-row">
-  <span>🔒 <b>سرية بياناتك:</b> التحليل والحفظ على جهازك، ولا تُرفع بياناتك التحليلية إلى ORMITA؛ لا ترسلها في رسالة الاشتراك.</span>
-  <span>🧾 <b>أسعار واضحة:</b> بالريال السعودي، ويُدفع ما يقابلها بالدولار عبر Gumroad.</span>
-  <span>↩ <b>بياناتك لك:</b> إلغاء في أي وقت من Gumroad، وبياناتك تبقى قابلة للتصدير دائماً.</span>
+<div class="pay-wide">
+  <div class="pay-side dark">
+    <span class="pay-ic">🛡️</span>
+    <h3>دفع آمن</h3>
+    <p>ادفع ببطاقتك أو PayPal عبر Gumroad، فلا تصل بيانات بطاقتك إلينا أبداً. إلغاء في أي وقت، ويبقى وصولك حتى نهاية الفترة المدفوعة.</p>
+    <div class="pay-chips"><span>Gumroad</span><span>PayPal</span><span>بطاقة بنكية</span></div>
+  </div>
+  <div class="pay-side">
+    <span class="pay-ic">✉️</span>
+    <h3>تواصل بالبريد</h3>
+    <p>لم يصلك مفتاح التفعيل أو واجهتك مشكلة؟ راسلنا واذكر بريد الشراء والباقة، وسنساعدك.</p>
+    <p class="mail">2861988ed@gmail.com</p>
+    <a class="btn" href="mailto:2861988ed@gmail.com?subject=%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio">راسلنا الآن ←</a>
+  </div>
 </div>
 </section>
 </section>
