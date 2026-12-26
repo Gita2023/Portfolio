@@ -103,7 +103,7 @@ function parseModelJson(text) {
 }
 
 async function callClaude(body, env, fetchImpl) {
-  const key = env.AI_API_KEY;
+  const key = env.AI_API_KEY || env.AiApiKEY;
   if (!key) return null; // غير مفعّل: لا اتصال بأحد
   const model = env.AI_MODEL || "claude-haiku-5-5";
   const res = await fetchImpl("https://api.anthropic.com/v1/messages", {
@@ -130,7 +130,7 @@ async function callClaude(body, env, fetchImpl) {
 export async function handleIntent(req, env = process.env, fetchImpl = fetch) {
   const url = new URL(req.url);
   if (req.method === "GET")
-    return reply(200, { ok: true, ai_configured: Boolean(env.AI_API_KEY) });
+    return reply(200, { ok: true, ai_configured: Boolean(env.AI_API_KEY || env.AiApiKEY) });
   if (req.method !== "POST") return reply(405, { error: "POST فقط" });
 
   // نفس النطاق فقط: Origin إن وُجد يجب أن يطابق مضيف الطلب
