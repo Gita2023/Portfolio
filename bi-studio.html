@@ -344,6 +344,248 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
 <p class="privacy-line">سرية بياناتك أولاً: التنظيف والتحليل والحفظ تتم على جهازك داخل متصفحك، ولا تُرفع بياناتك التحليلية إلى ORMITA.</p>
 </header>
 <main>
+<section class="stage" id="stage1">
+<div class="stage-head"><div class="stage-num">١</div><div><h2>اربط بياناتك</h2><p>اختر مصدرك فقط، وسيتم التنظيف والربط تلقائياً.</p></div></div>
+<section class="card">
+<h3 class="subhead">من أين ستأتي ببياناتك؟</h3>
+<p class="hint">اختر الطريقة التي تناسبك. لا تحتاج أي خبرة تقنية، ويمكنك إضافة أكثر من مصدر واحداً بعد الآخر، وستجمع الأداة كل شيء وتنظّفه وحدها.</p>
+<div class="wizard" role="tablist">
+<button class="wiz on" onclick="showPanel('file',this)"><b>📁 عندي ملف</b><span>Excel أو CSV على جهازي أو جوالي</span></button>
+<button class="wiz" onclick="showPanel('paste',this)"><b>📋 سأنسخ وألصق</b><span>جدول مفتوح أمامي الآن</span></button>
+<button class="wiz" onclick="showPanel('sheet',this)"><b>🟢 جدول Google</b><span>بياناتي في Google Sheets</span></button>
+<button class="wiz" onclick="showPanel('link',this)"><b>🔗 رابط من الإنترنت</b><span>أعطاني أحدهم رابطاً للبيانات</span></button>
+<button class="wiz" onclick="showPanel('system',this)"><b>🏢 نظام شركتي</b><span>المبيعات أو المخزون داخل برنامج</span></button>
+<button class="wiz" onclick="showPanel('sample',this)"><b>👀 جرّب أولاً</b><span>أريد أن أرى كيف تعمل</span></button>
+</div>
+
+<div class="panel" id="panel-file">
+<ol class="steps">
+<li>اضغط الزر الكبير بالأسفل.</li>
+<li>اختر ملفك من جهازك. يمكنك اختيار أكثر من ملف مرة واحدة، مثل ملف المبيعات وملف العملاء معاً.</li>
+<li>انتظر ثواني، وستظهر بياناتك نظيفة بالأسفل.</li>
+</ol>
+<div class="example">مثال: عندك ملف «مبيعات يناير.xlsx» وملف «العملاء.xlsx»؟ اخترهما معاً، وستربط الأداة بينهما وحدها.</div>
+<label>اختر ملفاتك</label>
+<input type="file" id="files" multiple accept=".csv,.tsv,.txt,.xlsx,.json">
+</div>
+
+<div class="panel" id="panel-paste" hidden>
+<ol class="steps">
+<li>افتح جدولك في Excel.</li>
+<li>حدّد الجدول كله بالماوس، ثم اضغط Ctrl + C للنسخ.</li>
+<li>ارجع هنا، اضغط داخل المربع، ثم اضغط Ctrl + V للصق.</li>
+<li>اضغط زر «أضف الجدول».</li>
+</ol>
+<textarea id="paste" placeholder="الصق جدولك هنا..."></textarea>
+<button class="bigbtn" style="margin-top:10px" onclick="addPaste()">أضف الجدول</button>
+</div>
+
+<div class="panel" id="panel-sheet" hidden>
+<ol class="steps">
+<li>افتح جدولك في Google Sheets.</li>
+<li>من الأعلى اضغط «مشاركة»، واختر «أي شخص لديه الرابط يمكنه العرض».</li>
+<li>انسخ الرابط والصقه في المربع بالأسفل.</li>
+<li>اضغط زر «اجلب البيانات».</li>
+</ol>
+<div class="example">لا تقلق: الأداة تقرأ الجدول فقط، ولا تغيّر فيه شيئاً. وبعد الانتهاء يمكنك إلغاء المشاركة.</div>
+<input id="sheeturl" dir="ltr" placeholder="الصق رابط جدول Google هنا">
+<button class="bigbtn" style="margin-top:10px" onclick="addSheet()">اجلب البيانات</button>
+</div>
+
+<div class="panel" id="panel-link" hidden>
+<ol class="steps">
+<li>انسخ الرابط الذي أعطاك إياه مسؤول النظام أو الشركة المزوّدة.</li>
+<li>الصقه في المربع بالأسفل.</li>
+<li>إن أعطوك أيضاً «كلمة سر للقراءة»، الصقها في المربع الثاني. إن لم يعطوك، اتركه فارغاً.</li>
+<li>اضغط زر «اجلب البيانات».</li>
+</ol>
+<input id="url" dir="ltr" placeholder="الصق الرابط هنا">
+<label style="display:block;margin-top:10px">كلمة سر القراءة (فقط إن أعطوك واحدة)</label>
+<input id="apikey" dir="ltr" type="password" placeholder="اتركها فارغة إن لم توجد">
+<button class="bigbtn" style="margin-top:10px" onclick="addUrl()">اجلب البيانات</button>
+</div>
+
+<div class="panel" id="panel-system" hidden>
+<p class="hint">بيانات نظام شركتك محمية، ولا تستطيع أي صفحة إنترنت الدخول إليها مباشرة، وهذا لحمايتك. أمامك ثلاث طرق سهلة، اختر أبسطها:</p>
+<ol class="steps">
+<li><b>الأسهل:</b> من داخل نظامك، ابحث عن زر «تصدير» أو «تنزيل Excel»، نزّل الملف، ثم ارجع واختر «عندي ملف» بالأعلى.</li>
+<li><b>إن كان عندك مسؤول تقنية:</b> اطلب منه رابط قراءة للبيانات، ثم الصقه في «رابط من الإنترنت» بالأعلى.</li>
+<li><b>إن أردت تحديثاً تلقائياً كل يوم:</b> هذه خدمة نجهّزها لك في ORMITA، لأنها تحتاج إعداداً آمناً مرة واحدة.</li>
+</ol>
+<div class="example">⚠️ تنبيه مهم: لا تكتب كلمة مرور نظام شركتك في أي صفحة إنترنت أبداً، ولا حتى هنا.</div>
+</div>
+
+<div class="panel" id="panel-sample" hidden>
+<p class="hint">سنضيف لك بيانات تجريبية جاهزة: طلبات وعملاء ومنتجات، لترى التنظيف والربط والتحليل واللوحة تعمل أمامك. بعدها احذفها وأضف بياناتك الحقيقية.</p>
+<button class="bigbtn" onclick="addSample()">جرّب بالبيانات التجريبية</button>
+</div>
+
+<p id="status" class="hint" style="margin-top:12px" role="status"></p>
+<div id="sources"></div>
+</section>
+
+</section>
+<section class="stage" id="ask">
+<div class="stage-head"><div class="stage-num">٢</div><div><h2>اكتب ماذا تريد منها</h2><p>صندوق واحد، وانتهينا.</p></div></div>
+<section class="card">
+
+<p class="hint">اكتب طلبك بلغة عادية، وسنعرض فهمنا والنتيجة لتؤكدها قبل التطبيق.</p>
+<label>اكتب طلبك هنا</label>
+<textarea id="intentText" rows="3" oninput="invalidateAiPreview()" placeholder="مثال: أريد معرفة هامش الربح حسب المدينة، وأي مدينة مبيعاتها الأعلى"></textarea>
+<div class="row" style="margin-top:10px">
+<button onclick="applyIntent()">افهم طلبي واعرضه للتأكيد</button>
+<button class="alt" onclick="intentExample(this)">مثال: متوسط المبيعات حسب المنتج</button>
+<button class="alt" onclick="intentExample(this)">مثال: عدد العملاء المميزين حسب المدينة</button>
+<button class="alt" onclick="intentExample(this)">مثال: نسبة التكلفة إلى المبيعات</button>
+</div>
+<div id="intentOut" style="margin-top:12px"></div>
+<details class="advanced" id="aiAdvanced"><summary>الخيار المتقدم: الاتصال بالذكاء الاصطناعي (اختياري فقط)</summary>
+<div style="margin-top:12px">
+<p class="hint">هذا هو الخيار المتقدم الوحيد الظاهر، وهو اختياري تماماً ولا يعمل إلا بفتحك له وموافقتك. لم تفهم الأداة طلبك محلياً؟ يمكنك سؤال الذكاء الاصطناعي بخصوصية عالية جداً: يُرسل <b>سؤالك وأسماء الأعمدة وأنواعها فقط</b> — لا صفوف بياناتك ولا قيمها ولا عددها. قبل كل إرسال سترى معاينة حرفية لما سيُرسل، ولن يُرسل شيء إلا بموافقتك الصريحة في كل مرة.</p>
+<button class="alt" onclick="askAiPreview()">اسأل الذكاء الاصطناعي (بموافقتي ومعاينة أولاً)</button>
+<div id="aiOut" style="margin-top:12px"></div>
+</div>
+</details>
+<details hidden aria-hidden="true" style="margin-top:14px"><summary>للمتقدمين فقط: إضافة مقياس يدوياً</summary>
+<div class="grid" style="margin-top:10px">
+<div><label>اسم المقياس</label><input id="mName" placeholder="مثال: هامش الربح"></div>
+<div><label>النوع</label><select id="mType"><option value="sum">SUM مجموع</option><option value="avg">AVERAGE متوسط</option><option value="count">COUNTROWS عدد الصفوف</option><option value="distinct">DISTINCTCOUNT قيم مميزة</option><option value="ratio">DIVIDE نسبة عمود/عمود</option><option value="margin">هامش (أ-ب)/أ</option></select></div>
+<div><label>العمود الأول</label><select id="mCol1"></select></div>
+<div><label>العمود الثاني (للنسبة/الهامش)</label><select id="mCol2"></select></div>
+</div>
+<button style="margin-top:10px" onclick="addMeasure()">أضف المقياس واحسبه</button>
+</details>
+</section>
+</section>
+<section class="stage" id="stage3">
+<div class="stage-head"><div class="stage-num">٣</div><div><h2>لوحتك جاهزة</h2><p>Dashboard وتوصيات من بياناتك، مع حفظ وتصدير.</p></div></div>
+<section class="card">
+<div class="db-shell" id="dbShell">
+  <div class="db-hero"><h3 id="dbTitleOut">لوحة مؤشرات الأداء</h3><p id="dbSubtitle">تُبنى تلقائياً من بياناتك المنظفة ونموذجك المعتمد.</p><div class="db-badges"><span>● تحديث فوري</span><span>🔒 الحساب داخل متصفحك</span><span id="dbUpdated">جاهزة</span><span>تنبيهات ذكية من أرقامك</span></div></div>
+  <div class="db-body">
+    <div class="db-controls">
+      <h4>اختياراتك</h4>
+      <div class="db-grid">
+        <div><label>عنوان اللوحة</label><input id="dbTitle" value="لوحة مؤشرات الأداء"></div>
+        <div><label>البُعد الرئيسي</label><select id="dbDim"></select></div>
+        <div><label>المقياس</label><select id="dbMeasure"></select></div>
+        <div><label>عمود التاريخ</label><select id="dbDate"></select></div>
+        <div><label>التجميع</label><select id="dbAgg"><option value="sum">المجموع</option><option value="avg">المتوسط</option><option value="count">عدد الصفوف</option></select></div>
+        <div><label>نوع الرسم الرئيسي</label><select id="dbChartType"><option value="auto">تلقائي حسب البيانات</option><option value="bar">أعمدة</option><option value="line">اتجاه زمني</option><option value="donut">حصص دائرية</option><option value="table">جدول مرتب</option></select></div>
+        <div><label>أعلى الفئات المعروضة</label><select id="dbTop"><option>5</option><option selected>8</option><option>12</option><option>20</option></select></div>
+        <div><label>المظهر</label><select id="dbTheme"><option value="light">ORMITA فاتح</option><option value="dark">داكن</option><option value="midnight">Midnight تنفيذي</option><option value="sunset">Sunset دافئ</option><option value="forest">Forest أخضر</option></select></div><div><label>أسلوب العرض</label><select id="dbLayout"><option value="executive">تنفيذي مختصر</option><option value="detailed" selected>تفصيلي كامل</option></select></div>
+      </div>
+      <h4 style="margin-top:18px">الفلاتر</h4>
+      <div class="db-filters" id="dbFilters"></div>
+      <div class="db-actions">
+        <button onclick="buildDashboard()">تحديث اللوحة</button>
+        <button class="alt" onclick="resetDashboardFilters()">إلغاء الفلاتر</button>
+        <button class="alt" onclick="presentDashboard()">⛶ وضع العرض</button>
+      </div>
+      <div class="db-save">
+        <div class="save-menu-wrap">
+        <button type="button" class="save-menu-btn" id="saveMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="saveMenu" onclick="toggleSaveMenu(event)">
+          <span class="sm-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span>
+          <span class="sm-txt">حفظ وتصدير<small>HTML وPDF وExcel وصورة وملف مشروع — 🔒 على جهازك فقط</small></span>
+          <span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="save-menu" id="saveMenu" role="menu" aria-label="خيارات الحفظ والتصدير">
+        <p class="db-note">اختر الصيغة التي تناسب من ستصله اللوحة. ملف المشروع يحمل بياناتك وإعداداتك لتكمل لاحقاً، فاحفظه في مكان آمن. وكود DAX جاهز للصقه مباشرة في Power BI.</p>
+        <div class="save-group"><span>مشاركة وعرض</span><div class="db-save-grid">
+          <button type="button" role="menuitem" class="tile primary" style="" onclick="exportDashboardHTML()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><b>صفحة HTML</b><small>تفتح في أي متصفح، جاهزة للإرسال</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#fdecea;--tc:#c0392b" onclick="window.print()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span><b>PDF / طباعة</b><small>نسخة رسمية للاجتماعات</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#fdf3e0;--tc:#b97a0c" onclick="exportDashboardPNG()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span><b>صورة PNG</b><small>للعرض السريع والمشاركة</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#eef0fb;--tc:#4a55a5" onclick="copyDashboardSummary()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><b>نسخ الملخص</b><small>أهم الأرقام كنص جاهز</small></button>
+        </div></div>
+        <div class="save-group"><span>بيانات ورسوم</span><div class="db-save-grid">
+          <button type="button" role="menuitem" class="tile " style="--tbg:#eef8f1;--tc:#137547" onclick="exportDashboardExcel()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><b>Excel</b><small>ملخص + البيانات المفلترة</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#e8f1f4;--tc:#0e7c86" onclick="exportDashboardCSV()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg></span><b>CSV مفلتر</b><small>الصفوف المعروضة حالياً</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#f3eafd;--tc:#6d3fc0" onclick="exportDashboardSVG()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/></svg></span><b>رسم SVG</b><small>رسم حاد للتقارير والعروض</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#fff3df;--tc:#8a5a00" onclick="exportDashboardDAX()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span><b>كود DAX</b><small>لنقله إلى Power BI</small></button>
+        </div></div>
+        <div class="save-group"><span>مشروعك — أكمل لاحقاً من حيث توقفت</span><div class="db-save-grid">
+          <button type="button" role="menuitem" class="tile primary" style="" onclick="saveProjectFile()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></span><b>حفظ المشروع</b><small>ملف واحد ببياناتك وإعداداتك</small></button>
+          <button type="button" role="menuitem" class="tile " style="" onclick="document.getElementById('projectFile').click()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><b>فتح مشروع</b><small>استعد عملك السابق</small></button>
+          <button type="button" role="menuitem" class="tile " style="--tbg:#eef0fb;--tc:#4a55a5" onclick="saveProjectBrowser()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><b>حفظ في المتصفح</b><small>يبقى على هذا الجهاز</small></button>
+          <button type="button" role="menuitem" class="tile danger" style="" onclick="clearProjectBrowser()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span><b>حذف حفظ المتصفح</b><small>إزالة النسخة المحلية</small></button>
+        </div></div>
+        </div>
+        </div>
+        <input type="file" id="projectFile" accept=".json,application/json" hidden onchange="loadProjectFile(this)">
+        <p class="db-note" id="dbSaveStatus" role="status"></p>
+      </div>
+    </div>
+    <div id="dbContent"><div class="db-empty">اربط بياناتك بالأعلى، وستُبنى لوحتك تلقائياً.</div></div>
+  </div>
+</div>
+</section>
+</section>
+
+<section class="stage" id="details">
+<div class="stage-head"><div class="stage-num">…</div><div><h2>باقي الخطوات والتفاصيل</h2><p>عند الحاجة فقط: التنظيف والمعاينة، ربط الجداول والتحليل، حسابك، والاشتراك.</p></div></div>
+<section class="card">
+<h3 class="subhead">التنظيف التلقائي</h3>
+<p class="hint">يعمل وحده عند إضافة أي مصدر، دون أن تختار شيئاً: تشذيب المسافات، إزالة الصفوف والأعمدة الفارغة، إزالة المكرر، توحيد الأرقام العربية، تحويل الأرقام والعملات والنسب والتواريخ إلى أنواع صحيحة، توحيد الجوال والمدينة السعودية عند التعرف على العمود، وتسمية الأعمدة المكررة أو الفارغة.</p>
+<div id="report"></div>
+<div class="row" style="margin-top:12px">
+<button onclick="downloadCSV()">تنزيل الجدول النظيف CSV</button>
+<button class="alt" onclick="showM()">عرض كود Power Query (M)</button>
+</div>
+<pre id="mcode" hidden></pre>
+</section>
+
+<section class="card">
+<h3 class="subhead">المعاينة وملف الأعمدة</h3>
+<div class="scroll"><table id="preview"></table></div>
+<div class="scroll" style="margin-top:12px"><table id="profile"></table></div>
+</section>
+
+
+
+
+<section class="stage" id="stage2">
+<div class="stage-head"><div class="stage-num">٢</div><div><h2>النمذجة والتحليل</h2><p>تربط الأداة الجداول وتبني المقاييس وتجري التحليلات الأربعة، وأنت تعتمد العلاقات وتعدّل الاختيارات.</p></div></div>
+<section class="card">
+<h3 class="subhead">النمذجة والربط بين الجداول</h3>
+<p class="hint">الأداة تقترح العلاقات تلقائياً من أسماء الأعمدة وتطابق القيم، وتحدد جدول الحقائق والأبعاد وبناء Star Schema. دورك: اعتماد كل علاقة مقترحة أو إلغاؤها. العلاقات المعتمدة تدمج الأبعاد في جدول التحليل فوراً.</p>
+<div id="modelTables"></div>
+<h3>العلاقات المقترحة</h3>
+<div id="relations"></div>
+<details hidden aria-hidden="true"><summary>إضافة علاقة يدوياً</summary>
+<div class="grid" style="margin-top:10px">
+<div><label>من جدول</label><select id="relFromT"></select></div>
+<div><label>عمود الربط</label><select id="relFromC"></select></div>
+<div><label>إلى جدول</label><select id="relToT"></select></div>
+<div><label>عمود الربط</label><select id="relToC"></select></div>
+</div>
+<button style="margin-top:10px" onclick="addManualRelation()">أضف العلاقة واعتمدها</button>
+</details>
+<h3>النموذج النجمي Star Schema</h3>
+<div class="schema" id="schema"></div>
+<h4>المقاييس التلقائية والمولّدة من طلبك</h4>
+<div id="measures" style="margin-top:12px"></div>
+<pre id="measureDax" hidden></pre>
+</section>
+
+<section class="card">
+<h3 class="subhead">التحليل الرباعي والتوصيات — تلقائياً</h3>
+<p class="hint">اختر البُعد والمقياس وعمود التاريخ إن وجد، أو اترك اختيار الأداة. تحصل على: وصفي (ماذا حدث؟)، تشخيصي (لماذا؟)، تنبؤي (ماذا سيحدث؟)، توصيفي (ماذا نفعل؟) مع إحصاء كامل.</p>
+<div class="grid">
+<div><label>البُعد</label><select id="aDim"></select></div>
+<div><label>المقياس</label><select id="aMeasure"></select></div>
+<div><label>عمود التاريخ</label><select id="aDate"></select></div>
+</div>
+<div class="row" style="margin-top:12px">
+<button onclick="runAnalysis()">حلّل الآن وأعطني التوصيات</button>
+<button class="alt" onclick="downloadReport()">تنزيل التقرير</button>
+</div>
+<div id="statsOut" style="margin-top:14px"></div>
+<div class="ana" id="analysisOut" style="margin-top:14px"></div>
+<div id="recOut" style="margin-top:14px"></div>
+</section>
+
+</section>
+</section>
 <section class="stage" id="account">
 <div class="stage-head"><div class="stage-num">👤</div><div><h2>حسابك ومشاريعك وفريقك</h2><p>سجّل دخولك لحفظ مشاريعك على جهازك والاحتفاظ بسرية بياناتك — مشفّرة برمزك، مع معرفة باقتك وحدودها ومقاعد فريقك. الخروج يقفل كل شيء فوراً.</p></div></div>
 <section class="card">
@@ -433,239 +675,6 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
 </div>
 </section>
 </section>
-<section class="stage" id="stage1">
-<div class="stage-head"><div class="stage-num">١</div><div><h2>جلب البيانات وتنظيفها</h2><p>أضف مصدراً أو أكثر، وستنظّف الأداة البيانات تلقائياً وتعرض ما أصلحته قبل أي تحليل.</p></div></div>
-<section class="card">
-<h3 class="subhead">من أين ستأتي ببياناتك؟</h3>
-<p class="hint">اختر الطريقة التي تناسبك. لا تحتاج أي خبرة تقنية، ويمكنك إضافة أكثر من مصدر واحداً بعد الآخر، وستجمع الأداة كل شيء وتنظّفه وحدها.</p>
-<div class="wizard" role="tablist">
-<button class="wiz on" onclick="showPanel('file',this)"><b>📁 عندي ملف</b><span>Excel أو CSV على جهازي أو جوالي</span></button>
-<button class="wiz" onclick="showPanel('paste',this)"><b>📋 سأنسخ وألصق</b><span>جدول مفتوح أمامي الآن</span></button>
-<button class="wiz" onclick="showPanel('sheet',this)"><b>🟢 جدول Google</b><span>بياناتي في Google Sheets</span></button>
-<button class="wiz" onclick="showPanel('link',this)"><b>🔗 رابط من الإنترنت</b><span>أعطاني أحدهم رابطاً للبيانات</span></button>
-<button class="wiz" onclick="showPanel('system',this)"><b>🏢 نظام شركتي</b><span>المبيعات أو المخزون داخل برنامج</span></button>
-<button class="wiz" onclick="showPanel('sample',this)"><b>👀 جرّب أولاً</b><span>أريد أن أرى كيف تعمل</span></button>
-</div>
-
-<div class="panel" id="panel-file">
-<ol class="steps">
-<li>اضغط الزر الكبير بالأسفل.</li>
-<li>اختر ملفك من جهازك. يمكنك اختيار أكثر من ملف مرة واحدة، مثل ملف المبيعات وملف العملاء معاً.</li>
-<li>انتظر ثواني، وستظهر بياناتك نظيفة بالأسفل.</li>
-</ol>
-<div class="example">مثال: عندك ملف «مبيعات يناير.xlsx» وملف «العملاء.xlsx»؟ اخترهما معاً، وستربط الأداة بينهما وحدها.</div>
-<label>اختر ملفاتك</label>
-<input type="file" id="files" multiple accept=".csv,.tsv,.txt,.xlsx,.json">
-</div>
-
-<div class="panel" id="panel-paste" hidden>
-<ol class="steps">
-<li>افتح جدولك في Excel.</li>
-<li>حدّد الجدول كله بالماوس، ثم اضغط Ctrl + C للنسخ.</li>
-<li>ارجع هنا، اضغط داخل المربع، ثم اضغط Ctrl + V للصق.</li>
-<li>اضغط زر «أضف الجدول».</li>
-</ol>
-<textarea id="paste" placeholder="الصق جدولك هنا..."></textarea>
-<button class="bigbtn" style="margin-top:10px" onclick="addPaste()">أضف الجدول</button>
-</div>
-
-<div class="panel" id="panel-sheet" hidden>
-<ol class="steps">
-<li>افتح جدولك في Google Sheets.</li>
-<li>من الأعلى اضغط «مشاركة»، واختر «أي شخص لديه الرابط يمكنه العرض».</li>
-<li>انسخ الرابط والصقه في المربع بالأسفل.</li>
-<li>اضغط زر «اجلب البيانات».</li>
-</ol>
-<div class="example">لا تقلق: الأداة تقرأ الجدول فقط، ولا تغيّر فيه شيئاً. وبعد الانتهاء يمكنك إلغاء المشاركة.</div>
-<input id="sheeturl" dir="ltr" placeholder="الصق رابط جدول Google هنا">
-<button class="bigbtn" style="margin-top:10px" onclick="addSheet()">اجلب البيانات</button>
-</div>
-
-<div class="panel" id="panel-link" hidden>
-<ol class="steps">
-<li>انسخ الرابط الذي أعطاك إياه مسؤول النظام أو الشركة المزوّدة.</li>
-<li>الصقه في المربع بالأسفل.</li>
-<li>إن أعطوك أيضاً «كلمة سر للقراءة»، الصقها في المربع الثاني. إن لم يعطوك، اتركه فارغاً.</li>
-<li>اضغط زر «اجلب البيانات».</li>
-</ol>
-<input id="url" dir="ltr" placeholder="الصق الرابط هنا">
-<label style="display:block;margin-top:10px">كلمة سر القراءة (فقط إن أعطوك واحدة)</label>
-<input id="apikey" dir="ltr" type="password" placeholder="اتركها فارغة إن لم توجد">
-<button class="bigbtn" style="margin-top:10px" onclick="addUrl()">اجلب البيانات</button>
-</div>
-
-<div class="panel" id="panel-system" hidden>
-<p class="hint">بيانات نظام شركتك محمية، ولا تستطيع أي صفحة إنترنت الدخول إليها مباشرة، وهذا لحمايتك. أمامك ثلاث طرق سهلة، اختر أبسطها:</p>
-<ol class="steps">
-<li><b>الأسهل:</b> من داخل نظامك، ابحث عن زر «تصدير» أو «تنزيل Excel»، نزّل الملف، ثم ارجع واختر «عندي ملف» بالأعلى.</li>
-<li><b>إن كان عندك مسؤول تقنية:</b> اطلب منه رابط قراءة للبيانات، ثم الصقه في «رابط من الإنترنت» بالأعلى.</li>
-<li><b>إن أردت تحديثاً تلقائياً كل يوم:</b> هذه خدمة نجهّزها لك في ORMITA، لأنها تحتاج إعداداً آمناً مرة واحدة.</li>
-</ol>
-<div class="example">⚠️ تنبيه مهم: لا تكتب كلمة مرور نظام شركتك في أي صفحة إنترنت أبداً، ولا حتى هنا.</div>
-</div>
-
-<div class="panel" id="panel-sample" hidden>
-<p class="hint">سنضيف لك بيانات تجريبية جاهزة: طلبات وعملاء ومنتجات، لترى التنظيف والربط والتحليل واللوحة تعمل أمامك. بعدها احذفها وأضف بياناتك الحقيقية.</p>
-<button class="bigbtn" onclick="addSample()">جرّب بالبيانات التجريبية</button>
-</div>
-
-<p id="status" class="hint" style="margin-top:12px" role="status"></p>
-<div id="sources"></div>
-</section>
-
-<section class="card">
-<h3 class="subhead">التنظيف التلقائي</h3>
-<p class="hint">يعمل وحده عند إضافة أي مصدر، دون أن تختار شيئاً: تشذيب المسافات، إزالة الصفوف والأعمدة الفارغة، إزالة المكرر، توحيد الأرقام العربية، تحويل الأرقام والعملات والنسب والتواريخ إلى أنواع صحيحة، توحيد الجوال والمدينة السعودية عند التعرف على العمود، وتسمية الأعمدة المكررة أو الفارغة.</p>
-<div id="report"></div>
-<div class="row" style="margin-top:12px">
-<button onclick="downloadCSV()">تنزيل الجدول النظيف CSV</button>
-<button class="alt" onclick="showM()">عرض كود Power Query (M)</button>
-</div>
-<pre id="mcode" hidden></pre>
-</section>
-
-<section class="card">
-<h3 class="subhead">المعاينة وملف الأعمدة</h3>
-<div class="scroll"><table id="preview"></table></div>
-<div class="scroll" style="margin-top:12px"><table id="profile"></table></div>
-</section>
-
-
-
-</section>
-<section class="stage" id="stage2">
-<div class="stage-head"><div class="stage-num">٢</div><div><h2>النمذجة والتحليل</h2><p>تربط الأداة الجداول وتبني المقاييس وتجري التحليلات الأربعة، وأنت تعتمد العلاقات وتعدّل الاختيارات.</p></div></div>
-<section class="card">
-<h3 class="subhead">النمذجة والربط بين الجداول</h3>
-<p class="hint">الأداة تقترح العلاقات تلقائياً من أسماء الأعمدة وتطابق القيم، وتحدد جدول الحقائق والأبعاد وبناء Star Schema. دورك: اعتماد كل علاقة مقترحة أو إلغاؤها. العلاقات المعتمدة تدمج الأبعاد في جدول التحليل فوراً.</p>
-<div id="modelTables"></div>
-<h3>العلاقات المقترحة</h3>
-<div id="relations"></div>
-<details hidden aria-hidden="true"><summary>إضافة علاقة يدوياً</summary>
-<div class="grid" style="margin-top:10px">
-<div><label>من جدول</label><select id="relFromT"></select></div>
-<div><label>عمود الربط</label><select id="relFromC"></select></div>
-<div><label>إلى جدول</label><select id="relToT"></select></div>
-<div><label>عمود الربط</label><select id="relToC"></select></div>
-</div>
-<button style="margin-top:10px" onclick="addManualRelation()">أضف العلاقة واعتمدها</button>
-</details>
-<h3>النموذج النجمي Star Schema</h3>
-<div class="schema" id="schema"></div>
-<h3>ماذا تريد أن تعرف من بياناتك؟</h3>
-<p class="hint">المقاييس والمعادلات تعمل تلقائياً، لا تحتاج أن تعرفها. اكتب طلبك بلغة عادية، وستعرض الأداة فهمها والمعادلة والنتيجة من بياناتك أولاً، ولن تطبق شيئاً في التحليل وDashboard إلا بعد تأكيدك. لأن الرقم قد يبني قراراً ومالاً، لا تطبيق صامتاً.</p>
-<label>اكتب طلبك هنا</label>
-<textarea id="intentText" rows="3" oninput="invalidateAiPreview()" placeholder="مثال: أريد معرفة هامش الربح حسب المدينة، وأي مدينة مبيعاتها الأعلى"></textarea>
-<div class="row" style="margin-top:10px">
-<button onclick="applyIntent()">افهم طلبي واعرضه للتأكيد</button>
-<button class="alt" onclick="intentExample(this)">مثال: متوسط المبيعات حسب المنتج</button>
-<button class="alt" onclick="intentExample(this)">مثال: عدد العملاء المميزين حسب المدينة</button>
-<button class="alt" onclick="intentExample(this)">مثال: نسبة التكلفة إلى المبيعات</button>
-</div>
-<div id="intentOut" style="margin-top:12px"></div>
-<details class="advanced" id="aiAdvanced"><summary>الخيار المتقدم: الاتصال بالذكاء الاصطناعي (اختياري فقط)</summary>
-<div style="margin-top:12px">
-<p class="hint">هذا هو الخيار المتقدم الوحيد الظاهر، وهو اختياري تماماً ولا يعمل إلا بفتحك له وموافقتك. لم تفهم الأداة طلبك محلياً؟ يمكنك سؤال الذكاء الاصطناعي بخصوصية عالية جداً: يُرسل <b>سؤالك وأسماء الأعمدة وأنواعها فقط</b> — لا صفوف بياناتك ولا قيمها ولا عددها. قبل كل إرسال سترى معاينة حرفية لما سيُرسل، ولن يُرسل شيء إلا بموافقتك الصريحة في كل مرة.</p>
-<button class="alt" onclick="askAiPreview()">اسأل الذكاء الاصطناعي (بموافقتي ومعاينة أولاً)</button>
-<div id="aiOut" style="margin-top:12px"></div>
-</div>
-</details>
-<details hidden aria-hidden="true" style="margin-top:14px"><summary>للمتقدمين فقط: إضافة مقياس يدوياً</summary>
-<div class="grid" style="margin-top:10px">
-<div><label>اسم المقياس</label><input id="mName" placeholder="مثال: هامش الربح"></div>
-<div><label>النوع</label><select id="mType"><option value="sum">SUM مجموع</option><option value="avg">AVERAGE متوسط</option><option value="count">COUNTROWS عدد الصفوف</option><option value="distinct">DISTINCTCOUNT قيم مميزة</option><option value="ratio">DIVIDE نسبة عمود/عمود</option><option value="margin">هامش (أ-ب)/أ</option></select></div>
-<div><label>العمود الأول</label><select id="mCol1"></select></div>
-<div><label>العمود الثاني (للنسبة/الهامش)</label><select id="mCol2"></select></div>
-</div>
-<button style="margin-top:10px" onclick="addMeasure()">أضف المقياس واحسبه</button>
-</details>
-<h4>المقاييس التلقائية والمولّدة من طلبك</h4>
-<div id="measures" style="margin-top:12px"></div>
-<pre id="measureDax" hidden></pre>
-</section>
-
-<section class="card">
-<h3 class="subhead">التحليل الرباعي والتوصيات — تلقائياً</h3>
-<p class="hint">اختر البُعد والمقياس وعمود التاريخ إن وجد، أو اترك اختيار الأداة. تحصل على: وصفي (ماذا حدث؟)، تشخيصي (لماذا؟)، تنبؤي (ماذا سيحدث؟)، توصيفي (ماذا نفعل؟) مع إحصاء كامل.</p>
-<div class="grid">
-<div><label>البُعد</label><select id="aDim"></select></div>
-<div><label>المقياس</label><select id="aMeasure"></select></div>
-<div><label>عمود التاريخ</label><select id="aDate"></select></div>
-</div>
-<div class="row" style="margin-top:12px">
-<button onclick="runAnalysis()">حلّل الآن وأعطني التوصيات</button>
-<button class="alt" onclick="downloadReport()">تنزيل التقرير</button>
-</div>
-<div id="statsOut" style="margin-top:14px"></div>
-<div class="ana" id="analysisOut" style="margin-top:14px"></div>
-<div id="recOut" style="margin-top:14px"></div>
-</section>
-
-</section>
-<section class="stage" id="stage3">
-<div class="stage-head"><div class="stage-num">٣</div><div><h2>Dashboard جاهز للقرار</h2><p>يُبنى تلقائياً من النموذج والتحليل في المرحلة الثانية. غيّر العنوان والبُعد والمقياس والفلاتر ونوع الرسم، وستتحدث المؤشرات والرسوم والتوصيات فوراً.</p></div></div>
-<section class="card">
-<div class="db-shell" id="dbShell">
-  <div class="db-hero"><h3 id="dbTitleOut">لوحة مؤشرات الأداء</h3><p id="dbSubtitle">تُبنى تلقائياً من بياناتك المنظفة ونموذجك المعتمد.</p><div class="db-badges"><span>● تحديث فوري</span><span>🔒 الحساب داخل متصفحك</span><span id="dbUpdated">جاهزة</span><span>تنبيهات ذكية من أرقامك</span></div></div>
-  <div class="db-body">
-    <div class="db-controls">
-      <h4>اختياراتك</h4>
-      <div class="db-grid">
-        <div><label>عنوان اللوحة</label><input id="dbTitle" value="لوحة مؤشرات الأداء"></div>
-        <div><label>البُعد الرئيسي</label><select id="dbDim"></select></div>
-        <div><label>المقياس</label><select id="dbMeasure"></select></div>
-        <div><label>عمود التاريخ</label><select id="dbDate"></select></div>
-        <div><label>التجميع</label><select id="dbAgg"><option value="sum">المجموع</option><option value="avg">المتوسط</option><option value="count">عدد الصفوف</option></select></div>
-        <div><label>نوع الرسم الرئيسي</label><select id="dbChartType"><option value="auto">تلقائي حسب البيانات</option><option value="bar">أعمدة</option><option value="line">اتجاه زمني</option><option value="donut">حصص دائرية</option><option value="table">جدول مرتب</option></select></div>
-        <div><label>أعلى الفئات المعروضة</label><select id="dbTop"><option>5</option><option selected>8</option><option>12</option><option>20</option></select></div>
-        <div><label>المظهر</label><select id="dbTheme"><option value="light">ORMITA فاتح</option><option value="dark">داكن</option><option value="midnight">Midnight تنفيذي</option><option value="sunset">Sunset دافئ</option><option value="forest">Forest أخضر</option></select></div><div><label>أسلوب العرض</label><select id="dbLayout"><option value="executive">تنفيذي مختصر</option><option value="detailed" selected>تفصيلي كامل</option></select></div>
-      </div>
-      <h4 style="margin-top:18px">الفلاتر</h4>
-      <div class="db-filters" id="dbFilters"></div>
-      <div class="db-actions">
-        <button onclick="buildDashboard()">تحديث اللوحة</button>
-        <button class="alt" onclick="resetDashboardFilters()">إلغاء الفلاتر</button>
-        <button class="alt" onclick="presentDashboard()">⛶ وضع العرض</button>
-      </div>
-      <div class="db-save">
-        <div class="save-menu-wrap">
-        <button type="button" class="save-menu-btn" id="saveMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="saveMenu" onclick="toggleSaveMenu(event)">
-          <span class="sm-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span>
-          <span class="sm-txt">حفظ وتصدير<small>HTML وPDF وExcel وصورة وملف مشروع — 🔒 على جهازك فقط</small></span>
-          <span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-        </button>
-        <div class="save-menu" id="saveMenu" role="menu" aria-label="خيارات الحفظ والتصدير">
-        <p class="db-note">اختر الصيغة التي تناسب من ستصله اللوحة. ملف المشروع يحمل بياناتك وإعداداتك لتكمل لاحقاً، فاحفظه في مكان آمن. وكود DAX جاهز للصقه مباشرة في Power BI.</p>
-        <div class="save-group"><span>مشاركة وعرض</span><div class="db-save-grid">
-          <button type="button" role="menuitem" class="tile primary" style="" onclick="exportDashboardHTML()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><b>صفحة HTML</b><small>تفتح في أي متصفح، جاهزة للإرسال</small></button>
-          <button type="button" role="menuitem" class="tile " style="--tbg:#fdecea;--tc:#c0392b" onclick="window.print()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span><b>PDF / طباعة</b><small>نسخة رسمية للاجتماعات</small></button>
-          <button type="button" role="menuitem" class="tile " style="--tbg:#fdf3e0;--tc:#b97a0c" onclick="exportDashboardPNG()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span><b>صورة PNG</b><small>للعرض السريع والمشاركة</small></button>
-          <button type="button" role="menuitem" class="tile " style="--tbg:#eef0fb;--tc:#4a55a5" onclick="copyDashboardSummary()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><b>نسخ الملخص</b><small>أهم الأرقام كنص جاهز</small></button>
-        </div></div>
-        <div class="save-group"><span>بيانات ورسوم</span><div class="db-save-grid">
-          <button type="button" role="menuitem" class="tile " style="--tbg:#eef8f1;--tc:#137547" onclick="exportDashboardExcel()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><b>Excel</b><small>ملخص + البيانات المفلترة</small></button>
-          <button type="button" role="menuitem" class="tile " style="--tbg:#e8f1f4;--tc:#0e7c86" onclick="exportDashboardCSV()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg></span><b>CSV مفلتر</b><small>الصفوف المعروضة حالياً</small></button>
-          <button type="button" role="menuitem" class="tile " style="--tbg:#f3eafd;--tc:#6d3fc0" onclick="exportDashboardSVG()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/></svg></span><b>رسم SVG</b><small>رسم حاد للتقارير والعروض</small></button>
-          <button type="button" role="menuitem" class="tile " style="--tbg:#fff3df;--tc:#8a5a00" onclick="exportDashboardDAX()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span><b>كود DAX</b><small>لنقله إلى Power BI</small></button>
-        </div></div>
-        <div class="save-group"><span>مشروعك — أكمل لاحقاً من حيث توقفت</span><div class="db-save-grid">
-          <button type="button" role="menuitem" class="tile primary" style="" onclick="saveProjectFile()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></span><b>حفظ المشروع</b><small>ملف واحد ببياناتك وإعداداتك</small></button>
-          <button type="button" role="menuitem" class="tile " style="" onclick="document.getElementById('projectFile').click()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><b>فتح مشروع</b><small>استعد عملك السابق</small></button>
-          <button type="button" role="menuitem" class="tile " style="--tbg:#eef0fb;--tc:#4a55a5" onclick="saveProjectBrowser()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><b>حفظ في المتصفح</b><small>يبقى على هذا الجهاز</small></button>
-          <button type="button" role="menuitem" class="tile danger" style="" onclick="clearProjectBrowser()"><span class="tic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span><b>حذف حفظ المتصفح</b><small>إزالة النسخة المحلية</small></button>
-        </div></div>
-        </div>
-        </div>
-        <input type="file" id="projectFile" accept=".json,application/json" hidden onchange="loadProjectFile(this)">
-        <p class="db-note" id="dbSaveStatus" role="status"></p>
-      </div>
-    </div>
-    <div id="dbContent"><div class="db-empty">أضف بيانات في المرحلة الأولى لبناء اللوحة تلقائياً.</div></div>
-  </div>
-</div>
-</section>
-</section>
-
 <section class="stage" id="subscribe">
 <div class="stage-head"><div class="stage-num">★</div><div><h2>الاشتراك في ORMITA BI Studio</h2><p>🔒 اشترك وبياناتك تبقى سرية على جهازك — الدفع وحده يمر عبر Gumroad، وبياناتك التحليلية لا تُرفع إلينا. جرّب أولاً، ثم اختر باقتك واضغط زرها، ويصلك مفتاح التفعيل بالبريد فوراً.</p></div></div>
 <section class="card">
