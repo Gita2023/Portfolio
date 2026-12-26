@@ -429,23 +429,18 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
 <div class="stage-head"><div class="stage-num">٢</div><div><h2>اكتب ماذا تريد منها</h2><p>صندوق واحد، وانتهينا.</p></div></div>
 <section class="card">
 
-<p class="hint">اكتب طلبك بلغة عادية، وسنعرض فهمنا والنتيجة لتؤكدها قبل التطبيق.</p>
-<label>اكتب طلبك هنا</label>
+<p class="hint">اكتب ما تريد بلغة عادية، وسنعرض فهمنا والنتيجة لتؤكدها قبل التطبيق.</p>
+<label>اكتب ما تريد هنا</label>
 <textarea id="intentText" rows="3" oninput="invalidateAiPreview()" placeholder="مثال: أريد معرفة هامش الربح حسب المدينة، وأي مدينة مبيعاتها الأعلى"></textarea>
 <div class="row" style="margin-top:10px">
-<button onclick="applyIntent()">افهم طلبي واعرضه للتأكيد</button>
+<button onclick="sendAiIntent()">نفّذ</button>
 <button class="alt" onclick="intentExample(this)">مثال: متوسط المبيعات حسب المنتج</button>
 <button class="alt" onclick="intentExample(this)">مثال: عدد العملاء المميزين حسب المدينة</button>
 <button class="alt" onclick="intentExample(this)">مثال: نسبة التكلفة إلى المبيعات</button>
 </div>
 <div id="intentOut" style="margin-top:12px"></div>
-<details class="advanced" id="aiAdvanced"><summary>الخيار المتقدم: الاتصال بالذكاء الاصطناعي (اختياري فقط)</summary>
-<div style="margin-top:12px">
-<p class="hint">هذا هو الخيار المتقدم الوحيد الظاهر، وهو اختياري تماماً ولا يعمل إلا بفتحك له وموافقتك. لم تفهم الأداة طلبك محلياً؟ يمكنك سؤال الذكاء الاصطناعي بخصوصية عالية جداً: يُرسل <b>سؤالك وأسماء الأعمدة وأنواعها فقط</b> — لا صفوف بياناتك ولا قيمها ولا عددها. قبل كل إرسال سترى معاينة حرفية لما سيُرسل، ولن يُرسل شيء إلا بموافقتك الصريحة في كل مرة.</p>
-<button class="alt" onclick="askAiPreview()">اسأل الذكاء الاصطناعي (بموافقتي ومعاينة أولاً)</button>
 <div id="aiOut" style="margin-top:12px"></div>
-</div>
-</details>
+<p class="hint">بالضغط على «نفّذ» يُرسل سؤالك وأسماء أعمدتك فقط — دون صفوف بياناتك أو قيمها.</p>
 <details hidden aria-hidden="true" style="margin-top:14px"><summary>للمتقدمين فقط: إضافة مقياس يدوياً</summary>
 <div class="grid" style="margin-top:10px">
 <div><label>اسم المقياس</label><input id="mName" placeholder="مثال: هامش الربح"></div>
@@ -521,7 +516,11 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
 </section>
 </section>
 
-<section class="stage" id="details">
+<section class="stage" id="recs">
+<div class="stage-head"><div class="stage-num">٤</div><div><h2>التوصيات</h2><p>ماذا تفعل بعد أن رأيت لوحتك.</p></div></div>
+<section class="card"><div id="recOut"><p class="hint">اربط بياناتك، وستظهر توصياتك هنا تلقائياً.</p></div></section>
+</section>
+<section class="stage" id="details" hidden>
 <div class="stage-head"><div class="stage-num">…</div><div><h2>باقي الخطوات والتفاصيل</h2><p>عند الحاجة فقط: التنظيف والمعاينة، ربط الجداول والتحليل، حسابك، والاشتراك.</p></div></div>
 <section class="card">
 <h3 class="subhead">التنظيف التلقائي</h3>
@@ -581,12 +580,11 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
 </div>
 <div id="statsOut" style="margin-top:14px"></div>
 <div class="ana" id="analysisOut" style="margin-top:14px"></div>
-<div id="recOut" style="margin-top:14px"></div>
 </section>
 
 </section>
 </section>
-<section class="stage" id="account">
+<section class="stage" id="account" hidden>
 <div class="stage-head"><div class="stage-num">👤</div><div><h2>حسابك ومشاريعك وفريقك</h2><p>سجّل دخولك لحفظ مشاريعك على جهازك والاحتفاظ بسرية بياناتك — مشفّرة برمزك، مع معرفة باقتك وحدودها ومقاعد فريقك. الخروج يقفل كل شيء فوراً.</p></div></div>
 <section class="card">
 <div id="acctOut">
@@ -746,6 +744,7 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
 </div>
 </section>
 </section>
+<p style="text-align:center;margin:26px 0 6px"><button class="alt" onclick="toggleSection('account')">حسابي ومشاريعي</button> <button class="alt" onclick="toggleSection('details')">التفاصيل</button></p>
 </main>
 <footer>ORMITA Analytics Solutions — ORMITA BI Studio: نظّف بياناتك، اربط جداولك، واحصل على Dashboard وتوصيات داخل متصفحك دون رفع بياناتك، مع تصدير Excel وHTML وPDF وصور وكود DAX جاهز للاستخدام في Power BI. التوصيات مبنية على أرقامك، والقرار الأخير لك.</footer>
 
@@ -1446,7 +1445,7 @@ function makeAiPayload(question,columns){
 /* تحقق دفاعي في المتصفح من رد النموذج قبل عرضه: قائمة بيضاء وحذف أي حقول زائدة */
 function validateAiIntent(intent,columns){
   const types=["sum","avg","count","distinct","ratio","margin","diff","max","min","median"];
-  if(!intent||typeof intent!=="object")return{ok:false,error:"رد غير مفهوم من الذكاء الاصطناعي."};
+  if(!intent||typeof intent!=="object")return{ok:false,error:"لم نفهم طلبك. أعد صياغته بذكر اسم العمود كما هو."};
   const names=new Map(columns.map(c=>[c.name,c.type]));
   const m=intent.measure;
   if(!m||!types.includes(m.type))return{ok:false,error:"نوع مقياس غير مسموح في الرد."};
@@ -1480,10 +1479,10 @@ function intentValueShown(p){
 function applyIntent(){
   const text=$("intentText").value.trim(),out=$("intentOut");
   const t=enrichedTable();
-  if(!t.headers.length){out.innerHTML='<p class="err">أضف بياناتك أولاً في المرحلة الأولى، ثم اكتب طلبك.</p>';return}
+  if(!t.headers.length){out.innerHTML='<p class="err">اربط بياناتك أولاً، ثم اكتب ما تريد.</p>';return}
   if(!text){out.innerHTML='<p class="err">اكتب ماذا تريد أن تعرف، مثال: هامش الربح حسب المدينة.</p>';return}
   const p=parseIntent(text,t);
-  if(!p){out.innerHTML='<p class="err">لم أتعرف على عمود رقمي في طلبك. جرّب ذكر اسم العمود كما هو، مثال: إجمالي المبيعات حسب المدينة.</p><button class="alt" onclick="openAiAdvanced()">افتح الخيار المتقدم: الاتصال بالذكاء الاصطناعي</button>';return}
+  if(!p){out.innerHTML='<p class="err">لم أتعرف على عمود رقمي في طلبك. جرّب ذكر اسم العمود كما هو، مثال: إجمالي المبيعات حسب المدينة.</p>';return}
   pendingIntent=p;renderIntentConfirmation(t);
 }
 function renderIntentConfirmation(t){
@@ -1493,7 +1492,7 @@ function renderIntentConfirmation(t){
   const opts=(arr,sel)=>arr.map(h=>'<option'+(h===sel?" selected":"")+'>'+esc(h)+'</option>').join("");
   const need2=["ratio","margin","diff"].includes(m.type);
   const confLabel=p.confidence>=85?"عالية":p.confidence>=65?"متوسطة":"منخفضة — راجع بعناية";
-  out.innerHTML='<div class="rec"><b>قبل التطبيق، تأكد أن هذا ما تقصده:</b>'+(p.source==="ai"?'<br>هذا فهم الذكاء الاصطناعي لسؤالك — راجعه كأي اقتراح، ولا يُطبق إلا بتأكيدك.':'')+'<br>'+
+  out.innerHTML='<div class="rec"><b>قبل التطبيق، تأكد أن هذا ما تقصده:</b>'+'<br>'+
     '• المقياس: <b>'+esc(m.name)+'</b><br>• المعادلة: '+esc(p.explain)+
     (p.dim?'<br>• مقسّماً حسب: <b>'+esc(p.dim)+'</b>':'')+
     '<br>• النتيجة من بياناتك الآن: <b>'+esc(intentValueShown(p))+'</b>'+
@@ -1548,13 +1547,13 @@ function buildAiPayload(){
 function invalidateAiPreview(){
   if(pendingAiPayload&&pendingAiPayload.question!==$("intentText").value.trim()){
     pendingAiPayload=null;
-    $("aiOut").innerHTML='<p class="hint">عدّلت سؤالك، فأُلغيت المعاينة السابقة. اضغط زر الذكاء الاصطناعي لمعاينة جديدة قبل أي إرسال.</p>';
+    
   }
 }
 function openAiAdvanced(){const d=$("aiAdvanced");if(d){d.open=true;d.scrollIntoView({behavior:"smooth"})}}
 function askAiPreview(){
   const out=$("aiOut"),t=enrichedTable();
-  if(!t.headers.length){out.innerHTML='<p class="err">أضف بياناتك أولاً في المرحلة الأولى، ثم اكتب طلبك.</p>';return}
+  if(!t.headers.length){out.innerHTML='<p class="err">اربط بياناتك أولاً، ثم اكتب ما تريد.</p>';return}
   if(!$("intentText").value.trim()){out.innerHTML='<p class="err">اكتب سؤالك أولاً في خانة الطلب أعلاه.</p>';$("intentText").focus();return}
   pendingAiPayload=buildAiPayload();
   out.innerHTML='<div class="rec"><b>معاينة حرفية: هذا فقط ما سيُرسل</b>'+
@@ -1569,16 +1568,15 @@ function cancelAiSend(){
   $("aiOut").innerHTML='<p class="hint">أُلغي الإرسال، ولم يغادر شيء جهازك.</p>';
 }
 async function sendAiIntent(){
-  const out=$("aiOut");
-  if(aiSending||!pendingAiPayload)return;
-  if(!$("aiConsent")||!$("aiConsent").checked){out.innerHTML='<p class="err">يلزم تأشير الموافقة قبل الإرسال.</p>';return}
-  if(pendingAiPayload.question!==$("intentText").value.trim()){
-    pendingAiPayload=null;
-    out.innerHTML='<p class="err">تغيّر سؤالك بعد المعاينة، فلم يُرسل شيء. عاين من جديد ووافق.</p>';return}
-  const payload=pendingAiPayload;
-  pendingAiPayload=null; /* الموافقة لمرة واحدة وتُستهلك الآن */
+  const out=$("aiOut"),t0=enrichedTable();
+  if(aiSending)return;
+  if(!t0.headers.length){out.innerHTML='<p class="err">اربط بياناتك أولاً، ثم اكتب ما تريد.</p>';return}
+  if(!$("intentText").value.trim()){out.innerHTML='<p class="err">اكتب ما تريد أولاً.</p>';$("intentText").focus();return}
+  if(typeof acct!=="undefined"&&acct&&acctVault&&(acctVault.aiUsed||0)>=planLimits().ai){
+    out.innerHTML='<p class="err">وصلت إلى حد أسئلة باقتك هذا الشهر. رقِّ باقتك من قسم الاشتراك بالأسفل.</p>';return}
+  const payload=buildAiPayload();
   aiSending=true;
-  out.innerHTML='<p class="hint">جارٍ إرسال المعاينة التي وافقت عليها فقط…</p>';
+  out.innerHTML='<p class="hint">جارٍ فهم طلبك…</p>';
   try{
     const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),35000);
     let res;
@@ -1589,8 +1587,8 @@ async function sendAiIntent(){
     }finally{clearTimeout(timer)}
     let data=null;try{data=await res.json()}catch(e){}
     if(!res.ok){
-      const msg=res.status===503?"الذكاء الاصطناعي غير متاح مؤقتاً. طلبك لم يُرسل لأي نموذج، والقواعد المحلية تعمل كما هي.":
-        res.status===429?"طلبات كثيرة في وقت قصير؛ انتظر دقيقة ثم عاين ووافق من جديد.":
+      const msg=res.status===503?"تعذر تنفيذ طلبك مؤقتاً. حاول بعد قليل.":
+        res.status===429?"طلبات كثيرة في وقت قصير؛ انتظر دقيقة ثم حاول من جديد.":
         (data&&data.error)||"تعذر الإرسال الآن؛ لم يُطبق شيء.";
       out.innerHTML='<p class="err">'+esc(msg)+'</p>';return;
     }
@@ -1600,11 +1598,12 @@ async function sendAiIntent(){
     pendingIntent={measure:it.measure,dim:it.dim,agg:it.agg,
       explain:it.explain||it.measure.name,confidence:it.confidence,
       check:validateMeasure(t,it.measure),chart:null,top:null,source:"ai"};
-    out.innerHTML='<p class="hint">وصل فهم الذكاء الاصطناعي. راجعه في بطاقة التأكيد أدناه — لم يُطبق شيء بعد.</p>';
+    if(typeof acct!=="undefined"&&acct&&acctVault){acctVault.aiUsed=(acctVault.aiUsed||0)+1;acctPersist();acctRender()}
+    out.innerHTML="";
     renderIntentConfirmation(t);
     $("intentOut").scrollIntoView({behavior:"smooth",block:"center"});
   }catch(e){
-    out.innerHTML='<p class="err">تعذر إرسال سؤالك الآن، فلم يصل لأي نموذج. جرّب القواعد المحلية أو حاول لاحقاً بمعاينة وموافقة جديدتين.</p>';
+    out.innerHTML='<p class="err">تعذر تنفيذ طلبك الآن. حاول بعد قليل.</p>';
   }finally{aiSending=false}
 }
 function refreshAnalysisCols(){
@@ -2187,7 +2186,10 @@ function acctLogout(){
 function planLimits(){return PLANS[acctVault.plan]||PLANS.trial;}
 function currentRows(){try{return sources.reduce((a,s)=>a+(s.clean?s.clean.rows.length:0),0)}catch(e){return 0}}
 function currentSources(){try{return sources.length}catch(e){return 0}}
-function acctRender(){
+function toggleSection(id){const el=document.getElementById(id);el.hidden=!el.hidden;if(!el.hidden)el.scrollIntoView({behavior:"smooth"})}
+function applyView(){const paid=typeof acct!=="undefined"&&acct&&acctVault&&acctVault.plan!=="trial";
+  const sub=document.getElementById("subscribe");if(sub)sub.hidden=!!paid;}
+function acctRender(){applyView();
   if(!acct)return;
   const L=planLimits();
   document.getElementById("acctWho").textContent=acct.name+(acct.org?" — "+acct.org:"")+" ("+acct.email+")";
