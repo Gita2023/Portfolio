@@ -116,12 +116,18 @@ async function callClaude(body, env, fetchImpl) {
     body: JSON.stringify({
       model,
       max_tokens: 300, // سقف إخراج صريح: رد قصير منظم فقط
-      temperature: 0,
       system: PROMPT,
       messages: [{ role: "user", content: JSON.stringify(body) }],
     }),
   });
-  if (!res.ok) throw new Error("provider_error");
+  if (!res.ok) {
+    let ptype = "";
+    try { const e = await res.json(); ptype = (e && e.error && e.error.type) || ""; } catch { /* ignore */ }
+    const err = new Error("provider_error");
+    err.providerStatus = res.status;
+    err.providerType = String(ptype).slice(0, 60);
+    throw err;
+  }
   const data = await res.json();
   const text = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("");
   return parseModelJson(text);
@@ -163,8 +169,10 @@ export async function handleIntent(req, env = process.env, fetchImpl = fetch) {
   let intent;
   try {
     intent = await callClaude(body, env, fetchImpl);
-  } catch {
-    return reply(502, { error: "تعذر الوصول لنموذج الفهم؛ جرّب القواعد المحلية." });
+  } catch (e) {
+    return reply(502, { error: "تعذر الوصول لنموذج الفهم؛ جرّب القواعد المحلية.",
+      provider_status: (e && e.providerStatus) || 0,
+      provider_type: (e && e.providerType) || "" });
   }
   if (intent === null)
     return reply(503, { error: "الذكاء الاصطناعي غير مفعّل بعد على خادم ORMITA." });
