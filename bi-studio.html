@@ -454,11 +454,11 @@ details.advanced{margin-top:14px;border-top:1px solid var(--line);padding-top:10
 <div class="stage-head"><div class="stage-num">٢</div><div><h2>النمذجة والتحليل</h2><p>تربط الأداة الجداول وتبني المقاييس وتجري التحليلات الأربعة، وأنت تعتمد العلاقات وتعدّل الاختيارات.</p></div></div>
 <section class="card">
 <h3 class="subhead">النمذجة والربط بين الجداول</h3>
-<p class="hint">الأداة تقترح العلاقات تلقائياً من أسماء الأعمدة وتطابق القيم، وتحدد جدول الحقائق والأبعاد وبناء Star Schema. دورك: اعتماد كل علاقة أو إلغاؤها، أو إضافة علاقة يدوياً. العلاقات المعتمدة تدمج الأبعاد في جدول التحليل فوراً.</p>
+<p class="hint">الأداة تقترح العلاقات تلقائياً من أسماء الأعمدة وتطابق القيم، وتحدد جدول الحقائق والأبعاد وبناء Star Schema. دورك: اعتماد كل علاقة مقترحة أو إلغاؤها. العلاقات المعتمدة تدمج الأبعاد في جدول التحليل فوراً.</p>
 <div id="modelTables"></div>
 <h3>العلاقات المقترحة</h3>
 <div id="relations"></div>
-<details><summary>إضافة علاقة يدوياً</summary>
+<details hidden aria-hidden="true"><summary>إضافة علاقة يدوياً</summary>
 <div class="grid" style="margin-top:10px">
 <div><label>من جدول</label><select id="relFromT"></select></div>
 <div><label>عمود الربط</label><select id="relFromC"></select></div>
@@ -480,12 +480,14 @@ details.advanced{margin-top:14px;border-top:1px solid var(--line);padding-top:10
 <button class="alt" onclick="intentExample(this)">مثال: نسبة التكلفة إلى المبيعات</button>
 </div>
 <div id="intentOut" style="margin-top:12px"></div>
-<div style="margin-top:14px">
-<p class="hint">لم تفهم الأداة طلبك محلياً؟ يمكنك سؤال الذكاء الاصطناعي بخصوصية عالية جداً: يُرسل <b>سؤالك وأسماء الأعمدة وأنواعها فقط</b> — لا صفوف بياناتك ولا قيمها ولا عددها. قبل كل إرسال سترى معاينة حرفية لما سيُرسل، ولن يُرسل شيء إلا بموافقتك الصريحة في كل مرة.</p>
+<details class="advanced" id="aiAdvanced"><summary>الخيار المتقدم: الاتصال بالذكاء الاصطناعي (اختياري فقط)</summary>
+<div style="margin-top:12px">
+<p class="hint">هذا هو الخيار المتقدم الوحيد الظاهر، وهو اختياري تماماً ولا يعمل إلا بفتحك له وموافقتك. لم تفهم الأداة طلبك محلياً؟ يمكنك سؤال الذكاء الاصطناعي بخصوصية عالية جداً: يُرسل <b>سؤالك وأسماء الأعمدة وأنواعها فقط</b> — لا صفوف بياناتك ولا قيمها ولا عددها. قبل كل إرسال سترى معاينة حرفية لما سيُرسل، ولن يُرسل شيء إلا بموافقتك الصريحة في كل مرة.</p>
 <button class="alt" onclick="askAiPreview()">اسأل الذكاء الاصطناعي (بموافقتي ومعاينة أولاً)</button>
 <div id="aiOut" style="margin-top:12px"></div>
 </div>
-<details style="margin-top:14px"><summary>للمتقدمين فقط: إضافة مقياس يدوياً</summary>
+</details>
+<details hidden aria-hidden="true" style="margin-top:14px"><summary>للمتقدمين فقط: إضافة مقياس يدوياً</summary>
 <div class="grid" style="margin-top:10px">
 <div><label>اسم المقياس</label><input id="mName" placeholder="مثال: هامش الربح"></div>
 <div><label>النوع</label><select id="mType"><option value="sum">SUM مجموع</option><option value="avg">AVERAGE متوسط</option><option value="count">COUNTROWS عدد الصفوف</option><option value="distinct">DISTINCTCOUNT قيم مميزة</option><option value="ratio">DIVIDE نسبة عمود/عمود</option><option value="margin">هامش (أ-ب)/أ</option></select></div>
@@ -1160,7 +1162,7 @@ function refreshModel(){
     return '<div class="rel"><input type="checkbox" '+(r.accepted?"checked":"")+' onchange="toggleRelation('+i+',this.checked)">'+
     "<span><b>"+esc(f.name)+"."+esc(f.clean.headers[r.fromC])+"</b> ← <b>"+esc(d.name)+"."+esc(d.clean.headers[r.toC])+"</b>"+
     " · تطابق "+Math.round(r.match*100)+"% · "+r.card+(r.manual?" · يدوية":" · مقترحة تلقائياً")+"</span></div>"}).join("")
-    :'<p class="hint">لا علاقات مقترحة بعد: أضف جدول بُعد فيه عمود مفتاح مشترك، أو أضف علاقة يدوياً.</p>';
+    :'<p class="hint">لا علاقات مقترحة بعد: أضف جدول بُعد فيه عمود مفتاح مشترك.</p>';
   const fact=sources[fi];
   let schema="Fact: "+fact.name+" ("+fact.clean.headers.join(", ")+")";
   relations.filter(r=>r.accepted).forEach(r=>{
@@ -1389,7 +1391,7 @@ function applyIntent(){
   if(!t.headers.length){out.innerHTML='<p class="err">أضف بياناتك أولاً في المرحلة الأولى، ثم اكتب طلبك.</p>';return}
   if(!text){out.innerHTML='<p class="err">اكتب ماذا تريد أن تعرف، مثال: هامش الربح حسب المدينة.</p>';return}
   const p=parseIntent(text,t);
-  if(!p){out.innerHTML='<p class="err">لم أتعرف على عمود رقمي في طلبك. جرّب ذكر اسم العمود كما هو، مثال: إجمالي المبيعات حسب المدينة.</p><button class="alt" onclick="askAiPreview()">أو اسأل الذكاء الاصطناعي (معاينة وموافقة أولاً)</button>';return}
+  if(!p){out.innerHTML='<p class="err">لم أتعرف على عمود رقمي في طلبك. جرّب ذكر اسم العمود كما هو، مثال: إجمالي المبيعات حسب المدينة.</p><button class="alt" onclick="openAiAdvanced()">افتح الخيار المتقدم: الاتصال بالذكاء الاصطناعي</button>';return}
   pendingIntent=p;renderIntentConfirmation(t);
 }
 function renderIntentConfirmation(t){
@@ -1457,6 +1459,7 @@ function invalidateAiPreview(){
     $("aiOut").innerHTML='<p class="hint">عدّلت سؤالك، فأُلغيت المعاينة السابقة. اضغط زر الذكاء الاصطناعي لمعاينة جديدة قبل أي إرسال.</p>';
   }
 }
+function openAiAdvanced(){const d=$("aiAdvanced");if(d){d.open=true;d.scrollIntoView({behavior:"smooth"})}}
 function askAiPreview(){
   const out=$("aiOut"),t=enrichedTable();
   if(!t.headers.length){out.innerHTML='<p class="err">أضف بياناتك أولاً في المرحلة الأولى، ثم اكتب طلبك.</p>';return}
