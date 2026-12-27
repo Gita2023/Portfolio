@@ -213,7 +213,7 @@ details.advanced{margin-top:14px;border-top:1px solid var(--line);padding-top:10
 .trust-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .trust-row span{flex:1;min-width:210px;background:#f2f8f9;border:1px solid var(--line);border-radius:14px;padding:12px 15px;line-height:1.8;font-size:14px}
 
-/* Gumroad checkout + license activation */
+/* PayPal checkout + legacy license migration */
 .plan .usd{color:var(--mut);font-size:13px;margin:-10px 0 14px;font-weight:700}
 .plan.featured .usd{color:rgba(255,255,255,.85)}
 .plan a.cta{position:relative;overflow:hidden}
@@ -660,7 +660,7 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
 <div id="licStatus"></div>
 <button class="acct-btn" onclick="document.getElementById('activate').scrollIntoView({behavior:'smooth'})">🔑 تفعيل باقة بمفتاح</button>
 <button class="acct-btn ghost" onclick="reverifyLicense(true)">التحقق من اشتراكي</button>
-<p class="hint">الباقة تُفتح بمفتاح التفعيل الذي يصلك من Gumroad بعد الدفع، وتُحفظ في حسابك المشفّر على هذا الجهاز. عند كل دخول تتحقق الأداة من الاشتراك: إن انتهى أو أُلغي وانقضت فترته، تعود الأداة لوضع التجربة وتبقى بياناتك قابلة للتصدير.</p></div>
+<p class="hint">الدفع الجديد عبر PayPal فقط. تواصل معنا لتأكيد اشتراكك وتفعيله؛ الحساب المحلي لا يتزامن مع PayPal تلقائياً بعد. تبقى بياناتك قابلة للتصدير، والمفاتيح القديمة مخصصة للعملاء السابقين فقط.</p></div>
 <div class="acct-box"><h3>فريقي والمقاعد</h3>
 <p class="hint" id="seatLine"></p>
 <label>بريد عضو الفريق</label><input id="seatEmail" type="email" dir="ltr" placeholder="teammate@company.com">
@@ -686,7 +686,7 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
 </section>
 </section>
 <section class="stage" id="subscribe">
-<div class="stage-head"><div class="stage-num">★</div><div><h2>الاشتراك في ORMITA BI Studio</h2><p>🔒 اشترك وبياناتك تبقى سرية على جهازك — الدفع وحده يمر عبر Gumroad، وبياناتك التحليلية لا تُرفع إلينا. جرّب أولاً، ثم اختر باقتك واضغط زرها، ويصلك مفتاح التفعيل بالبريد فوراً.</p></div></div>
+<div class="stage-head"><div class="stage-num">★</div><div><h2>الاشتراك في ORMITA BI Studio</h2><p>🔒 اختر باقتك واطلب فاتورة PayPal بالدولار. بياناتك التحليلية تبقى على جهازك. الدفع الإلكتروني المباشر والتفعيل التلقائي قيد التجهيز؛ لا تُطلب منك بيانات البطاقة هنا.</p></div></div>
 <section class="card">
 <div class="pricing-hero">
   <h3>ابدأ مجاناً 14 يوماً — دون بطاقة</h3>
@@ -697,50 +697,50 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
   <button type="button" class="on" onclick="setBilling('m',this)">شهري</button>
   <button type="button" onclick="setBilling('y',this)">سنوي <span class="save">وفّر شهرين</span></button>
 </div></div>
-<p class="checkout-note" id="checkoutNote">إن لم يفتح زر باقتك صفحة الدفع، راسلنا وسنرسل لك رابط الاشتراك الرسمي. لا تدفع لأي رابط لم يصلك منا.</p>
+<p class="checkout-note" id="checkoutNote">الدفع الجديد عبر PayPal حصراً. يمكنك طلب فاتورة رسمية؛ لا توجد مدفوعات مباشرة قبل إكمال الربط.</p>
 <div class="plans">
   <div class="plan "><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2M14 4c3-2 7-2 7-2s0 4-2 7l-8 8H5v-6z"/><circle cx="15" cy="9" r="2"/></svg></span><h3>الأساسية</h3><p class="who">لمنشأة صغيرة أو محلل واحد يبدأ رحلة البيانات.</p>
-  <div class="price"><span class="price-num" data-m="49" data-y="490">49</span> <small>ريالاً <span class="price-per">/ شهراً</span></small></div>
-  <p class="annual annual-note">أو 490 ريالاً سنوياً — شهران مجاناً</p>
-  <p class="usd">يُدفع عبر Gumroad بما يقارب <span dir="ltr">$13</span> شهرياً أو <span dir="ltr">$130</span> سنوياً</p>
+  <div class="price"><span class="price-num" data-m="13" data-y="130">13</span> <small>USD <span class="price-per">/ شهراً</span></small></div>
+  <p class="annual annual-note">أو 130 دولاراً سنوياً — شهران مجاناً</p>
+  <p class="usd">سعر PayPal بالدولار: <span dir="ltr">$13</span> شهرياً أو <span dir="ltr">$130</span> سنوياً</p>
   <ul><li>مستخدم واحد</li><li>5 مصادر و50,000 صف</li><li>5 مشاريع محفوظة</li><li>100 سؤال ذكي شهرياً</li><li>كل صيغ التصدير دون علامة</li><li>تنبيهات داخل اللوحة</li></ul>
-  <a class="cta gumroad-buy" data-plan="basic" data-fallback="mailto:2861988ed@gmail.com?subject=%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ORMITA%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20%2849%20%D8%B1%D9%8A%D8%A7%D9%84%D8%A7%D9%8B%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%29.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%3A%0A%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84%D8%A9%3A%20PayPal%20/%20%D8%A3%D8%AE%D8%B1%D9%89%0A" href="mailto:2861988ed@gmail.com?subject=%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ORMITA%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20%2849%20%D8%B1%D9%8A%D8%A7%D9%84%D8%A7%D9%8B%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%29.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%3A%0A%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84%D8%A9%3A%20PayPal%20/%20%D8%A3%D8%AE%D8%B1%D9%89%0A" target="_blank" rel="noopener"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">اشترك الآن</span></a>
-  <p class="cta-note">دفع آمن عبر Gumroad · يصلك مفتاح التفعيل بالبريد فوراً</p></div>
+  <a class="cta paypal-buy" data-plan="basic" href="payments.html?service=bi-basic&cycle=m"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">متابعة عبر PayPal</span></a>
+  <p class="cta-note">PayPal فقط · اطلب فاتورة وتأكيد التفعيل</p></div>
   <div class="plan featured"><span class="tag">★ الأكثر اختياراً</span><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.5 10h-15z"/></svg></span><h3>الاحترافية</h3><p class="who">لفريق صغير يحتاج لوحات ومشاريع أكثر دون تعقيد.</p>
-  <div class="price"><span class="price-num" data-m="99" data-y="990">99</span> <small>ريالاً <span class="price-per">/ شهراً</span></small></div>
-  <p class="annual annual-note">أو 990 ريالاً سنوياً — شهران مجاناً</p>
-  <p class="usd">يُدفع عبر Gumroad بما يقارب <span dir="ltr">$26</span> شهرياً أو <span dir="ltr">$260</span> سنوياً</p>
+  <div class="price"><span class="price-num" data-m="26" data-y="260">26</span> <small>USD <span class="price-per">/ شهراً</span></small></div>
+  <p class="annual annual-note">أو 260 دولاراً سنوياً — شهران مجاناً</p>
+  <p class="usd">سعر PayPal بالدولار: <span dir="ltr">$26</span> شهرياً أو <span dir="ltr">$260</span> سنوياً</p>
   <ul><li>3 مستخدمين</li><li>مصادر متعددة و250,000 صف</li><li>مشاريع غير محدودة في حسابك</li><li>500 سؤال ذكي شهرياً</li><li>كل صيغ التصدير دون علامة</li><li>تنبيهات ذكية داخل اللوحة</li></ul>
-  <a class="cta gumroad-buy" data-plan="pro" data-fallback="mailto:2861988ed@gmail.com?subject=%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ORMITA%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%20%2899%20%D8%B1%D9%8A%D8%A7%D9%84%D8%A7%D9%8B%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%29.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%3A%0A%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84%D8%A9%3A%20PayPal%20/%20%D8%A3%D8%AE%D8%B1%D9%89%0A" href="mailto:2861988ed@gmail.com?subject=%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ORMITA%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%20%2899%20%D8%B1%D9%8A%D8%A7%D9%84%D8%A7%D9%8B%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%29.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%3A%0A%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84%D8%A9%3A%20PayPal%20/%20%D8%A3%D8%AE%D8%B1%D9%89%0A" target="_blank" rel="noopener"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">اشترك الآن</span></a>
-  <p class="cta-note">دفع آمن عبر Gumroad · يصلك مفتاح التفعيل بالبريد فوراً</p></div>
+  <a class="cta paypal-buy" data-plan="pro" href="payments.html?service=bi-pro&cycle=m"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">متابعة عبر PayPal</span></a>
+  <p class="cta-note">PayPal فقط · اطلب فاتورة وتأكيد التفعيل</p></div>
   <div class="plan "><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg></span><h3>الأعمال</h3><p class="who">لمنشأة تعتمد على اللوحة يومياً وتشاركها مع فريقها.</p>
-  <div class="price"><span class="price-num" data-m="249" data-y="2,490">249</span> <small>ريالاً <span class="price-per">/ شهراً</span></small></div>
-  <p class="annual annual-note">أو 2,490 ريالاً سنوياً — شهران مجاناً</p>
-  <p class="usd">يُدفع عبر Gumroad بما يقارب <span dir="ltr">$66</span> شهرياً أو <span dir="ltr">$660</span> سنوياً</p>
+  <div class="price"><span class="price-num" data-m="66" data-y="660">66</span> <small>USD <span class="price-per">/ شهراً</span></small></div>
+  <p class="annual annual-note">أو 660 دولاراً سنوياً — شهران مجاناً</p>
+  <p class="usd">سعر PayPal بالدولار: <span dir="ltr">$66</span> شهرياً أو <span dir="ltr">$660</span> سنوياً</p>
   <ul><li>10 مستخدمين</li><li>مصادر متعددة ومليون صف</li><li>مشاريع غير محدودة في حسابك</li><li>2,000 سؤال ذكي شهرياً</li><li>كل صيغ التصدير دون علامة</li><li>تنبيهات ذكية داخل اللوحة</li></ul>
-  <a class="cta gumroad-buy" data-plan="business" data-fallback="mailto:2861988ed@gmail.com?subject=%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ORMITA%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%28249%20%D8%B1%D9%8A%D8%A7%D9%84%D8%A7%D9%8B%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%29.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%3A%0A%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84%D8%A9%3A%20PayPal%20/%20%D8%A3%D8%AE%D8%B1%D9%89%0A" href="mailto:2861988ed@gmail.com?subject=%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20ORMITA%20BI%20Studio%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84&body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ORMITA%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%28249%20%D8%B1%D9%8A%D8%A7%D9%84%D8%A7%D9%8B%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%29.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3%D8%A9%3A%0A%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D8%A7%D9%84%D9%85%D9%81%D8%B6%D9%84%D8%A9%3A%20PayPal%20/%20%D8%A3%D8%AE%D8%B1%D9%89%0A" target="_blank" rel="noopener"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">اشترك الآن</span></a>
-  <p class="cta-note">دفع آمن عبر Gumroad · يصلك مفتاح التفعيل بالبريد فوراً</p></div>
+  <a class="cta paypal-buy" data-plan="business" href="payments.html?service=bi-business&cycle=m"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">متابعة عبر PayPal</span></a>
+  <p class="cta-note">PayPal فقط · اطلب فاتورة وتأكيد التفعيل</p></div>
 </div>
 <div class="activate" id="activate">
-  <h3>🔑 فعّل باقتك بمفتاح التفعيل</h3>
-  <p>بعد الدفع يصلك مفتاح التفعيل في بريدك من Gumroad. الصقه هنا مرة واحدة، وستتحقق الأداة منه وتفتح باقتك فوراً على حسابك.</p>
+  <h3>🔑 تفعيل المفاتيح القديمة فقط</h3>
+  <p>هذه المنطقة للعملاء أصحاب المفاتيح السابقة فقط. لا تُصدر مفاتيح جديدة عبر النظام القديم. لطلب اشتراك PayPal أو نقل اشتراك سابق تواصل مع ORMITA.</p>
   <div class="activate-grid">
     <div><label for="licPlan">باقتك</label><select id="licPlan">
-      <option value="basic">الأساسية — 49 ريالاً</option>
-      <option value="pro" selected>الاحترافية — 99 ريالاً</option>
-      <option value="business">الأعمال — 249 ريالاً</option></select></div>
+      <option value="basic">الأساسية</option>
+      <option value="pro" selected>الاحترافية</option>
+      <option value="business">الأعمال</option></select></div>
     <div><label for="licKey">مفتاح التفعيل</label><input id="licKey" dir="ltr" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"></div>
     <button type="button" class="activate-btn" id="licBtn" onclick="activateLicense()">فعّل باقتي ←</button>
   </div>
   <div class="activate-msg" id="licMsg" role="status"></div>
-  <p class="where">أين أجد المفتاح؟ في رسالة Gumroad بعد الدفع، وفي صفحة تحميل المنتج. لا تشارك مفتاحك مع أحد؛ هو اشتراك منشأتك. يجب تسجيل الدخول لحسابك أولاً حتى تُحفظ الباقة فيه.</p>
+  <p class="where">لا تشارك مفتاحك مع أحد؛ سجّل الدخول لحسابك المحلي أولاً. انتقال الاشتراكات السابقة يحتاج مراجعة الدعم دون دفع مزدوج.</p>
 </div>
 <div class="pay-wide">
   <div class="pay-side dark">
     <span class="pay-ic">🛡️</span>
     <h3>دفع آمن</h3>
-    <p>ادفع ببطاقتك أو PayPal عبر Gumroad، فلا تصل بيانات بطاقتك إلينا أبداً. إلغاء في أي وقت، ويبقى وصولك حتى نهاية الفترة المدفوعة.</p>
-    <div class="pay-chips"><span>Gumroad</span><span>PayPal</span><span>بطاقة بنكية</span></div>
+    <p>PayPal هو مزود الدفع الوحيد. لا ترسل بيانات البطاقة إلى ORMITA. طلب الفاتورة لا يعني إتمام عملية الدفع.</p>
+    <div class="pay-chips"><span>PayPal</span><span>USD</span></div>
   </div>
   <div class="pay-side">
     <span class="pay-ic">✉️</span>
@@ -2202,7 +2202,7 @@ function acctRender(){applyView();
   document.getElementById("acctWho").textContent=acct.name+(acct.org?" — "+acct.org:"")+" ("+acct.email+")";
   let line="الباقة: "+L.name;
   if(acctVault.license&&acctVault.plan!=="trial"){
-    line+=" · اشتراك Gumroad"+(acctVault.license.recurrence==="yearly"?" سنوي":acctVault.license.recurrence==="monthly"?" شهري":"");
+    line+=" · اشتراك سابق"+(acctVault.license.recurrence==="yearly"?" سنوي":acctVault.license.recurrence==="monthly"?" شهري":"");
     if(acctVault.license.endsAt)line+=" · فعال حتى "+new Date(acctVault.license.endsAt).toLocaleDateString("ar-EG");}
   if(acctVault.plan==="trial"){
     const left=Math.max(0,14-Math.floor((Date.now()-acctVault.trialStart)/86400000));
@@ -2220,8 +2220,8 @@ function acctRender(){applyView();
     ((src>L.sources||rows>L.rows)?"<p class='hint'>⚠️ بياناتك الحالية تتجاوز حد باقتك. لن تُحذف، لكن الحفظ والأسئلة الذكية يحتاجان ترقية الباقة.</p>":"");
   const ls=document.getElementById("licStatus");
   if(ls)ls.innerHTML=acctVault.license&&acctVault.plan!=="trial"
-    ?"<span class='plan-status'>✅ اشتراك "+esc(L.name)+" مفعّل بمفتاح Gumroad</span>"
-    :"<span class='plan-status'>أنت في التجربة المجانية — فعّل باقتك بمفتاح Gumroad</span>";
+    ?"<span class='plan-status'>✅ اشتراك "+esc(L.name)+" مفعّل بمفتاح سابق</span>"
+    :"<span class='plan-status'>أنت في التجربة المجانية — اطلب اشتراك PayPal</span>";
   document.getElementById("seatLine").textContent=
     "تستخدم "+acctVault.members.length+" من "+L.seats+" مقعداً في باقة "+L.name+".";
   const roleAr={owner:"مالك الحساب",admin:"مسؤول",member:"عضو",viewer:"مشاهد"};
@@ -2267,28 +2267,16 @@ async function acctAddSeat(){
 async function acctRemoveSeat(i){
   const m=acctVault.members[i];acctVault.members.splice(i,1);
   await acctPersist();acctRender();acctMsg("أُزيل مقعد "+m.email+" وتحرر مكانه.");}
-/* ===== اشتراك Gumroad ومفتاح التفعيل =====
-   بعد إنشاء المنتجات في Gumroad املأ url و productId لكل باقة هنا فقط.
-   url: رابط المنتج كما يظهر في Gumroad بعد نشره
-   productId: يظهر داخل كتلة License key في صفحة محتوى المنتج. */
-const GUMROAD={store:"https://mohamedsameer.gumroad.com",products:{
-basic:{url:"https://mohamedsameer.gumroad.com/l/ormita-bi-studio-basic",productId:"2n7f4IVG9teUipnOdk8CAg==",usdMonthly:13,usdYearly:130},
-pro:{url:"https://mohamedsameer.gumroad.com/l/ormita-bi-studio-pro",productId:"FwxUDerhn6y8973BTAqnVw==",usdMonthly:26,usdYearly:260},
-business:{url:"https://mohamedsameer.gumroad.com/l/ormita-bi-studio-business",productId:"Y3Uyup3pxOxz2h1WNHcL8w==",usdMonthly:66,usdYearly:660}}};
+/* Legacy entitlement verification only. No checkout links. */
+const GUMROAD={products:{basic:{productId:"2n7f4IVG9teUipnOdk8CAg=="},pro:{productId:"FwxUDerhn6y8973BTAqnVw=="},business:{productId:"Y3Uyup3pxOxz2h1WNHcL8w=="}}};
 let billingMode="m";
-function gumroadCheckoutUrl(plan,mode){
-  const u=(GUMROAD.products[plan]||{}).url;if(!u)return "";
-  const sep=u.includes("?")?"&":"?";
-  return u+sep+(mode==="y"?"yearly=true":"monthly=true")+"&wanted=true";}
 function refreshBuyButtons(){
-  let allReady=true;
-  document.querySelectorAll(".gumroad-buy").forEach(a=>{
-    const url=gumroadCheckoutUrl(a.dataset.plan,billingMode);
-    if(url){a.href=url;a.querySelector(".cta-label").textContent="اشترك الآن — دفع آمن";}
-    else{allReady=false;a.href=a.dataset.fallback;
-      a.querySelector(".cta-label").textContent="اطلب الاشتراك بالبريد";}});
+  document.querySelectorAll(".paypal-buy").forEach(a=>{
+    a.href="payments.html?service=bi-"+encodeURIComponent(a.dataset.plan)+"&cycle="+(billingMode==="y"?"y":"m");
+  });
   const note=document.getElementById("checkoutNote");
-  if(note)note.classList.toggle("show",!allReady);}
+  if(note)note.classList.add("show");
+}
 function gumroadLicenseStatus(purchase,nowMs){
   if(!purchase)return{state:"invalid",reason:"لا توجد عملية شراء لهذا المفتاح."};
   if(purchase.refunded||purchase.disputed||purchase.chargebacked)
@@ -2297,7 +2285,7 @@ function gumroadLicenseStatus(purchase,nowMs){
     .filter(Boolean).map(t=>Date.parse(t)).filter(t=>!isNaN(t));
   if(ends.length){
     const end=Math.min(...ends);
-    if(end<=nowMs)return{state:"ended",endsAt:end,reason:"انتهى هذا الاشتراك. جدّده من Gumroad ثم فعّل المفتاح نفسه من جديد."};
+    if(end<=nowMs)return{state:"ended",endsAt:end,reason:"انتهى هذا الاشتراك. اطلب اشتراك PayPal من ORMITA بدلاً من التجديد عبر النظام السابق."};
     return{state:"active",endsAt:end,reason:"اشتراكك فعال حتى نهاية الفترة المدفوعة."};}
   return{state:"active",endsAt:null,reason:"اشتراكك فعال ويتجدد تلقائياً."};}
 async function gumroadVerify(plan,key,increment){
@@ -2320,7 +2308,7 @@ async function activateLicense(){
   if(!/^[A-Z0-9]{4,}(-[A-Z0-9]{4,}){2,}$/.test(key))
     return licMsg("صيغة المفتاح غير صحيحة. انسخه كما وصلك من Gumroad تماماً.","err");
   if(!GUMROAD.products[plan].productId)
-    return licMsg("تفعيل المفاتيح يفتح فور نشر منتجات Gumroad. راسلنا من زر «راسلنا الآن» وسنفعّل باقتك.","err");
+    return licMsg("هذا المفتاح القديم غير مهيأ للتحقق. تواصل مع ORMITA.","err");
   btn.disabled=true;btn.textContent="جارٍ التحقق…";
   try{
     const r=await gumroadVerify(plan,key,true);
