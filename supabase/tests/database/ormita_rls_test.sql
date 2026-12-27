@@ -19,8 +19,8 @@ select is((select count(*) from public.ormita_projects),1::bigint,'A sees only o
 select lives_ok($$insert into public.ormita_profiles(display_name,locale) values ('A','ar')$$,'A creates own profile');
 select is((select count(*) from public.ormita_profiles),1::bigint,'A sees own profile');
 select lives_ok($$insert into public.ormita_projects(product,title) values ('bi-studio','A2')$$,'A creates own project');
-select is((with changed as (update public.ormita_projects set title='changed' where title='B' returning id) select count(*) from changed),0::bigint,'A cannot update B project');
-select is((with removed as (delete from public.ormita_projects where title='B' returning id) select count(*) from removed),0::bigint,'A cannot delete B project');
+with changed as (update public.ormita_projects set title='changed' where title='B' returning id) select is(count(*),0::bigint,'A cannot update B project') from changed;
+with removed as (delete from public.ormita_projects where title='B' returning id) select is(count(*),0::bigint,'A cannot delete B project') from removed;
 select throws_ok($$insert into public.ormita_projects(owner_id,product,title) values ('a0000000-0000-4000-8000-000000000002','analytics','forged')$$,'42501',null,'A cannot assign B ownership');
 select is((select count(*) from public.ormita_entitlements),1::bigint,'A sees only own entitlement');
 select throws_ok($$update public.ormita_entitlements set access_level='paid'$$,'42501',null,'A cannot self-upgrade');
