@@ -110,18 +110,39 @@ html[dir=rtl] .real-dash{transform:perspective(1000px) rotateY(3deg)}
 .rd-plan b{color:var(--teal);font-size:20px;display:block}.rd-plan span{font-size:12px;color:var(--mut)}
 .rd-foot{margin-top:14px;font-size:12px;color:#6b7c87}
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr}.real-dash{transform:none!important}.proof .wrap{grid-template-columns:repeat(2,1fr)}nav{display:none}.wrap{padding:0 16px}section{padding:48px 0}.hero{padding:55px 0}}
+
+/* mobile hamburger + side menu */
+.burger{display:none;background:transparent;border:1px solid #9cb0b9;border-radius:7px;width:44px;height:40px;padding:10px 11px;cursor:pointer;flex-direction:column;justify-content:space-between;align-items:stretch}
+.burger span{display:block;height:2.5px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.nav-overlay{display:none}
+@media(max-width:850px){
+ .burger{display:flex;margin-inline-start:auto;position:relative;z-index:60}
+ .nav{gap:12px}
+ nav{display:flex;position:fixed;top:0;inset-inline-end:0;height:100dvh;width:min(300px,84vw);background:#fff;flex-direction:column;align-items:stretch;gap:4px;margin:0;padding:86px 22px 24px;box-shadow:0 0 60px rgba(6,28,45,.35);z-index:55;transition:transform .3s ease;overflow-y:auto}
+ html[dir=rtl] nav{transform:translateX(-105%)}
+ html[dir=ltr] nav{transform:translateX(105%)}
+ nav.open{transform:none!important}
+ nav a{padding:13px 12px;border-radius:8px;font-size:17px;border-bottom:1px solid var(--line)}
+ nav a:hover{background:#e7f3ef}
+ .nav-overlay{display:block;position:fixed;inset:0;background:rgba(6,28,45,.5);z-index:8;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+ .nav-overlay.show{opacity:1;visibility:visible}
+}
+@media (prefers-reduced-motion:reduce){nav,.burger span,.nav-overlay{transition:none}}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="brand" href="#">ORMITA<small>ANALYTICS SOLUTIONS</small></a>
-<nav>
+<nav id="siteNav">
 <a href="#free" data-ar="جرّب مجاناً" data-en="Free tools">جرّب مجاناً</a>
 <a href="bi-studio.html">BI Studio</a>
 <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
 <a href="#work" data-ar="أعمالنا" data-en="Work">أعمالنا</a>
 <a href="https://ormita.netlify.app/engineering.html" data-ar="الهندسة" data-en="Engineering">الهندسة</a>
 <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
-</nav><button class="lang" id="langBtn">English</button>
-</div></header>
+</nav><button class="burger" id="burgerBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button><button class="lang" id="langBtn">English</button>
+</div></header><div class="nav-overlay" id="navOverlay"></div>
 
 <div class="hero"><div class="wrap hero-grid"><div>
 <div class="eyebrow" data-ar="تحليل بيانات • لوحات Power BI • أدوات مجانية" data-en="Data analysis • Power BI dashboards • Free tools">تحليل بيانات • لوحات Power BI • أدوات مجانية</div>
@@ -310,6 +331,25 @@ try{const s=localStorage.getItem('ormita-lang');if(s&&s!=='ar')setLang(s)}catch(
  function countUp(el){var num=parseFloat(el.dataset.count);if(!num||reduce)return;var t0=performance.now(),dur=1400;(function f(t){var k=Math.min((t-t0)/dur,1),e=1-Math.pow(1-k,4);el.textContent=Math.round(num*e);if(k<1)requestAnimationFrame(f);else el.textContent=num})(t0)}
  var cs=document.querySelectorAll('[data-count]');
  if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);io2.unobserve(e.target)}})},{threshold:.5});cs.forEach(function(c){io2.observe(c)})}
+})();
+</script>
+
+<script>
+(function(){
+ var burger=document.getElementById('burgerBtn'),nav=document.getElementById('siteNav'),ov=document.getElementById('navOverlay');
+ if(!burger||!nav||!ov)return;
+ function label(){var ar=document.documentElement.lang==='ar';var open=nav.classList.contains('open');
+  burger.setAttribute('aria-label',open?(ar?'إغلاق القائمة':'Close menu'):(ar?'فتح القائمة':'Open menu'))}
+ function setOpen(open){nav.classList.toggle('open',open);ov.classList.toggle('show',open);
+  burger.setAttribute('aria-expanded',open?'true':'false');
+  document.body.style.overflow=open?'hidden':'';label()}
+ burger.addEventListener('click',function(){setOpen(!nav.classList.contains('open'))});
+ ov.addEventListener('click',function(){setOpen(false)});
+ nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false)})});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);burger.focus()}});
+ addEventListener('resize',function(){if(innerWidth>850&&nav.classList.contains('open'))setOpen(false)});
+ var lb=document.getElementById('langBtn');if(lb)lb.addEventListener('click',label);
+ label();
 })();
 </script>
 </body></html>
