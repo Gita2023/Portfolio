@@ -72,6 +72,44 @@ footer{background:#030914;color:#8fa6bf;padding:34px 0;font-size:14px}footer .wr
 .featured .plan-chip.hot{border-color:#ffb020;background:rgba(255,176,32,.10)}
 .featured .try{color:#ffd166;font-size:17px}
 @media(max-width:760px){.card.featured{grid-column:span 1}}
+
+/* ORMITA 2.0 design language merged onto current content */
+:root{--ink:#12263a;--mut:#627387;--bg:#f3f7f7;--teal:#007e78;--teal2:#71dfc8;--navy:#102b3e;--line:#dce5e9}
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65}
+.wrap{max-width:1260px;padding:0 32px}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.brand{letter-spacing:3px}.brand small{color:var(--teal);letter-spacing:1.6px}
+nav a{opacity:1;font-weight:600}nav a:hover{color:var(--teal)}
+.lang{border-color:#9cb0b9;color:var(--ink);border-radius:7px}
+.hero{background:radial-gradient(ellipse at 81% 30%,#1c5360,transparent 58%),var(--navy);padding:90px 0 76px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:58px;align-items:center}
+h1{font-size:clamp(36px,4.2vw,56px);line-height:1.25}.proof div.reveal{opacity:1;transform:none}
+.btn{border-radius:7px;background:var(--teal);color:#fff;padding:12px 20px}
+.btn.ghost{border-color:#577681}
+.proof{margin-top:0;background:#fff;border-bottom:1px solid var(--line);padding:25px 0}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.proof div{border:0;border-inline-start:1px solid var(--line);border-radius:0;background:none;padding:0 0 0 22px;padding-inline-start:22px}
+.proof div:first-child{border:0;padding-inline-start:0}
+.proof b{color:var(--teal);font-size:26px}.proof span{color:var(--mut)}
+section{padding:76px 0}.kicker{letter-spacing:1.8px;font-size:13px;text-transform:uppercase}
+h2{font-size:clamp(28px,3.3vw,43px)}
+.card{border-radius:10px}.card:hover{border-color:#82bcb4;box-shadow:none;transform:none}
+.tag{border-radius:4px;background:#e7f3ef;color:#12685a}
+.step{border-top:0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.eng,.note,.checks li{border-radius:10px}
+.final{background:var(--navy)}footer{background:#0a2333}
+.real-dash{background:#f7fafb;color:var(--ink);border-radius:12px;padding:18px;box-shadow:0 28px 75px rgba(6,28,45,.5);border:1px solid #bacbd2;transform:perspective(1000px) rotateY(-3deg)}
+html[dir=rtl] .real-dash{transform:perspective(1000px) rotateY(3deg)}
+.rd-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfe7eb;padding-bottom:15px;margin-bottom:14px}
+.rd-label{background:#e7f3ef;color:#12685a;border-radius:4px;padding:3px 8px;font-size:12px;font-weight:700}
+.rd-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rd-metric{background:#fff;border:1px solid #e3ebed;border-radius:6px;padding:11px}
+.rd-metric small{color:var(--mut);display:block;font-size:12px}.rd-metric strong{font-size:22px;display:block}
+.rd-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.rd-plan{background:#fff;border:1px solid #e3ebed;border-radius:6px;padding:11px;text-align:center}
+.rd-plan b{color:var(--teal);font-size:20px;display:block}.rd-plan span{font-size:12px;color:var(--mut)}
+.rd-foot{margin-top:14px;font-size:12px;color:#6b7c87}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr}.real-dash{transform:none!important}.proof .wrap{grid-template-columns:repeat(2,1fr)}nav{display:none}.wrap{padding:0 16px}section{padding:48px 0}.hero{padding:55px 0}}
 </style></head><body>
 <header><div class="wrap nav">
 <a class="brand" href="#">ORMITA<small>ANALYTICS SOLUTIONS</small></a>
@@ -85,7 +123,7 @@ footer{background:#030914;color:#8fa6bf;padding:34px 0;font-size:14px}footer .wr
 </nav><button class="lang" id="langBtn">English</button>
 </div></header>
 
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="wrap hero-grid"><div>
 <div class="eyebrow" data-ar="تحليل بيانات • لوحات Power BI • أدوات مجانية" data-en="Data analysis • Power BI dashboards • Free tools">تحليل بيانات • لوحات Power BI • أدوات مجانية</div>
 <h1 data-ar-html="بياناتك تتكلم. <em>نحن نجعلها واضحة.</em>" data-en-html="Your data is talking. <em>We make it clear.</em>">بياناتك تتكلم. <em>نحن نجعلها واضحة.</em></h1>
 <p class="lead" data-ar="ابدأ بأداة مجانية تحل مشكلة حقيقية في دقائق، أو اطلب لوحة Power BI تجمع أداء عملك في صفحة واحدة يفهمها مديرك من أول نظرة." data-en="Start with a free tool that solves a real problem in minutes, or order a Power BI dashboard that puts your performance on one page your manager reads at a glance.">ابدأ بأداة مجانية تحل مشكلة حقيقية في دقائق، أو اطلب لوحة Power BI تجمع أداء عملك في صفحة واحدة يفهمها مديرك من أول نظرة.</p>
@@ -93,11 +131,25 @@ footer{background:#030914;color:#8fa6bf;padding:34px 0;font-size:14px}footer .wr
 <a class="btn" href="#free" data-ar="جرّب أداة مجانية الآن" data-en="Try a free tool now">جرّب أداة مجانية الآن</a>
 <a class="btn ghost" href="#contact" data-ar="اطلب لوحة Power BI" data-en="Order a Power BI dashboard">اطلب لوحة Power BI</a>
 </div>
-<div class="proof">
+</div><div class="real-dash" aria-label="ORMITA">
+<div class="rd-head"><strong data-ar="ORMITA في أرقام حقيقية" data-en="ORMITA in real numbers">ORMITA في أرقام حقيقية</strong><span class="rd-label" data-ar="بيانات منشورة بمصادرها" data-en="Published, sourced data">بيانات منشورة بمصادرها</span></div>
+<div class="rd-metrics">
+<div class="rd-metric"><small data-ar="مشروع بيانات سعودية" data-en="Saudi data projects">مشروع بيانات سعودية</small><strong>16</strong></div>
+<div class="rd-metric"><small data-ar="أدوات مجانية في المتصفح" data-en="Free browser tools">أدوات مجانية في المتصفح</small><strong>5</strong></div>
+<div class="rd-metric"><small data-ar="تجربة BI Studio مجاناً" data-en="Free BI Studio trial">تجربة BI Studio مجاناً</small><strong data-ar="14 يوماً" data-en="14 days">14 يوماً</strong></div>
+</div>
+<div class="rd-plans">
+<div class="rd-plan"><b>49</b><span data-ar="ريالاً / شهر — الأساسية" data-en="SAR/mo — Basic">ريالاً / شهر — الأساسية</span></div>
+<div class="rd-plan"><b>99 ★</b><span data-ar="ريالاً / شهر — الاحترافية" data-en="SAR/mo — Pro">ريالاً / شهر — الاحترافية</span></div>
+<div class="rd-plan"><b>249</b><span data-ar="ريالاً / شهر — الأعمال" data-en="SAR/mo — Business">ريالاً / شهر — الأعمال</span></div>
+</div>
+<div class="rd-foot" data-ar="🔒 بياناتك لا تُرفع — التحليل والحفظ على جهازك" data-en="🔒 Your data is never uploaded — analysis and saving stay on your device">🔒 بياناتك لا تُرفع — التحليل والحفظ على جهازك</div>
+</div></div></div>
+<div class="proof"><div class="wrap">
 <div class="proof-card"><b data-count="16">16</b><span data-ar="مشروعاً على بيانات سعودية منشورة" data-en="projects on published Saudi data">مشروعاً على بيانات سعودية منشورة</span></div>
 <div class="proof-card"><b data-count="5">5</b><span data-ar="أدوات مجانية تعمل في متصفحك" data-en="free tools that run in your browser">أدوات مجانية تعمل في متصفحك</span></div>
 <div class="proof-card"><b>AR / EN</b><span data-ar="تقارير ولوحات بالعربية والإنجليزية" data-en="Arabic and English reporting">تقارير ولوحات بالعربية والإنجليزية</span></div>
-</div></div></div>
+</div></div>
 
 <section id="free"><div class="wrap">
 <div class="kicker" data-ar="جرّب خدماتنا المجانية" data-en="TRY OUR FREE SERVICES">جرّب خدماتنا المجانية</div>
