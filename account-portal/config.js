@@ -1,1 +1,1 @@
-export const config = {url: "https://ydstldidmxnekjmduduj.supabase.co", key: "sb_publishable_gZh2FqPSQny7tlcFiYx0OQ_8huWUbsR"};
+export const config = {url: "https://ydstldidmxnekjmduduj.supabase.co", key: "sb_publishable_gZh2FqPSQny7tlcFiYx0OQ_8huWUbsR", emailFlows: false, authRedirectUrl: "https://deploy-preview-1--ormita.netlify.app/account-portal/"};
