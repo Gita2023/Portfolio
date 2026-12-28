@@ -1,6 +1,13 @@
 # ORMITA account foundation — development only
 
-Status: schema proposed and committed; not deployed, no live Supabase connection or credentials, no payment enabled.
+Status: schema applied to the isolated `ormita-dev` Supabase project on 2026-12-28. Production website and PayPal remain unchanged.
+
+## Development deployment
+- Project: `ormita-dev` (Frankfurt, eu-central-1), provisioned at quoted $0/month.
+- Remote migration: `20261228094630 ormita_accounts`. The GitHub SQL file has the original local version `20261227000100`; reconcile migration history before linking a CLI and pushing migrations. Do not blindly reapply the CREATE TABLE statements.
+- Verified 3 tables, 8 RLS policies, 10 transactional isolation checks (SQL role simulation, not end-to-end Auth/API). The test transaction rolled back and all four user/project/entitlement counts returned zero.
+- Security advisor returned no lints. Performance advisor reported a new unused owner index; retained because project listings filter by owner.
+- Live registration, email confirmation, recovery, client integration and file storage remain untested or unimplemented. No keys or credentials are committed.
 
 ## Scope
 - One Supabase Auth identity across Analytics, BI Studio, Villa, Container and Tools.
