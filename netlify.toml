@@ -7,7 +7,7 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://gita2023.github.io https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.googletagmanager.com; connect-src 'self' https://api.gumroad.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net; form-action 'self'; base-uri 'self'; object-src 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://gita2023.github.io https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.googletagmanager.com; connect-src 'self' https://ydstldidmxnekjmduduj.supabase.co https://api.gumroad.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net; form-action 'self'; base-uri 'self'; object-src 'none'"
 
 # Files are not fingerprinted, so keep caching short enough that updates show up quickly.
 [[headers]]
@@ -47,3 +47,15 @@
   to = "/.netlify/functions/intent"
   status = 200
   force = true
+
+# Customer portal is built in non-production previews only.
+[context.deploy-preview]
+  command = "npm --prefix account-portal ci --include=dev && npm --prefix account-portal run build && rm -rf account-portal/node_modules"
+[context.branch-deploy]
+  command = "npm --prefix account-portal ci --include=dev && npm --prefix account-portal run build && rm -rf account-portal/node_modules"
+
+[[headers]]
+  for = "/account-portal/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
