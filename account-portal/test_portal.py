@@ -40,13 +40,19 @@ with sync_playwright() as p:
         return r.fulfill(status=200,headers=headers,body=json.dumps(body))
     page.route('https://*.supabase.co/**',route)
     page.goto('http://127.0.0.1:8765/')
-    expect(page.locator('#login')).to_be_visible();expect(page.locator('#show-signup')).to_be_disabled();expect(page.locator('#show-recover')).to_be_disabled()
+    expect(page.locator('#login')).to_be_visible();expect(page.locator('#show-signup')).to_be_disabled();expect(page.locator('#show-recover')).to_be_enabled()
     page.locator('#lang').click(); expect(page.locator('html')).to_have_attribute('dir','ltr')
     page.locator('#email').fill(user['email']);page.locator('#password').fill('example-password');page.locator('#login .primary').click()
     expect(page.locator('#workspace')).to_be_visible();expect(page.locator('#count')).to_have_text('0')
     page.locator('#project-title').fill('Test dashboard');page.locator('#project-form button').click()
     expect(page.locator('#count')).to_have_text('1');expect(page.get_by_text('Test dashboard')).to_be_visible()
     page.once('dialog',lambda d:d.accept('Renamed dashboard'));page.get_by_role('button',name='Rename').click();expect(page.get_by_text('Renamed dashboard')).to_be_visible()
+    page.get_by_role('button',name='Project details').click();page.locator('#detail-brief').fill('Dashboard scope');page.locator('#detail-notes').fill('Private requirements');page.locator('#detail-stage').select_option('inprogress');page.locator('#detail-form .primary').click();expect(page.locator('#detail-form')).to_be_hidden();expect(page.get_by_text('BI Studio · In progress',exact=True)).to_be_visible() if projects[0]['product']=='bi-studio' else expect(page.get_by_text('ORMITA Analytics · In progress',exact=True)).to_be_visible()
+    page.locator('#refresh').click();page.get_by_role('button',name='Project details').click();expect(page.locator('#detail-brief')).to_have_value('Dashboard scope');expect(page.locator('#detail-notes')).to_have_value('Private requirements');page.locator('#detail-cancel').click()
+    with page.expect_download() as exported:
+        page.get_by_role('button',name='Export JSON').click()
+    with open(exported.value.path()) as f:
+        assert json.load(f)['settings']['notes']=='Private requirements'
     page.locator('#display-name').fill('Test customer');page.locator('#locale').select_option('ar');page.locator('#profile-form button').click();expect(page.locator('html')).to_have_attribute('dir','rtl');expect(page.locator('#greeting')).to_contain_text('Test customer')
     expect(page.locator('#admin-panel')).to_be_hidden()
     page.locator('#file-input').set_input_files({'name':'sample.txt','mimeType':'text/plain','buffer':b'test file'});page.locator('#file-form button').click()
