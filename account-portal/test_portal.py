@@ -10,6 +10,9 @@ projects=[]; profile=[]; errors=[]; files=[]; admin=[False]
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox'])
     page=browser.new_page(viewport={'width':1365,'height':900})
+    # Synthetic proofs and API responses are local mocks only; never reach the real provider.
+    page.add_init_script("window.hcaptcha={render(el,opts){const id=el.id;this.widgets[id]=opts;this.values[id]='mock-browser-proof';queueMicrotask(()=>opts.callback(this.values[id]));return id;},widgets:{},values:{},getResponse(id){return this.values[id]||'';},reset(id){this.values[id]='mock-browser-proof';queueMicrotask(()=>this.widgets[id].callback(this.values[id]));}};")
+
     page.on('pageerror',lambda e:errors.append(str(e)))
     def route(r):
         req=r.request; url=req.url; m=req.method
@@ -69,3 +72,4 @@ with sync_playwright() as p:
     assert not errors, errors
     browser.close()
 print('PASS: login, bilingual RTL/LTR, project create/rename/delete, profile save, files upload/download/remove, admin visibility, mobile viewport, sign-out (mocked API)')
+
