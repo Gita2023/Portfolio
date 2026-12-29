@@ -20,17 +20,64 @@ const inviteParams=new URLSearchParams(location.hash.slice(1));
 const isInvite=['invite','recovery'].includes(inviteParams.get('type'));
 let inviteTokens=isInvite?{access_token:inviteParams.get('access_token'),refresh_token:inviteParams.get('refresh_token')}:null;
 if(isInvite)history.replaceState(null,'',location.pathname+location.search);
-const client=createClient(config.url,config.key,{auth:{persistSession:true,storage:authStorage,storageKey:'ormita-dev-session',autoRefreshToken:true,detectSessionInUrl:config.emailFlows,flowType:'pkce'}});
-const canRecover=config.emailFlows||config.recoveryRequests===true;
-const recoveryClient=config.recoveryRequests===true&&!config.emailFlows?createClient(config.url,config.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit',storageKey:'ormita-recovery-request'}}):client;
-if(config.recoveryRequests===true&&!config.emailFlows){
+// Public site key only. Registration cannot be opened by the emailFlows flag alone.
+const captchaEnabled=typeof config.turnstileSiteKey==='string'&&config.turnstileSiteKey.trim().length>0;
+const canSignup=config.emailFlows===true&&captchaEnabled;
+const client=createClient(config.url,config.key,{auth:{persistSession:true,storage:authStorage,storageKey:'ormita-dev-session',autoRefreshToken:true,detectSessionInUrl:canSignup,flowType:'pkce'}});
+const canRecover=canSignup||config.recoveryRequests===true;
+const recoveryClient=config.recoveryRequests===true&&!canSignup?createClient(config.url,config.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit',storageKey:'ormita-recovery-request'}}):client;
+if(config.recoveryRequests===true&&!canSignup){
 Object.assign(translations.ar,{limited:'التسجيل العام مغلق. استعادة كلمة المرور متاحة لأعضاء فريق الاختبار المؤهلين فقط.',recoverySent:'إذا كان البريد مؤهلاً، سيصلك رابط استعادة. تحقق من البريد غير المرغوب فيه.'});
 Object.assign(translations.en,{limited:'Public signup is closed. Password recovery is available to eligible test team members only.',recoverySent:'If the address is eligible, a recovery link will arrive. Check your spam folder.'});
 }else{translations.ar.recoverySent=translations.ar.emailSent;translations.en.recoverySent=translations.en.emailSent;}
 let recoveryPending=false, files=[], summary=null, filesLoaded=false;
 const bucket=client.storage.from('ormita-private-files');
 const mimeTypes={csv:'text/csv',txt:'text/plain',json:'application/json',pdf:'application/pdf'};
-function authView(mode){for(const id of ['login','signup','recover','new-password'])$(id).hidden=id!==mode;}
+Object.assign(translations.ar,{captchaNeeded:'أكمل التحقق الأمني قبل المتابعة.',captchaLoadFail:'تعذر تحميل التحقق الأمني. أعد تحميل الصفحة وحاول مرة أخرى.'});
+Object.assign(translations.en,{captchaNeeded:'Complete the security check before continuing.',captchaLoadFail:'Could not load the security check. Reload the page and try again.'});
+let captchaScript=null,captchaWidget=null,captchaToken='',captchaForm=null,captchaGeneration=0;
+function loadCaptcha(){
+ if(window.turnstile)return Promise.resolve(window.turnstile);
+ if(!captchaScript)captchaScript=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;
+  const timer=setTimeout(()=>reject(Error('captcha timeout')),12000);
+  script.onload=()=>{clearTimeout(timer);if(window.turnstile)resolve(window.turnstile);else reject(Error('captcha unavailable'));};
+  script.onerror=()=>{clearTimeout(timer);reject(Error('captcha unavailable'));};document.head.append(script);
+ });
+ return captchaScript;
+}
+function clearCaptcha(){
+ if(!captchaEnabled)return;
+ captchaGeneration++;captchaToken='';
+ if(captchaWidget!==null){try{window.turnstile?.remove(captchaWidget);}catch{}}
+ if(captchaForm)$(captchaForm+'-captcha').replaceChildren();
+ captchaWidget=null;captchaForm=null;
+}
+async function showCaptcha(mode){
+ if(!captchaEnabled)return;
+ if(captchaForm===mode)return;
+ clearCaptcha();
+ if(!['login','signup','recover'].includes(mode))return;
+ captchaForm=mode;const g=captchaGeneration;
+ try{
+  const turnstile=await loadCaptcha();if(g!==captchaGeneration||captchaForm!==mode)return;
+  captchaWidget=turnstile.render($(mode+'-captcha'),{sitekey:config.turnstileSiteKey,theme:'auto',size:'flexible',action:mode,
+   callback:token=>{if(g===captchaGeneration&&captchaForm===mode)captchaToken=typeof token==='string'?token:'';},
+   'expired-callback':()=>{if(g===captchaGeneration)captchaToken='';},
+   'timeout-callback':()=>{if(g===captchaGeneration)captchaToken='';},
+   'error-callback':()=>{if(g===captchaGeneration){captchaToken='';notice('captchaLoadFail',true);}}
+  });
+ }catch{if(g===captchaGeneration)notice('captchaLoadFail',true);}
+}
+function captchaProof(mode){
+ if(!captchaEnabled)return {};
+ if(captchaForm!==mode||!captchaToken){notice('captchaNeeded',true);return null;}
+ const proof={captchaToken};captchaToken='';return proof;
+}
+function resetCaptcha(mode){
+ if(captchaEnabled&&captchaForm===mode&&captchaWidget!==null){captchaToken='';try{window.turnstile.reset(captchaWidget);}catch{notice('captchaLoadFail',true);}}
+}
+function authView(mode){for(const id of ['login','signup','recover','new-password'])$(id).hidden=id!==mode;void showCaptcha(mode);}
 function notice(key,error=false){const n=$('notice');n.textContent=t(key);n.classList.toggle('error',error);n.hidden=false;}
 function clearNotice(){$('notice').hidden=true;}
 function setLanguage(l){language=l==='en'?'en':'ar';document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(el=>{const val=t(el.dataset.t);el.textContent=val;});$('lang').textContent=language==='ar'?'English':'العربية';$('locale').value=language;if(user){render();renderFiles();renderAdmin();}}
@@ -48,10 +95,10 @@ function render(){
 }
 function resetWorkspace(){closeEditor();generation++;recoveryPending=false;$('password-target').textContent='';files=[];summary=null;filesLoaded=false;$('file-list').replaceChildren();$('admin-panel').hidden=true;$('file-input').value='';$('files-status').textContent='';authView('login');user=null;profile=null;projects=[];entitlements=[];loaded=false;$('workspace').hidden=true;$('logout').hidden=true;$('auth').hidden=false;$('project-list').replaceChildren();$('entitlements').replaceChildren();$('display-name').value='';$('project-title').value='';$('user-email').textContent='';$('greeting').textContent='';}
 async function loadWorkspace(adoptLocale=false){const g=++generation;const identity=user?.id;if(!identity)return;loaded=false;render();try{const [a,b,c]=await Promise.all([client.from('ormita_profiles').select('display_name,locale').eq('user_id',identity).maybeSingle(),client.from('ormita_projects').select('id,product,title,created_at,settings').eq('owner_id',identity).order('created_at',{ascending:false}),client.from('ormita_entitlements').select('product,access_level,expires_at').eq('user_id',identity)]);if(g!==generation||user?.id!==identity)return;if(a.error||b.error||c.error)throw Error('load');profile=a.data;projects=b.data||[];entitlements=c.data||[];loaded=true;$('display-name').value=profile?.display_name||'';if(adoptLocale&&profile?.locale)setLanguage(profile.locale);render();}catch{if(g===generation)notice('loadFail',true);}}
-async function enter(){const {data,error}=await client.auth.getUser();if(error||!data.user){resetWorkspace();return false;}user=data.user;$('auth').hidden=true;$('workspace').hidden=false;$('logout').hidden=false;await Promise.all([loadWorkspace(true),loadExtras()]);return true;}
+async function enter(){const {data,error}=await client.auth.getUser();if(error||!data.user){resetWorkspace();return false;}user=data.user;clearCaptcha();$('auth').hidden=true;$('workspace').hidden=false;$('logout').hidden=false;await Promise.all([loadWorkspace(true),loadExtras()]);return true;}
 async function busy(form,fn){if(form.dataset.busy)return;form.dataset.busy='1';const buttons=[...form.querySelectorAll('button')],wasDisabled=buttons.map(x=>x.disabled);buttons.forEach(x=>x.disabled=true);try{await fn();}catch{notice('operationFail',true);}finally{delete form.dataset.busy;buttons.forEach((x,i)=>x.disabled=wasDisabled[i]);}}
 $('lang').addEventListener('click',()=>setLanguage(language==='ar'?'en':'ar'));
-$('login').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{clearNotice();const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('password').value='';if(error||!await enter()){notice('loginFail',true);return;}});});
+$('login').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{clearNotice();const proof=captchaProof('login');if(!proof)return;try{const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value,options:proof});$('password').value='';if(error||!await enter()){notice('loginFail',true);return;}}finally{resetCaptcha('login');}});});
 $('logout').addEventListener('click',async()=>{const b=$('logout');b.disabled=true;try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;resetWorkspace();clearNotice();}catch{notice('operationFail',true);}finally{b.disabled=false;}});
 $('refresh').addEventListener('click',()=>{clearNotice();loadWorkspace();loadExtras();});
 $('project-form').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!user)return;const title=$('project-title').value.trim(),product=$('product').value;if(!title||title.length>160||!Object.hasOwn(products,product)){notice('invalidTitle',true);return;}const {error}=await client.from('ormita_projects').insert({title,product});if(error)throw error;$('project-title').value='';notice('saved');await loadWorkspace();});});
@@ -69,15 +116,15 @@ async function loadExtras(){const identity=user?.id;if(!identity)return;const [a
 $('file-form').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!user)return;const f=$('file-input').files[0];const ext=f?.name.split('.').pop().toLowerCase();if(!f||!Object.hasOwn(mimeTypes,ext)||f.size===0||f.size>5242880){notice('badFile',true);return;}const safe=f.name.replace(/[^A-Za-z0-9._-]/g,'_').slice(-100);const path=user.id+'/'+crypto.randomUUID()+'__'+safe;const {error}=await bucket.upload(path,f,{contentType:mimeTypes[ext],upsert:false});if(error){notice('fileFail',true);return;}$('file-input').value='';notice('fileSaved');await loadExtras();});});
 async function downloadFile(f){if(!user)return;try{const {data,error}=await bucket.download(user.id+'/'+f.name);if(error||!data)throw Error('download');const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=f.name.replace(/^[0-9a-f-]{36}__/i,'');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch{notice('fileFail',true);}}
 async function removeFile(f){if(!user||!confirm(t('deleteFile')))return;try{const {data,error}=await bucket.remove([user.id+'/'+f.name]);if(error||!data?.length)throw Error('delete');notice('fileDeleted');await loadExtras();}catch{notice('fileFail',true);}}
-$('show-signup').disabled=!config.emailFlows;$('show-recover').disabled=!canRecover;
-$('email-gate').hidden=config.emailFlows;
-$('show-signup').addEventListener('click',()=>{if(config.emailFlows){clearNotice();authView('signup');}});
+$('show-signup').disabled=!canSignup;$('show-recover').disabled=!canRecover;
+$('email-gate').hidden=canSignup;
+$('show-signup').addEventListener('click',()=>{if(canSignup){clearNotice();authView('signup');}});
 $('show-recover').addEventListener('click',()=>{if(canRecover){clearNotice();authView('recover');}});
 document.querySelectorAll('.back-login').forEach(b=>b.addEventListener('click',()=>{clearNotice();authView('login');}));
-$('signup').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!config.emailFlows)return;const {data,error}=await client.auth.signUp({email:$('signup-email').value.trim(),password:$('signup-password').value,options:{emailRedirectTo:config.authRedirectUrl}});$('signup-password').value='';if(error){notice('emailFail',true);return;}if(data.session){await client.auth.signOut({scope:'local'});notice('emailFail',true);return;}authView('login');notice('emailSent');});});
-$('recover').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!canRecover)return;const {error}=await recoveryClient.auth.resetPasswordForEmail($('recover-email').value.trim(),{redirectTo:config.authRedirectUrl});if(error){notice('emailFail',true);return;}authView('login');notice('recoverySent');});});
+$('signup').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!canSignup)return;const proof=captchaProof('signup');if(!proof)return;try{const {data,error}=await client.auth.signUp({email:$('signup-email').value.trim(),password:$('signup-password').value,options:{emailRedirectTo:config.authRedirectUrl,...proof}});$('signup-password').value='';if(error){notice('emailFail',true);return;}if(data.session){await client.auth.signOut({scope:'local'});notice('emailFail',true);return;}authView('login');notice('emailSent');}finally{resetCaptcha('signup');}});});
+$('recover').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!canRecover)return;const proof=captchaProof('recover');if(!proof)return;try{const {error}=await recoveryClient.auth.resetPasswordForEmail($('recover-email').value.trim(),{redirectTo:config.authRedirectUrl,...proof});if(error){notice('emailFail',true);return;}authView('login');notice('recoverySent');}finally{resetCaptcha('recover');}});});
 $('new-password').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!recoveryPending)return;const {error}=await client.auth.updateUser({password:$('new-pass').value});$('new-pass').value='';if(error){notice('emailFail',true);return;}const result=await client.auth.signOut({scope:'global'});if(result.error){notice('emailFail',true);return;}resetWorkspace();notice('passwordSaved');});});
-client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'&&config.emailFlows){recoveryPending=true;$('workspace').hidden=true;$('auth').hidden=false;authView('new-password');}if(event==='SIGNED_OUT'&&(user||recoveryPending)){resetWorkspace();notice('expired',true);}});
+client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'&&canSignup){recoveryPending=true;$('workspace').hidden=true;$('auth').hidden=false;authView('new-password');}if(event==='SIGNED_OUT'&&(user||recoveryPending)){resetWorkspace();notice('expired',true);}});
 setLanguage('ar');
 async function startAuth(){
  if(isInvite){
@@ -91,6 +138,7 @@ async function startAuth(){
   }catch{inviteTokens=null;recoveryPending=false;authView('login');notice('emailFail',true);}
   return;
  }
- const {data}=await client.auth.getSession();if(data.session&&!recoveryPending)await enter();
+ const {data}=await client.auth.getSession();if(data.session&&!recoveryPending)await enter();else if(!recoveryPending)authView('login');
 }
 startAuth().catch(()=>notice('loadFail',true));
+

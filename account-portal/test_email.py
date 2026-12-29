@@ -1,4 +1,4 @@
-# Run against a disposable local build with config.emailFlows = true. All auth calls mocked.
+# Run against a disposable local build with config.emailFlows = true and turnstileSiteKey = "mock-widget-sitekey". All auth calls mocked.
 from playwright.sync_api import sync_playwright, expect
 import os,json,base64,time
 from urllib.parse import urlparse,parse_qs
@@ -10,13 +10,17 @@ calls=[]
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox'])
     page=browser.new_page()
+    # Local mock only. Never used against a real provider.
+    page.add_init_script("window.turnstile={render(el,opts){queueMicrotask(()=>opts.callback('mock-browser-proof'));return opts.action;},remove(){},reset(){}};")
     def route(r):
         req=r.request;url=req.url;method=req.method
         headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*','content-type':'application/json'}
         if method=='OPTIONS':return r.fulfill(status=204,headers=headers)
         calls.append((method,url))
-        if '/auth/v1/signup' in url:body=user
-        elif '/auth/v1/recover' in url:body={}
+        if '/auth/v1/signup' in url:
+            assert req.post_data_json.get('gotrue_meta_security',{}).get('captcha_token')=='mock-browser-proof';body=user
+        elif '/auth/v1/recover' in url:
+            assert req.post_data_json.get('gotrue_meta_security',{}).get('captcha_token')=='mock-browser-proof';body={}
         elif '/auth/v1/token' in url:body={'access_token':token(),'token_type':'bearer','expires_in':3600,'refresh_token':'mock-refresh','user':user}
         elif '/auth/v1/user' in url:body=user
         elif '/auth/v1/logout' in url:return r.fulfill(status=204,headers=headers)
@@ -35,3 +39,4 @@ with sync_playwright() as p:
     expect(page.locator('#login')).to_be_visible();assert any(m=='PUT' and '/auth/v1/user' in u for m,u in calls);assert any('/auth/v1/logout' in u for m,u in calls)
     browser.close()
 print('PASS: mocked email signup, recovery request, PKCE callback, password update and logout')
+
