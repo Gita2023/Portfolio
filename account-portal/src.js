@@ -11,6 +11,11 @@ let language='ar', user=null, profile=null, projects=[], entitlements=[], genera
 const t=k=>translations[language][k]||k;
 // Keep session tokens in tab storage; only PKCE code verifier goes to same-origin localStorage for email links opened in a new tab.
 const authStorage={getItem:k=>(k.endsWith('-code-verifier')?localStorage:sessionStorage).getItem(k),setItem:(k,v)=>(k.endsWith('-code-verifier')?localStorage:sessionStorage).setItem(k,v),removeItem:k=>(k.endsWith('-code-verifier')?localStorage:sessionStorage).removeItem(k)};
+// Admin invitations arrive without a PKCE verifier. Consume only explicit invite fragments.
+const inviteParams=new URLSearchParams(location.hash.slice(1));
+const isInvite=inviteParams.get('type')==='invite';
+let inviteTokens=isInvite?{access_token:inviteParams.get('access_token'),refresh_token:inviteParams.get('refresh_token')}:null;
+if(isInvite)history.replaceState(null,'',location.pathname+location.search);
 const client=createClient(config.url,config.key,{auth:{persistSession:true,storage:authStorage,storageKey:'ormita-dev-session',autoRefreshToken:true,detectSessionInUrl:config.emailFlows,flowType:'pkce'}});
 let recoveryPending=false, files=[], summary=null, filesLoaded=false;
 const bucket=client.storage.from('ormita-private-files');
@@ -31,7 +36,7 @@ function render(){
  for(const p of projects){const row=label('div','');row.className='project-row';const info=label('div','');info.append(label('strong',p.title),label('small',products[p.product]||p.product));const actions=label('div','');actions.className='actions';for(const [key,fn] of [['rename',()=>renameProject(p)],['remove',()=>deleteProject(p)]]){const b=label('button',t(key));b.type='button';b.className='ghost';b.addEventListener('click',fn);actions.append(b);}row.append(info,actions);list.append(row);}
  const ul=$('entitlements');ul.replaceChildren();if(!entitlements.length)ul.append(label('li',t('noAccess')));for(const e of entitlements){const expired=e.expires_at&&Date.parse(e.expires_at)<=Date.now();ul.append(label('li',(products[e.product]||e.product)+' — '+t(expired?'expiredAccess':e.access_level)));}
 }
-function resetWorkspace(){generation++;recoveryPending=false;files=[];summary=null;filesLoaded=false;$('file-list').replaceChildren();$('admin-panel').hidden=true;$('file-input').value='';$('files-status').textContent='';authView('login');user=null;profile=null;projects=[];entitlements=[];loaded=false;$('workspace').hidden=true;$('logout').hidden=true;$('auth').hidden=false;$('project-list').replaceChildren();$('entitlements').replaceChildren();$('display-name').value='';$('project-title').value='';$('user-email').textContent='';$('greeting').textContent='';}
+function resetWorkspace(){generation++;recoveryPending=false;$('password-target').textContent='';files=[];summary=null;filesLoaded=false;$('file-list').replaceChildren();$('admin-panel').hidden=true;$('file-input').value='';$('files-status').textContent='';authView('login');user=null;profile=null;projects=[];entitlements=[];loaded=false;$('workspace').hidden=true;$('logout').hidden=true;$('auth').hidden=false;$('project-list').replaceChildren();$('entitlements').replaceChildren();$('display-name').value='';$('project-title').value='';$('user-email').textContent='';$('greeting').textContent='';}
 async function loadWorkspace(adoptLocale=false){const g=++generation;const identity=user?.id;if(!identity)return;loaded=false;render();try{const [a,b,c]=await Promise.all([client.from('ormita_profiles').select('display_name,locale').eq('user_id',identity).maybeSingle(),client.from('ormita_projects').select('id,product,title,created_at').eq('owner_id',identity).order('created_at',{ascending:false}),client.from('ormita_entitlements').select('product,access_level,expires_at').eq('user_id',identity)]);if(g!==generation||user?.id!==identity)return;if(a.error||b.error||c.error)throw Error('load');profile=a.data;projects=b.data||[];entitlements=c.data||[];loaded=true;$('display-name').value=profile?.display_name||'';if(adoptLocale&&profile?.locale)setLanguage(profile.locale);render();}catch{if(g===generation)notice('loadFail',true);}}
 async function enter(){const {data,error}=await client.auth.getUser();if(error||!data.user){resetWorkspace();return false;}user=data.user;$('auth').hidden=true;$('workspace').hidden=false;$('logout').hidden=false;await Promise.all([loadWorkspace(true),loadExtras()]);return true;}
 async function busy(form,fn){if(form.dataset.busy)return;form.dataset.busy='1';const buttons=[...form.querySelectorAll('button')],wasDisabled=buttons.map(x=>x.disabled);buttons.forEach(x=>x.disabled=true);try{await fn();}catch{notice('operationFail',true);}finally{delete form.dataset.busy;buttons.forEach((x,i)=>x.disabled=wasDisabled[i]);}}
@@ -56,6 +61,21 @@ $('show-recover').addEventListener('click',()=>{if(config.emailFlows){clearNotic
 document.querySelectorAll('.back-login').forEach(b=>b.addEventListener('click',()=>{clearNotice();authView('login');}));
 $('signup').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!config.emailFlows)return;const {data,error}=await client.auth.signUp({email:$('signup-email').value.trim(),password:$('signup-password').value,options:{emailRedirectTo:config.authRedirectUrl}});$('signup-password').value='';if(error){notice('emailFail',true);return;}if(data.session){await client.auth.signOut({scope:'local'});notice('emailFail',true);return;}authView('login');notice('emailSent');});});
 $('recover').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!config.emailFlows)return;const {error}=await client.auth.resetPasswordForEmail($('recover-email').value.trim(),{redirectTo:config.authRedirectUrl});if(error){notice('emailFail',true);return;}authView('login');notice('emailSent');});});
-$('new-password').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!config.emailFlows||!recoveryPending)return;const {error}=await client.auth.updateUser({password:$('new-pass').value});$('new-pass').value='';if(error){notice('emailFail',true);return;}const result=await client.auth.signOut({scope:'global'});if(result.error){notice('emailFail',true);return;}resetWorkspace();notice('passwordSaved');});});
+$('new-password').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!recoveryPending)return;const {error}=await client.auth.updateUser({password:$('new-pass').value});$('new-pass').value='';if(error){notice('emailFail',true);return;}const result=await client.auth.signOut({scope:'global'});if(result.error){notice('emailFail',true);return;}resetWorkspace();notice('passwordSaved');});});
 client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'&&config.emailFlows){recoveryPending=true;$('workspace').hidden=true;$('auth').hidden=false;authView('new-password');}if(event==='SIGNED_OUT'&&(user||recoveryPending)){resetWorkspace();notice('expired',true);}});
-setLanguage('ar');client.auth.getSession().then(({data})=>{if(data.session&&!recoveryPending)enter();}).catch(()=>notice('loadFail',true));
+setLanguage('ar');
+async function startAuth(){
+ if(isInvite){
+  recoveryPending=true; $('login').hidden=true;
+  try{
+   if(!inviteTokens?.access_token||!inviteTokens?.refresh_token)throw Error('invite');
+   const {data,error}=await client.auth.setSession(inviteTokens);inviteTokens=null;
+   if(error||!data.session||!data.user?.email)throw Error('invite');
+   $('password-target').textContent=data.user.email;
+   authView('new-password');
+  }catch{inviteTokens=null;recoveryPending=false;authView('login');notice('emailFail',true);}
+  return;
+ }
+ const {data}=await client.auth.getSession();if(data.session&&!recoveryPending)await enter();
+}
+startAuth().catch(()=>notice('loadFail',true));
