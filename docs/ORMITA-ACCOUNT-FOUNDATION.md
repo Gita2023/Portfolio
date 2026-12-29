@@ -28,3 +28,12 @@ Status: schema applied to the isolated `ormita-dev` Supabase project on 2026-12-
 ## References
 https://supabase.com/docs/guides/database/postgres/row-level-security
 https://supabase.com/docs/guides/database/testing
+
+
+## Production foundation — 2026-12-29 (not released)
+- Created isolated project ormita-prod in ORMITA, Frankfurt, quoted $0/month. Project ACTIVE_HEALTHY. No development identity, customer data, file, admin membership or entitlement copied.
+- Remote migrations (apply_migration generated versions): 20261229141951 ormita_accounts and 20261229180833 ormita_private_storage_admin. They correspond to the two original local files. Keep this mapping; reconcile migration history before any CLI push; never blindly reapply.
+- Verified 3 public tables and 1 private admin membership table with RLS enabled, 8 owner-specific public table policies, private 5 MiB bucket with 3 owner policies and CSV/TXT/JSON/PDF allowlist. Direct privilege checks deny anonymous project SELECT, authenticated owner reassignment, entitlement writes, direct admin membership reads and anonymous admin RPC. All six counts (users/profiles/projects/entitlements/admins/files) are zero. These are schema and permission checks, not a live two-account file test.
+- On the production Auth dashboard, public signup disabled and saved; manual linking and anonymous sign-ins remain disabled, email confirmation and secure email change remain enabled. Secure password change enabled, 12-character minimum saved. Site URL and sole exact redirect configured to https://ormita.netlify.app/account-portal/. No wildcard or localhost redirect.
+- Current advisor result: INFO on private admin membership table with no policies (intentional; no direct access). Leaked-password protection is a Pro-only setting shown unavailable on Free; no upgrade authorized. The portal stays closed until the risk is mitigated and controls verified.
+- Production CAPTCHA site configuration, custom SMTP with verified owned domain/sender, production-only client build configuration and real two-account file/API test are pending. Do not use development credentials or CAPTCHA sitekey in production. Do not enable public signup or merge the PR now. No PayPal activation.
