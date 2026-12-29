@@ -11,9 +11,9 @@ let language='ar', user=null, profile=null, projects=[], entitlements=[], genera
 const t=k=>translations[language][k]||k;
 // Keep session tokens in tab storage; only PKCE code verifier goes to same-origin localStorage for email links opened in a new tab.
 const authStorage={getItem:k=>(k.endsWith('-code-verifier')?localStorage:sessionStorage).getItem(k),setItem:(k,v)=>(k.endsWith('-code-verifier')?localStorage:sessionStorage).setItem(k,v),removeItem:k=>(k.endsWith('-code-verifier')?localStorage:sessionStorage).removeItem(k)};
-// Admin invitations arrive without a PKCE verifier. Consume only explicit invite fragments.
+// Dashboard-issued invitation and password reset links may arrive without a PKCE verifier. Consume only explicit invitation/recovery fragments.
 const inviteParams=new URLSearchParams(location.hash.slice(1));
-const isInvite=inviteParams.get('type')==='invite';
+const isInvite=['invite','recovery'].includes(inviteParams.get('type'));
 let inviteTokens=isInvite?{access_token:inviteParams.get('access_token'),refresh_token:inviteParams.get('refresh_token')}:null;
 if(isInvite)history.replaceState(null,'',location.pathname+location.search);
 const client=createClient(config.url,config.key,{auth:{persistSession:true,storage:authStorage,storageKey:'ormita-dev-session',autoRefreshToken:true,detectSessionInUrl:config.emailFlows,flowType:'pkce'}});
