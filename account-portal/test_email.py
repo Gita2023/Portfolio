@@ -1,4 +1,4 @@
-# Run against a disposable local build with config.emailFlows = true and turnstileSiteKey = "mock-widget-sitekey". All auth calls mocked.
+# Run against a disposable local build with config.emailFlows = true and hcaptchaSiteKey = "mock-widget-sitekey". All auth calls mocked.
 from playwright.sync_api import sync_playwright, expect
 import os,json,base64,time
 from urllib.parse import urlparse,parse_qs
@@ -11,7 +11,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox'])
     page=browser.new_page()
     # Local mock only. Never used against a real provider.
-    page.add_init_script("window.turnstile={render(el,opts){queueMicrotask(()=>opts.callback('mock-browser-proof'));return opts.action;},remove(){},reset(){}};")
+    page.add_init_script("window.hcaptcha={render(el,opts){const id=el.id;this.widgets[id]=opts;this.values[id]='mock-browser-proof';queueMicrotask(()=>opts.callback(this.values[id]));return id;},widgets:{},values:{},getResponse(id){return this.values[id]||'';},reset(id){this.values[id]='mock-browser-proof';queueMicrotask(()=>this.widgets[id].callback(this.values[id]));}};")
     def route(r):
         req=r.request;url=req.url;method=req.method
         headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*','content-type':'application/json'}

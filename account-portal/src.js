@@ -21,7 +21,7 @@ const isInvite=['invite','recovery'].includes(inviteParams.get('type'));
 let inviteTokens=isInvite?{access_token:inviteParams.get('access_token'),refresh_token:inviteParams.get('refresh_token')}:null;
 if(isInvite)history.replaceState(null,'',location.pathname+location.search);
 // Public site key only. Registration cannot be opened by the emailFlows flag alone.
-const captchaEnabled=typeof config.turnstileSiteKey==='string'&&config.turnstileSiteKey.trim().length>0;
+const captchaEnabled=typeof config.hcaptchaSiteKey==='string'&&config.hcaptchaSiteKey.trim().length>0;
 const canSignup=config.emailFlows===true&&captchaEnabled;
 const client=createClient(config.url,config.key,{auth:{persistSession:true,storage:authStorage,storageKey:'ormita-dev-session',autoRefreshToken:true,detectSessionInUrl:canSignup,flowType:'pkce'}});
 const canRecover=canSignup||config.recoveryRequests===true;
@@ -35,23 +35,29 @@ const bucket=client.storage.from('ormita-private-files');
 const mimeTypes={csv:'text/csv',txt:'text/plain',json:'application/json',pdf:'application/pdf'};
 Object.assign(translations.ar,{captchaNeeded:'أكمل التحقق الأمني قبل المتابعة.',captchaLoadFail:'تعذر تحميل التحقق الأمني. أعد تحميل الصفحة وحاول مرة أخرى.'});
 Object.assign(translations.en,{captchaNeeded:'Complete the security check before continuing.',captchaLoadFail:'Could not load the security check. Reload the page and try again.'});
-let captchaScript=null,captchaWidget=null,captchaToken='',captchaForm=null,captchaGeneration=0;
+let captchaScript=null,captchaToken='',captchaForm=null,captchaGeneration=0;
+const captchaWidgets=new Map();
 function loadCaptcha(){
- if(window.turnstile)return Promise.resolve(window.turnstile);
+ if(typeof window.hcaptcha?.render==='function')return Promise.resolve(window.hcaptcha);
  if(!captchaScript)captchaScript=new Promise((resolve,reject)=>{
-  const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;
-  const timer=setTimeout(()=>reject(Error('captcha timeout')),12000);
-  script.onload=()=>{clearTimeout(timer);if(window.turnstile)resolve(window.turnstile);else reject(Error('captcha unavailable'));};
-  script.onerror=()=>{clearTimeout(timer);reject(Error('captcha unavailable'));};document.head.append(script);
+  const script=document.createElement('script');script.src='https://js.hcaptcha.com/1/api.js?render=explicit&onload=ormitaHCaptchaReady';script.async=true;
+  const finish=(error)=>{clearTimeout(timer);delete window.ormitaHCaptchaReady;error?reject(error):resolve(window.hcaptcha);};
+  const timer=setTimeout(()=>finish(Error('captcha timeout')),12000);
+  window.ormitaHCaptchaReady=()=>{if(typeof window.hcaptcha?.render==='function')finish();else finish(Error('captcha unavailable'));};
+  script.onerror=()=>finish(Error('captcha unavailable'));document.head.append(script);
  });
  return captchaScript;
+}
+function resetWidget(mode){
+ const widget=captchaWidgets.get(mode);
+ if(widget===undefined)return;
+ try{window.hcaptcha.reset(widget);}catch{notice('captchaLoadFail',true);}
 }
 function clearCaptcha(){
  if(!captchaEnabled)return;
  captchaGeneration++;captchaToken='';
- if(captchaWidget!==null){try{window.turnstile?.remove(captchaWidget);}catch{}}
- if(captchaForm)$(captchaForm+'-captcha').replaceChildren();
- captchaWidget=null;captchaForm=null;
+ const prior=captchaForm;captchaForm=null;
+ if(prior)resetWidget(prior);
 }
 async function showCaptcha(mode){
  if(!captchaEnabled)return;
@@ -60,22 +66,27 @@ async function showCaptcha(mode){
  if(!['login','signup','recover'].includes(mode))return;
  captchaForm=mode;const g=captchaGeneration;
  try{
-  const turnstile=await loadCaptcha();if(g!==captchaGeneration||captchaForm!==mode)return;
-  captchaWidget=turnstile.render($(mode+'-captcha'),{sitekey:config.turnstileSiteKey,theme:'auto',size:'flexible',action:mode,
-   callback:token=>{if(g===captchaGeneration&&captchaForm===mode)captchaToken=typeof token==='string'?token:'';},
-   'expired-callback':()=>{if(g===captchaGeneration)captchaToken='';},
-   'timeout-callback':()=>{if(g===captchaGeneration)captchaToken='';},
-   'error-callback':()=>{if(g===captchaGeneration){captchaToken='';notice('captchaLoadFail',true);}}
+  const hcaptcha=await loadCaptcha();if(g!==captchaGeneration||captchaForm!==mode)return;
+  if(captchaWidgets.has(mode)){resetWidget(mode);return;}
+  const active=()=>captchaForm===mode;
+  const clear=()=>{if(active())captchaToken='';};
+  const widget=hcaptcha.render($(mode+'-captcha'),{sitekey:config.hcaptchaSiteKey,theme:'dark',size:'compact',
+   callback:token=>{if(active())captchaToken=typeof token==='string'?token:'';},
+   'expired-callback':clear,'chalexpired-callback':clear,'close-callback':clear,
+   'error-callback':()=>{if(active()){captchaToken='';notice('captchaLoadFail',true);}}
   });
+  captchaWidgets.set(mode,widget);
  }catch{if(g===captchaGeneration)notice('captchaLoadFail',true);}
 }
 function captchaProof(mode){
  if(!captchaEnabled)return {};
- if(captchaForm!==mode||!captchaToken){notice('captchaNeeded',true);return null;}
+ const widget=captchaWidgets.get(mode);
+ let current='';try{if(widget!==undefined)current=window.hcaptcha.getResponse(widget);}catch{}
+ if(captchaForm!==mode||!captchaToken||current!==captchaToken){notice('captchaNeeded',true);return null;}
  const proof={captchaToken};captchaToken='';return proof;
 }
 function resetCaptcha(mode){
- if(captchaEnabled&&captchaForm===mode&&captchaWidget!==null){captchaToken='';try{window.turnstile.reset(captchaWidget);}catch{notice('captchaLoadFail',true);}}
+ if(captchaEnabled&&captchaForm===mode){captchaToken='';resetWidget(mode);}
 }
 function authView(mode){for(const id of ['login','signup','recover','new-password'])$(id).hidden=id!==mode;void showCaptcha(mode);}
 function notice(key,error=false){const n=$('notice');n.textContent=t(key);n.classList.toggle('error',error);n.hidden=false;}
