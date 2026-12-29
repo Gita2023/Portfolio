@@ -13,3 +13,11 @@ async function test(type,valid,missing=false){
 }
 for (const type of ['invite','recovery']) { await test(type,true);await test(type,false);await test(type,false,true);}
 console.log('PASS: six invitation and recovery callback cases; public signup and recovery requests remain disabled.');
+const el=new Map(), calls=[];
+const elements=id=>{if(!el.has(id))el.set(id,{hidden:true,disabled:false,value:'',textContent:'',dataset:{},classList:{toggle(){}},addEventListener(k,fn){this[k]=fn},querySelectorAll(){return []},replaceChildren(){}});return el.get(id)};
+const loc={hash:'',pathname:'/account-portal/',search:''};
+vm.runInNewContext(src,{createClient:(url,key,opts)=>({storage:{from:()=>({})},auth:{getSession:async()=>({data:{session:null}}),onAuthStateChange(){},resetPasswordForEmail:async(email,params)=>{calls.push({email,params,opts});return {error:null}}}}),config:{url:'https://example.invalid',key:'test',emailFlows:false,recoveryRequests:true,authRedirectUrl:'https://example.invalid/account-portal/'},document:{getElementById:elements,documentElement:{},querySelectorAll:()=>[]},location:loc,history:{replaceState(){}},URLSearchParams,console});await tick();
+assert.equal(elements('show-signup').disabled,true);assert.equal(elements('show-recover').disabled,false);
+elements('show-recover').click();assert.equal(elements('recover').hidden,false);elements('recover-email').value='test@example.invalid';elements('recover').submit({preventDefault(){},currentTarget:elements('recover')});await tick();
+assert.equal(calls[0].email,'test@example.invalid');assert.equal(calls[0].opts.auth.flowType,'implicit');assert.equal(calls[0].opts.auth.persistSession,false);assert.equal(calls[0].params.redirectTo,'https://example.invalid/account-portal/');assert.equal(elements('login').hidden,false);
+console.log('PASS: eligible-user recovery requests use implicit links; signup stays disabled.');
