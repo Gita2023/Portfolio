@@ -30,13 +30,17 @@ if(isInvite)history.replaceState(null,'',location.pathname+location.search);
 // Public site key only. Registration cannot be opened by the emailFlows flag alone.
 const captchaEnabled=typeof config.hcaptchaSiteKey==='string'&&config.hcaptchaSiteKey.trim().length>0;
 const canSignup=config.emailFlows===true&&captchaEnabled;
-const client=createClient(config.url,config.key,{auth:{persistSession:true,storage:authStorage,storageKey:'ormita-dev-session',autoRefreshToken:true,detectSessionInUrl:canSignup,flowType:'pkce'}});
+const client=createClient(config.url,config.key,{auth:{persistSession:true,storage:authStorage,storageKey:config.environment==='production'?'ormita-prod-session':'ormita-dev-session',autoRefreshToken:true,detectSessionInUrl:canSignup,flowType:'pkce'}});
 const canRecover=canSignup||config.recoveryRequests===true;
-const recoveryClient=config.recoveryRequests===true&&!canSignup?createClient(config.url,config.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit',storageKey:'ormita-recovery-request'}}):client;
+const recoveryClient=config.recoveryRequests===true&&!canSignup?createClient(config.url,config.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit',storageKey:config.environment==='production'?'ormita-prod-recovery-request':'ormita-recovery-request'}}):client;
 if(config.recoveryRequests===true&&!canSignup){
 Object.assign(translations.ar,{limited:'التسجيل العام مغلق. استعادة كلمة المرور متاحة لأعضاء فريق الاختبار المؤهلين فقط.',recoverySent:'إذا كان البريد مؤهلاً، سيصلك رابط استعادة. تحقق من البريد غير المرغوب فيه.'});
 Object.assign(translations.en,{limited:'Public signup is closed. Password recovery is available to eligible test team members only.',recoverySent:'If the address is eligible, a recovery link will arrive. Check your spam folder.'});
 }else{translations.ar.recoverySent=translations.ar.emailSent;translations.en.recoverySent=translations.en.emailSent;}
+if(config.environment==='production'){
+ Object.assign(translations.ar,{dev:'إطلاق محدود',signDesc:'سجّل الدخول باستخدام حساب ORMITA المدعو.',limited:'التسجيل العام مغلق. الدخول والاستعادة للحسابات المدعوة فقط.'});
+ Object.assign(translations.en,{dev:'Limited release',signDesc:'Sign in with your invited ORMITA account.',limited:'Public signup is closed. Sign-in and recovery are for invited accounts only.'});
+}
 let recoveryPending=false, files=[], summary=null, filesLoaded=false;
 const bucket=client.storage.from('ormita-private-files');
 const mimeTypes={csv:'text/csv',txt:'text/plain',json:'application/json',pdf:'application/pdf'};
@@ -159,4 +163,5 @@ async function startAuth(){
  const {data}=await client.auth.getSession();if(data.session&&!recoveryPending)await enter();else if(!recoveryPending)authView('login');
 }
 startAuth().catch(()=>notice('loadFail',true));
+
 
