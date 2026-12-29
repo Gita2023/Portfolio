@@ -4,3 +4,6 @@ app.js
 
 portal-mobile-test.png
 __pycache__/
+
+dist-production/
+.release-*/
