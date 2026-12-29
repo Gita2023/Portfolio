@@ -5,27 +5,38 @@ on:
     paths: [.github/workflows/ormita-auth-preflight.yml]
 permissions: {}
 jobs:
-  captcha-rejection:
+  auth-and-anonymous-access:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     steps:
-      - name: Verify missing and invalid CAPTCHA rejection without real accounts
+      - name: Verify CAPTCHA rejection and anonymous table access without real accounts
         shell: bash
         run: |
           node --input-type=module <<'JS'
           import { randomUUID } from 'node:crypto';
-          const project = {url:'https://bgfbwkusgbxuokogggsx.supabase.co',key:'sb_publishable_bcFOYZnsyb9WLfPKP234MQ_i9QsgV0X'};
-          for (const proof of ['missing','invalid']) {
-            const body = {email:'ormita-preflight-'+randomUUID()+'@example.invalid',password:randomUUID()+randomUUID()};
-            if(proof==='invalid') body.gotrue_meta_security={captcha_token:'ormita-intentionally-invalid-proof'};
-            const response=await fetch(project.url+'/auth/v1/token?grant_type=password',{
-              method:'POST',headers:{apikey:project.key,'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)
-            });
-            const payload=await response.json().catch(()=>({}));
-            const code=payload.error_code||payload.code||'unknown';
-            // Never log response body, account names, passwords or tokens.
-            const passed=response.status>=400&&response.status<500&&code==='captcha_failed';
-            console.log(proof+' CAPTCHA: HTTP '+response.status+'; '+(passed?'PASS captcha_failed':'FAIL did not confirm captcha_failed'));
-            if(!passed) process.exitCode=1;
+          const projects = [
+            {name:'development',url:'https://ydstldidmxnekjmduduj.supabase.co',key:'sb_publishable_gZh2FqPSQny7tlcFiYx0OQ_8huWUbsR'},
+            {name:'production',url:'https://bgfbwkusgbxuokogggsx.supabase.co',key:'sb_publishable_bcFOYZnsyb9WLfPKP234MQ_i9QsgV0X'}
+          ];
+          for (const project of projects) {
+            for (const proof of ['missing','invalid']) {
+              const body = {email:'ormita-preflight-'+randomUUID()+'@example.invalid',password:randomUUID()+randomUUID()};
+              if(proof==='invalid') body.gotrue_meta_security={captcha_token:'ormita-intentionally-invalid-proof'};
+              const response=await fetch(project.url+'/auth/v1/token?grant_type=password',{
+                method:'POST',headers:{apikey:project.key,'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)
+              });
+              const payload=await response.json().catch(()=>({}));
+              const code=payload.error_code||payload.code||'unknown';
+              const passed=response.status>=400&&response.status<500&&code==='captcha_failed';
+              console.log(project.name+' '+proof+' CAPTCHA: HTTP '+response.status+'; '+(passed?'PASS captcha_failed':'FAIL did not confirm captcha_failed'));
+              if(!passed) process.exitCode=1;
+            }
+            // HEAD only: no customer rows or data are returned, including if access is misconfigured.
+            for(const [table,column] of [['ormita_profiles','created_at'],['ormita_projects','created_at'],['ormita_entitlements','product']]){
+              const response=await fetch(project.url+'/rest/v1/'+table+'?select='+column+'&limit=1',{method:'HEAD',headers:{apikey:project.key},signal:AbortSignal.timeout(15000)});
+              const passed=[401,403].includes(response.status);
+              console.log(project.name+' anonymous '+table+': HTTP '+response.status+'; '+(passed?'PASS denied':'FAIL did not confirm permission denial'));
+              if(!passed) process.exitCode=1;
+            }
           }
           JS
