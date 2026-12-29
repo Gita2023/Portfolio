@@ -17,6 +17,12 @@ const isInvite=['invite','recovery'].includes(inviteParams.get('type'));
 let inviteTokens=isInvite?{access_token:inviteParams.get('access_token'),refresh_token:inviteParams.get('refresh_token')}:null;
 if(isInvite)history.replaceState(null,'',location.pathname+location.search);
 const client=createClient(config.url,config.key,{auth:{persistSession:true,storage:authStorage,storageKey:'ormita-dev-session',autoRefreshToken:true,detectSessionInUrl:config.emailFlows,flowType:'pkce'}});
+const canRecover=config.emailFlows||config.recoveryRequests===true;
+const recoveryClient=config.recoveryRequests===true&&!config.emailFlows?createClient(config.url,config.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit',storageKey:'ormita-recovery-request'}}):client;
+if(config.recoveryRequests===true&&!config.emailFlows){
+Object.assign(translations.ar,{limited:'التسجيل العام مغلق. استعادة كلمة المرور متاحة لأعضاء فريق الاختبار المؤهلين فقط.',recoverySent:'إذا كان البريد مؤهلاً، سيصلك رابط استعادة. تحقق من البريد غير المرغوب فيه.'});
+Object.assign(translations.en,{limited:'Public signup is closed. Password recovery is available to eligible test team members only.',recoverySent:'If the address is eligible, a recovery link will arrive. Check your spam folder.'});
+}else{translations.ar.recoverySent=translations.ar.emailSent;translations.en.recoverySent=translations.en.emailSent;}
 let recoveryPending=false, files=[], summary=null, filesLoaded=false;
 const bucket=client.storage.from('ormita-private-files');
 const mimeTypes={csv:'text/csv',txt:'text/plain',json:'application/json',pdf:'application/pdf'};
@@ -54,13 +60,13 @@ async function loadExtras(){const identity=user?.id;if(!identity)return;const [a
 $('file-form').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!user)return;const f=$('file-input').files[0];const ext=f?.name.split('.').pop().toLowerCase();if(!f||!Object.hasOwn(mimeTypes,ext)||f.size===0||f.size>5242880){notice('badFile',true);return;}const safe=f.name.replace(/[^A-Za-z0-9._-]/g,'_').slice(-100);const path=user.id+'/'+crypto.randomUUID()+'__'+safe;const {error}=await bucket.upload(path,f,{contentType:mimeTypes[ext],upsert:false});if(error){notice('fileFail',true);return;}$('file-input').value='';notice('fileSaved');await loadExtras();});});
 async function downloadFile(f){if(!user)return;try{const {data,error}=await bucket.download(user.id+'/'+f.name);if(error||!data)throw Error('download');const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=f.name.replace(/^[0-9a-f-]{36}__/i,'');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch{notice('fileFail',true);}}
 async function removeFile(f){if(!user||!confirm(t('deleteFile')))return;try{const {data,error}=await bucket.remove([user.id+'/'+f.name]);if(error||!data?.length)throw Error('delete');notice('fileDeleted');await loadExtras();}catch{notice('fileFail',true);}}
-$('show-signup').disabled=!config.emailFlows;$('show-recover').disabled=!config.emailFlows;
+$('show-signup').disabled=!config.emailFlows;$('show-recover').disabled=!canRecover;
 $('email-gate').hidden=config.emailFlows;
 $('show-signup').addEventListener('click',()=>{if(config.emailFlows){clearNotice();authView('signup');}});
-$('show-recover').addEventListener('click',()=>{if(config.emailFlows){clearNotice();authView('recover');}});
+$('show-recover').addEventListener('click',()=>{if(canRecover){clearNotice();authView('recover');}});
 document.querySelectorAll('.back-login').forEach(b=>b.addEventListener('click',()=>{clearNotice();authView('login');}));
 $('signup').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!config.emailFlows)return;const {data,error}=await client.auth.signUp({email:$('signup-email').value.trim(),password:$('signup-password').value,options:{emailRedirectTo:config.authRedirectUrl}});$('signup-password').value='';if(error){notice('emailFail',true);return;}if(data.session){await client.auth.signOut({scope:'local'});notice('emailFail',true);return;}authView('login');notice('emailSent');});});
-$('recover').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!config.emailFlows)return;const {error}=await client.auth.resetPasswordForEmail($('recover-email').value.trim(),{redirectTo:config.authRedirectUrl});if(error){notice('emailFail',true);return;}authView('login');notice('emailSent');});});
+$('recover').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!canRecover)return;const {error}=await recoveryClient.auth.resetPasswordForEmail($('recover-email').value.trim(),{redirectTo:config.authRedirectUrl});if(error){notice('emailFail',true);return;}authView('login');notice('recoverySent');});});
 $('new-password').addEventListener('submit',e=>{e.preventDefault();busy(e.currentTarget,async()=>{if(!recoveryPending)return;const {error}=await client.auth.updateUser({password:$('new-pass').value});$('new-pass').value='';if(error){notice('emailFail',true);return;}const result=await client.auth.signOut({scope:'global'});if(result.error){notice('emailFail',true);return;}resetWorkspace();notice('passwordSaved');});});
 client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'&&config.emailFlows){recoveryPending=true;$('workspace').hidden=true;$('auth').hidden=false;authView('new-password');}if(event==='SIGNED_OUT'&&(user||recoveryPending)){resetWorkspace();notice('expired',true);}});
 setLanguage('ar');
