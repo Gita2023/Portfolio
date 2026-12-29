@@ -15,6 +15,13 @@ let language='ar', user=null, profile=null, projects=[], entitlements=[], genera
 const t=k=>translations[language][k]||k;
 // Keep session tokens in tab storage; only PKCE code verifier goes to same-origin localStorage for email links opened in a new tab.
 const authStorage={getItem:k=>(k.endsWith('-code-verifier')?localStorage:sessionStorage).getItem(k),setItem:(k,v)=>(k.endsWith('-code-verifier')?localStorage:sessionStorage).setItem(k,v),removeItem:k=>(k.endsWith('-code-verifier')?localStorage:sessionStorage).removeItem(k)};
+// Fail closed before processing auth tokens or instantiating a client on the wrong deployment.
+// Real browsers always expose location.origin. The VM tests use explicit synthetic origins.
+if(!Array.isArray(config.allowedOrigins)||!config.allowedOrigins.includes(location.origin)){
+ $('auth').hidden=true;$('workspace').hidden=true;
+ const n=$('notice');n.hidden=false;n.textContent='هذه البوابة غير مفعلة على هذا النطاق. | This portal is not enabled on this domain.';
+ throw new Error('ORMITA deployment origin is not authorized');
+}
 // Dashboard-issued invitation and password reset links may arrive without a PKCE verifier. Consume only explicit invitation/recovery fragments.
 const inviteParams=new URLSearchParams(location.hash.slice(1));
 const isInvite=['invite','recovery'].includes(inviteParams.get('type'));
