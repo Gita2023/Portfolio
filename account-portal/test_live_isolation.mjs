@@ -1,6 +1,6 @@
 // Manual, development-only live integration test. Credentials must be two dedicated,
 // confirmed non-admin test users supplied securely via environment, never committed.
-// Run before enabling CAPTCHA, or supply fresh legitimate proof tokens per login.
+// When CAPTCHA is enabled, supply fresh legitimate proof tokens per login; never disable protection for this test.
 // No production endpoint, data enumeration, existing user records, or destructive cleanup.
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
@@ -8,12 +8,16 @@ import {createClient} from '@supabase/supabase-js';
 import {config} from './config.js';
 const vars=['ORMITA_TEST_A_EMAIL','ORMITA_TEST_A_PASSWORD','ORMITA_TEST_B_EMAIL','ORMITA_TEST_B_PASSWORD'];
 if(!vars.every(k=>process.env[k])){
- console.log('SKIP: set two dedicated development test-account credentials securely.');
- process.exit(0);
+ console.error('NOT RUN: set two dedicated development test-account credentials securely.');
+ process.exit(2);
 }
 assert.equal(config.url,'https://ydstldidmxnekjmduduj.supabase.co','Development only');
 assert.ok(config.key.startsWith('sb_publishable_'),'Use a publishable key only');
 assert.notEqual(process.env.ORMITA_TEST_A_EMAIL.toLowerCase(),process.env.ORMITA_TEST_B_EMAIL.toLowerCase());
+if (config.hcaptchaSiteKey && !['ORMITA_TEST_A_CAPTCHA','ORMITA_TEST_B_CAPTCHA','ORMITA_TEST_DEVICE_CAPTCHA'].every(k=>process.env[k])) {
+ console.error('NOT RUN: fresh legitimate CAPTCHA proofs are required for all three logins.');
+ process.exit(2);
+}
 const make=()=>createClient(config.url,config.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 const a=make(),b=make(),otherDevice=make(),anon=make();
 const marker='ORMITA isolation test '+randomUUID();
