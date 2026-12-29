@@ -11,7 +11,7 @@ const p={id:'22222222-2222-4222-8222-222222222222',owner_id:u.id,product:'analyt
 const auth={onAuthStateChange(){},getSession:async()=>({data:{session:{}}}),getUser:async()=>({data:{user:u}}),signOut:async()=>({error:null})};
 function from(table){let update,filters={};const q={select(){return q},eq(k,v){filters[k]=v;return q},order(){return q},maybeSingle(){return Promise.resolve({data:null,error:null})},update(v){update=v;return q},then(resolve){if(update){calls.push(['update',table,filters,update]);Object.assign(p,update);resolve({data:[{id:p.id}],error:null})}else resolve({data:table==='ormita_projects'?[p]:[],error:null})}};return q}
 const client={auth,from,rpc:async()=>({data:null,error:null}),storage:{from:()=>({list:async()=>({data:[],error:null})})}};
-const ctx={createClient:()=>client,config:{url:'https://example.invalid',key:'test',emailFlows:false,recoveryRequests:true},document:{getElementById:byId,createElement:element,documentElement:{},querySelectorAll:()=>[]},location:{hash:'',pathname:'/',search:''},history:{replaceState(){}},URLSearchParams,Blob,URL:{createObjectURL(b){exported.push(b);return 'blob:test'},revokeObjectURL(){}},setTimeout:(fn)=>fn(),console};
+const ctx={createClient:()=>client,config:{allowedOrigins:['https://example.invalid'],url:'https://example.invalid',key:'test',emailFlows:false,recoveryRequests:true},document:{getElementById:byId,createElement:element,documentElement:{},querySelectorAll:()=>[]},location:{origin:'https://example.invalid',hash:'',pathname:'/',search:''},history:{replaceState(){}},URLSearchParams,Blob,URL:{createObjectURL(b){exported.push(b);return 'blob:test'},revokeObjectURL(){}},setTimeout:(fn)=>fn(),console};
 vm.runInNewContext(src,ctx);await tick();await tick();
 assert.equal(byId('workspace').hidden,false);
 let actions=byId('project-list').children[0].children[1].children;
@@ -23,3 +23,4 @@ actions=byId('project-list').children[0].children[1].children;actions[0].click()
 actions[2].click();const payload=JSON.parse(await exported[0].text());assert.equal(payload.settings.notes,'Notes');assert.equal(payload.owner_id,undefined);
 await byId('logout').click();assert.equal(byId('detail-notes').value,'');assert.equal(byId('workspace').hidden,true);
 console.log('PASS: project details save/reopen, status, preservation of prior settings, owner-scoped update, JSON export without owner ID, logout clears editor (mocked SDK).');
+
