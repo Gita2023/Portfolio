@@ -1,0 +1,9 @@
+node_modules/
+app.js
+.netlify/
+
+portal-mobile-test.png
+__pycache__/
+
+dist-production/
+.release-*/
