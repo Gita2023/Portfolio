@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="Arial,sans-serif">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07131f"/><stop offset=".6" stop-color="#0b2a3a"/><stop offset="1" stop-color="#3a2c07"/></linearGradient></defs>
 <rect width="1200" height="560" fill="url(#g)"/>
-<text x="60" y="90" fill="#f5d67b" font-size="26" font-weight="bold" letter-spacing="4">VERSION 1 · REAL DATA</text>
+<text x="60" y="90" fill="#f5d67b" font-size="26" font-weight="bold" letter-spacing="4">REAL PUBLISHED DATA</text>
 <text x="60" y="155" fill="#ffffff" font-size="54" font-weight="bold">Jarir 4190 — Three Statements IFRS</text>
 <text x="60" y="215" fill="#d7e6f3" font-size="30">Revenue SAR 10.83bn · Net Margin 9.0% · Inventory 70 days (2024)</text>
 <g fill="#2de2cf"><rect x="80" y="380" width="90" height="110" rx="8"/><rect x="220" y="340" width="90" height="150" rx="8"/><rect x="360" y="320" width="90" height="170" rx="8"/></g>
