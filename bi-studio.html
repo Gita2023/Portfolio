@@ -356,6 +356,7 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
 <p class="privacy-line">سرية بياناتك أولاً: التنظيف والتحليل والحفظ تتم على جهازك داخل متصفحك، ولا تُرفع بياناتك التحليلية إلى ORMITA.</p>
 </header>
 <main>
+<p class="checkout-note show" role="status">افتتاح المرحلة الأولى: أدوات التجربة المجانية متاحة، والحساب هنا محلي على هذا الجهاز. التسجيل السحابي والاشتراكات المدفوعة والفواتير غير متاحة حالياً. يمكنك الاستفسار عن الباقات دون دفع.</p>
 <section class="stage" id="stage1">
 <div class="stage-head"><div class="stage-num">١</div><div><h2>اربط بياناتك</h2><p>اختر مصدرك فقط، وسيتم التنظيف والربط تلقائياً.</p></div></div>
 <section class="card">
@@ -660,7 +661,7 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
 <div id="licStatus"></div>
 <button class="acct-btn" onclick="document.getElementById('activate').scrollIntoView({behavior:'smooth'})">🔑 تفعيل باقة بمفتاح</button>
 <button class="acct-btn ghost" onclick="reverifyLicense(true)">التحقق من اشتراكي</button>
-<p class="hint">الدفع الجديد عبر PayPal فقط. تواصل معنا لتأكيد اشتراكك وتفعيله؛ الحساب المحلي لا يتزامن مع PayPal تلقائياً بعد. تبقى بياناتك قابلة للتصدير، والمفاتيح القديمة مخصصة للعملاء السابقين فقط.</p></div>
+<p class="hint">الاشتراك المدفوع غير متاح حالياً؛ عند فتح الدفع سيكون عبر PayPal فقط. الحساب محلي ولا يتزامن مع بوابة الحسابات السحابية. تبقى بياناتك قابلة للتصدير، والمفاتيح القديمة مخصصة للعملاء السابقين فقط.</p></div>
 <div class="acct-box"><h3>فريقي والمقاعد</h3>
 <p class="hint" id="seatLine"></p>
 <label>بريد عضو الفريق</label><input id="seatEmail" type="email" dir="ltr" placeholder="teammate@company.com">
@@ -686,7 +687,7 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
 </section>
 </section>
 <section class="stage" id="subscribe">
-<div class="stage-head"><div class="stage-num">★</div><div><h2>الاشتراك في ORMITA BI Studio</h2><p>🔒 اختر باقتك واطلب فاتورة PayPal بالدولار. بياناتك التحليلية تبقى على جهازك. الدفع الإلكتروني المباشر والتفعيل التلقائي قيد التجهيز؛ لا تُطلب منك بيانات البطاقة هنا.</p></div></div>
+<div class="stage-head"><div class="stage-num">★</div><div><h2>باقات ORMITA BI Studio — للاستفسار</h2><p>استكشف الأسعار الاسترشادية وأرسل استفساراً عن الباقة. الدفع والفواتير والتفعيل المدفوع غير متاحة حالياً؛ لا ترسل بطاقة أو دفعة.</p></div></div>
 <section class="card">
 <div class="pricing-hero">
   <h3>ابدأ مجاناً 14 يوماً — دون بطاقة</h3>
@@ -697,29 +698,29 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
   <button type="button" class="on" onclick="setBilling('m',this)">شهري</button>
   <button type="button" onclick="setBilling('y',this)">سنوي <span class="save">وفّر شهرين</span></button>
 </div></div>
-<p class="checkout-note" id="checkoutNote">الدفع الجديد عبر PayPal حصراً. يمكنك طلب فاتورة رسمية؛ لا توجد مدفوعات مباشرة قبل إكمال الربط.</p>
+<p class="checkout-note" id="checkoutNote">الأسعار للاستفسار فقط. لا توجد فواتير أو مدفوعات حالياً؛ PayPal سيكون مزود الدفع الوحيد بعد التفعيل.</p>
 <div class="plans">
   <div class="plan "><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2M14 4c3-2 7-2 7-2s0 4-2 7l-8 8H5v-6z"/><circle cx="15" cy="9" r="2"/></svg></span><h3>الأساسية</h3><p class="who">لمنشأة صغيرة أو محلل واحد يبدأ رحلة البيانات.</p>
   <div class="price"><span class="price-num" data-m="13" data-y="130">13</span> <small>USD <span class="price-per">/ شهراً</span></small></div>
   <p class="annual annual-note">أو 130 دولاراً سنوياً — شهران مجاناً</p>
   <p class="usd">سعر PayPal بالدولار: <span dir="ltr">$13</span> شهرياً أو <span dir="ltr">$130</span> سنوياً</p>
   <ul><li>مستخدم واحد</li><li>5 مصادر و50,000 صف</li><li>5 مشاريع محفوظة</li><li>100 سؤال ذكي شهرياً</li><li>كل صيغ التصدير دون علامة</li><li>تنبيهات داخل اللوحة</li></ul>
-  <a class="cta paypal-buy" data-plan="basic" href="payments.html?service=bi-basic&cycle=m"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">متابعة عبر PayPal</span></a>
-  <p class="cta-note">PayPal فقط · اطلب فاتورة وتأكيد التفعيل</p></div>
+  <a class="cta paypal-buy" data-plan="basic" href="payments.html?service=bi-basic&cycle=m"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">استفسر عن الباقة</span></a>
+  <p class="cta-note">استفسار فقط · لا دفع أو تفعيل مدفوع الآن</p></div>
   <div class="plan featured"><span class="tag">★ الأكثر اختياراً</span><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.5 10h-15z"/></svg></span><h3>الاحترافية</h3><p class="who">لفريق صغير يحتاج لوحات ومشاريع أكثر دون تعقيد.</p>
   <div class="price"><span class="price-num" data-m="26" data-y="260">26</span> <small>USD <span class="price-per">/ شهراً</span></small></div>
   <p class="annual annual-note">أو 260 دولاراً سنوياً — شهران مجاناً</p>
   <p class="usd">سعر PayPal بالدولار: <span dir="ltr">$26</span> شهرياً أو <span dir="ltr">$260</span> سنوياً</p>
   <ul><li>3 مستخدمين</li><li>مصادر متعددة و250,000 صف</li><li>مشاريع غير محدودة في حسابك</li><li>500 سؤال ذكي شهرياً</li><li>كل صيغ التصدير دون علامة</li><li>تنبيهات ذكية داخل اللوحة</li></ul>
-  <a class="cta paypal-buy" data-plan="pro" href="payments.html?service=bi-pro&cycle=m"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">متابعة عبر PayPal</span></a>
-  <p class="cta-note">PayPal فقط · اطلب فاتورة وتأكيد التفعيل</p></div>
+  <a class="cta paypal-buy" data-plan="pro" href="payments.html?service=bi-pro&cycle=m"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">استفسر عن الباقة</span></a>
+  <p class="cta-note">استفسار فقط · لا دفع أو تفعيل مدفوع الآن</p></div>
   <div class="plan "><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg></span><h3>الأعمال</h3><p class="who">لمنشأة تعتمد على اللوحة يومياً وتشاركها مع فريقها.</p>
   <div class="price"><span class="price-num" data-m="66" data-y="660">66</span> <small>USD <span class="price-per">/ شهراً</span></small></div>
   <p class="annual annual-note">أو 660 دولاراً سنوياً — شهران مجاناً</p>
   <p class="usd">سعر PayPal بالدولار: <span dir="ltr">$66</span> شهرياً أو <span dir="ltr">$660</span> سنوياً</p>
   <ul><li>10 مستخدمين</li><li>مصادر متعددة ومليون صف</li><li>مشاريع غير محدودة في حسابك</li><li>2,000 سؤال ذكي شهرياً</li><li>كل صيغ التصدير دون علامة</li><li>تنبيهات ذكية داخل اللوحة</li></ul>
-  <a class="cta paypal-buy" data-plan="business" href="payments.html?service=bi-business&cycle=m"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">متابعة عبر PayPal</span></a>
-  <p class="cta-note">PayPal فقط · اطلب فاتورة وتأكيد التفعيل</p></div>
+  <a class="cta paypal-buy" data-plan="business" href="payments.html?service=bi-business&cycle=m"><span class="lock" aria-hidden="true">🔒</span><span class="cta-label">استفسر عن الباقة</span></a>
+  <p class="cta-note">استفسار فقط · لا دفع أو تفعيل مدفوع الآن</p></div>
 </div>
 <div class="activate" id="activate">
   <h3>🔑 تفعيل المفاتيح القديمة فقط</h3>
@@ -739,7 +740,7 @@ header .privacy-line{margin:16px auto 0;max-width:620px;font-size:14.5px;line-he
   <div class="pay-side dark">
     <span class="pay-ic">🛡️</span>
     <h3>دفع آمن</h3>
-    <p>PayPal هو مزود الدفع الوحيد. لا ترسل بيانات البطاقة إلى ORMITA. طلب الفاتورة لا يعني إتمام عملية الدفع.</p>
+    <p>PayPal سيكون مزود الدفع الوحيد بعد التفعيل. لا ترسل بيانات البطاقة أو أي دفعة إلى ORMITA حالياً.</p>
     <div class="pay-chips"><span>PayPal</span><span>USD</span></div>
   </div>
   <div class="pay-side">
@@ -2221,7 +2222,7 @@ function acctRender(){applyView();
   const ls=document.getElementById("licStatus");
   if(ls)ls.innerHTML=acctVault.license&&acctVault.plan!=="trial"
     ?"<span class='plan-status'>✅ اشتراك "+esc(L.name)+" مفعّل بمفتاح سابق</span>"
-    :"<span class='plan-status'>أنت في التجربة المجانية — اطلب اشتراك PayPal</span>";
+    :"<span class='plan-status'>أنت في التجربة المجانية — الاشتراكات المدفوعة غير متاحة حالياً</span>";
   document.getElementById("seatLine").textContent=
     "تستخدم "+acctVault.members.length+" من "+L.seats+" مقعداً في باقة "+L.name+".";
   const roleAr={owner:"مالك الحساب",admin:"مسؤول",member:"عضو",viewer:"مشاهد"};
