@@ -1,61 +1,16 @@
-# ORMITA — Netlify settings (headers, caching, clean URLs)
+# TEMPORARY PR #3 production pilot. Never merge this branch.
+# Every other context fails closed in build-pilot.mjs.
+[build]
+  command = "npm --prefix account-portal ci --include=dev && node account-portal/build-pilot.mjs"
+  publish = "pilot-public"
 
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Content-Type-Options = "nosniff"
-    X-Frame-Options = "SAMEORIGIN"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://gita2023.github.io https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src https://hcaptcha.com https://*.hcaptcha.com https://www.youtube-nocookie.com https://www.youtube.com https://www.googletagmanager.com; connect-src 'self' https://hcaptcha.com https://*.hcaptcha.com https://ydstldidmxnekjmduduj.supabase.co https://api.gumroad.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net; form-action 'self'; base-uri 'self'; object-src 'none'"
-
-# Files are not fingerprinted, so keep caching short enough that updates show up quickly.
-[[headers]]
-  for = "/*.css"
-  [headers.values]
-    Cache-Control = "public, max-age=3600, must-revalidate"
-[[headers]]
-  for = "/*.js"
-  [headers.values]
-    Cache-Control = "public, max-age=3600, must-revalidate"
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-[[headers]]
-  for = "/og.png"
-  [headers.values]
-    Cache-Control = "public, max-age=86400"
-
-# Short, shareable URLs (the original file names keep working)
-[[redirects]]
-  from = "/analysis"
-  to = "/data%20analysis.html"
-  status = 200
-[[redirects]]
-  from = "/labeling"
-  to = "/data%20labeling.html"
-  status = 200
-[[redirects]]
-  from = "/cv"
-  to = "/CV.html"
-  status = 200
-
-# ORMITA BI Studio: AI question box -> Netlify Function proxy (key in env AI_API_KEY only)
-[[redirects]]
-  from = "/api/intent"
-  to = "/.netlify/functions/intent"
-  status = 200
-  force = true
-
-# Customer portal is built in non-production previews only.
-[context.deploy-preview]
-  command = "npm --prefix account-portal ci --include=dev && npm --prefix account-portal run build && rm -rf account-portal/node_modules"
-[context.branch-deploy]
-  command = "npm --prefix account-portal ci --include=dev && npm --prefix account-portal run build && rm -rf account-portal/node_modules"
-
-[[headers]]
-  for = "/account-portal/*"
-  [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com; font-src 'self'; img-src 'self' data: https://hcaptcha.com https://*.hcaptcha.com; frame-src https://hcaptcha.com https://*.hcaptcha.com; connect-src 'self' https://hcaptcha.com https://*.hcaptcha.com https://bgfbwkusgbxuokogggsx.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
