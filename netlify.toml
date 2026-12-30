@@ -1,8 +1,9 @@
 # TEMPORARY PR #3 production pilot. Never merge this branch.
 # Every other context fails closed in build-pilot.mjs.
 [build]
-  command = "npm --prefix account-portal ci --include=dev && node account-portal/build-pilot.mjs"
+  command = "mkdir -p account-portal/pilot-empty-functions && npm --prefix account-portal ci --include=dev && node account-portal/build-pilot.mjs"
   publish = "pilot-public"
+  functions = "account-portal/pilot-empty-functions"
 
 [[headers]]
   for = "/*"
